@@ -224,14 +224,14 @@ const ContactFormSection = ({id}) => {
                         {/* Contact Details */}
                         <div className="relative mt-7 space-y-5">
 
-                            <ContactDetail
+                            {/* <ContactDetail
                                 icon={Phone}
                                 label="Phone"
                                 value={
                                     ContactFormContent.phone
                                 }
                                 href={`tel:${ContactFormContent.phone}`}
-                            />
+                            /> */}
 
                             <ContactDetail
                                 icon={Mail}
