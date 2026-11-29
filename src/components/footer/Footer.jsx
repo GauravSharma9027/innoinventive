@@ -143,11 +143,11 @@ const FooterContactDetails = [
         icon: Mail,
         content: "hello@innoinventive.com",
     },
-    {
-        id: "phone",
-        icon: Phone,
-        content: "+91 90275 35618",
-    }
+    // {
+    //     id: "phone",
+    //     icon: Phone,
+    //     content: "+91 90275 35618",
+    // }
 ];
 
 const FooterSocialLinkData = [

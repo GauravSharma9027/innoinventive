@@ -28,7 +28,7 @@ const ContactFormContent = {
     description:
         "Fill out the form below and we'll get back to you as soon as possible. Whether it's a new idea, a partnership, or just a quick question — we're here to help.",
 
-    phone: "+91 90275 35618",
+    // phone: "+91 90275 35618",
 
     email: "hello@innoinventive.com",
 };
