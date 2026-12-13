@@ -161,7 +161,7 @@ const ContactHero = () => {
     return (
         <section
             id="contact-hero"
-            className="relative isolate flex max-h-[85vh] w-full items-center overflow-hidden bg-[#061633] text-white"
+            className="relative isolate flex min-h-[calc(100svh-96px)] w-full items-center overflow-hidden bg-[#061633] text-white lg:min-h-[85svh]"
         >
             {/* =====================================================
                 BACKGROUND IMAGE
@@ -391,13 +391,13 @@ const ContactHero = () => {
                                         </div>
 
                                         <div className="min-w-0">
-                                            <p className="truncate text-lg font-semibold text-white/68">
+                                            <p className="truncate text-sm font-semibold text-white/68">
                                                 {
                                                     Item.title
                                                 }
                                             </p>
 
-                                            <p className="mt-0.5 truncate text-sm leading-[1.3] text-white/30">
+                                            <p className="mt-0.5 truncate text-xs leading-[1.3] text-white/30">
                                                 {
                                                     Item.description
                                                 }

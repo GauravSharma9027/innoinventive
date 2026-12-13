@@ -1030,7 +1030,7 @@ const Stats = () => {
                                                     <span className="h-1.5 w-1.5 rounded-full bg-cyan-300 shadow-[0_0_10px_rgba(25,211,255,0.95)]" />
                                                 </div>
 
-                                                <p className="mt-2 whitespace-normal font-medium leading-tight text-blue-100/65 lg:mt-1 lg:whitespace-nowrap lg:text-[11px]">
+                                                <p className="mt-2 whitespace-normal text-[10px] sm:text-[11px] font-medium leading-tight text-blue-100/65 lg:mt-1 lg:whitespace-nowrap">
                                                     {Stat.label}
                                                 </p>
                                             </div>

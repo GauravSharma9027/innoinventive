@@ -385,9 +385,9 @@ const HowItWorks = () => {
                     ================================================= */}
 
             <div className="relative z-20 w-full self-start lg:w-auto">
-              <h2 className="text-[34px] font-semibold leading-[1.04] tracking-[-0.035em] text-white md:text-[42px] lg:text-[32px]">How It Works</h2>
+              <h2 className="text-[clamp(29px,2.5vw,38px)] font-semibold leading-[1.04] tracking-[-0.035em] text-white">How It Works</h2>
 
-              <p className="mt-1.5 w-full max-w-none text-[13px] font-medium leading-[1.55] text-blue-100/58 md:max-w-[720px] md:text-[14px] lg:max-w-[215px] lg:text-[12px] lg:leading-[1.45]">
+              <p className="mt-1.5 w-full max-w-none text-[12px] font-medium leading-[1.55] text-blue-100/58 md:max-w-[720px] sm:text-[13px] lg:max-w-[215px] lg:leading-[1.45]">
                 From idea to launch in just five simple steps.
               </p>
 

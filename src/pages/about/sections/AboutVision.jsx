@@ -198,11 +198,11 @@ const VisionCapability = ({
                         </span>
                     </div>
 
-                    <h3 className="vision-capability-title mt-1.5 text-12 font-semibold tracking-[-0.025em] text-white sm:text-[18px]">
+                    <h3 className="vision-capability-title mt-1.5 text-[15px] font-semibold tracking-[-0.025em] text-white sm:text-[17px]">
                         {capability.title}
                     </h3>
 
-                    <p className="vision-capability-description mt-1.5 max-w-[520px] text-[8px] leading-[1.75] text-white/34 sm:text-[9px]">
+                    <p className="vision-capability-description mt-1.5 max-w-[520px] text-[10px] leading-[1.75] text-white/34 sm:text-[11px]">
                         {capability.description}
                     </p>
 
@@ -392,7 +392,7 @@ const AboutVision = () => {
                 VIEWPORT CONTAINER
             ===================================================== */}
 
-            <div className=" relative z-20 mx-auto flex min-h-[calc(100svh-92px)] w-full max-w-[1400px] flex-col justify-center px-6 py-0 lg:px-8 lg:pb-16">
+            <div className=" relative z-20 mx-auto flex w-full max-w-[1400px] flex-col justify-center px-6 py-12 lg:px-8 lg:py-16">
                 {/* =================================================
                     ROW 1 — TEXT
                 ================================================= */}
@@ -413,7 +413,7 @@ const AboutVision = () => {
                             </span>
                         </div>
 
-                        <h2 className="vision-heading mt-5 text-[31px] font-semibold leading-[1.03] tracking-[-0.045em] sm:text-[39px] lg:text-[47px]">
+                        <h2 className="vision-heading mt-5 text-[clamp(29px,2.5vw,38px)] font-semibold leading-[1.03] tracking-[-0.045em]">
                             {
                                 VisionContent.headingPrimary
                             }{" "}
@@ -428,7 +428,7 @@ const AboutVision = () => {
                     {/* Right */}
 
                     <div className="flex flex-col items-start">
-                        <p className="vision-description max-w-[80vw] text-[10px] leading-[1.8] text-blue-100/48 sm:text-[11px]">
+                        <p className="vision-description max-w-[80vw] text-[12px] leading-[1.8] text-blue-100/48 sm:text-[13px]">
                             {
                                 VisionContent.description
                             }

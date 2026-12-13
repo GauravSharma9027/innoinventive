@@ -350,12 +350,12 @@ const AboutImpact = () => {
                                     className="text-cyan-300"
                                 />
 
-                                <span className="text-[6px] font-semibold uppercase tracking-[0.23em] text-cyan-100/55">
+                                <span className="text-[9px] font-semibold uppercase tracking-[0.23em] text-cyan-100/55">
                                     {ImpactContent.eyebrow}
                                 </span>
                             </div>
 
-                            <h2 className="max-w-[520px] text-[29px] font-medium leading-[1.06] tracking-[-0.04em] text-white sm:text-[34px] lg:text-[38px]">
+                            <h2 className="max-w-[520px] text-[clamp(29px,2.5vw,38px)] font-medium leading-[1.06] tracking-[-0.04em] text-white">
                                 {ImpactContent.headingPrimary}
 
                                 <span className="block">
@@ -366,7 +366,7 @@ const AboutImpact = () => {
                                 </span>
                             </h2>
 
-                            <p className="mt-5 max-w-[500px] text-[10px] leading-[1.8] text-white/43 sm:text-[11px]">
+                            <p className="mt-5 max-w-[500px] text-[12px] leading-[1.8] text-white/43 sm:text-[13px]">
                                 {ImpactContent.description}
                             </p>
 

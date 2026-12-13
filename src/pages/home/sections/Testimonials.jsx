@@ -2245,10 +2245,10 @@ const Testimonials = () => {
                 <span className="relative h-[5px] w-[5px] rounded-full bg-cyan-300 shadow-[0_0_8px_rgba(25,211,255,0.7)]" />
               </span>
 
-              <span className="text-[7px] font-semibold uppercase tracking-[0.18em] text-cyan-100/65">Clients Love Us</span>
+              <span className="text-[9px] font-semibold uppercase tracking-[0.18em] text-cyan-100/65">Clients Love Us</span>
             </div>
 
-            <h2 className="mt-4 text-[31px] font-semibold leading-[1.02] tracking-[-0.045em] text-white sm:text-[39px] lg:text-[43px]">What Our Clients Say</h2>
+            <h2 className="mt-4 text-[clamp(29px,2.5vw,38px)] font-semibold leading-[1.02] tracking-[-0.045em] text-white">What Our Clients Say</h2>
 
             <p className="mt-3 max-w-[670px] text-[12px] font-medium leading-[1.7] text-blue-100/55 sm:text-[13px]">
               Real people. Real outcomes. Intelligent systems quietly removing repetitive work behind the scenes.

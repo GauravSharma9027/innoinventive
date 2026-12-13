@@ -183,7 +183,7 @@ const ProjectFilterButton = ({
             type="button"
             onClick={onClick}
             className={[
-                "group/filter relative shrink-0 overflow-hidden rounded-[13px]",
+                "group/filter relative shrink-0 overflow-visible pb-[3px] rounded-[13px]",
                 "transition-all duration-300",
                 "active:translate-y-[1px]",
                 isActive
@@ -232,7 +232,7 @@ const ProjectFilterButton = ({
                 </span>
 
                 {/* Label */}
-                <span className="relative text-[14px] font-semibold uppercase tracking-[0.1em]">
+                <span className="relative whitespace-nowrap text-[14px] font-semibold uppercase tracking-[0.1em]">
                     {filter.label}
                 </span>
 

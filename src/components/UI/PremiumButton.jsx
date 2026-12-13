@@ -14,7 +14,7 @@ const PremiumButton = ({
             <span className="absolute inset-x-0 top-0 h-px bg-white/40" />
             <span className="absolute inset-0 bg-gradient-to-b from-white/15 to-transparent opacity-60" />
 
-            <span className="relative">
+            <span className="relative whitespace-nowrap">
                 {label}
             </span>
 

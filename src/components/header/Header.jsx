@@ -111,7 +111,7 @@ const Header = () => {
                     <NavLink
                         to="/contact"
                         onClick={HandleMobileNavigation}
-                        className="mt-4 flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-cyan-400 via-blue-500 to-violet-600 px-5 py-3 text-sm font-semibold text-white"
+                        className="mt-4 flex items-center justify-center gap-2 whitespace-nowrap rounded-full bg-gradient-to-r from-cyan-400 via-blue-500 to-violet-600 px-5 py-3 text-sm font-semibold text-white"
                     >
                         <span>Get Started</span>
                         <ArrowRight size={17} />

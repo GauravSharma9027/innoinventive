@@ -206,12 +206,12 @@ export default function AboutOurJourney({ milestones = JOURNEY_MILESTONES }) {
 
         <header className="flex shrink-0 items-end justify-between gap-5 max-sm:items-start max-sm:gap-3">
           <div className="min-w-0">
-            <p className="mb-2.5 flex items-center gap-2.5 text-[10px] font-bold uppercase tracking-[0.21em] text-[#8BB3FF] max-sm:mb-2 max-sm:text-[8px] max-sm:tracking-[0.16em]">
+            <p className="mb-2.5 flex items-center gap-2.5 text-[9px] font-bold uppercase tracking-[0.21em] text-[#8BB3FF] max-sm:mb-2 max-sm:tracking-[0.16em]">
               <span className="h-px w-5 shrink-0 bg-[#3382FF] shadow-[0_0_12px_rgba(51,130,255,0.7)]" />
               Our journey, our story
             </p>
 
-            <h2 className="max-w-[650px] text-[clamp(25px,3vw,42px)] font-semibold leading-[1.04] tracking-[-0.055em] text-[#F5F8FF] max-sm:max-w-[250px] max-sm:text-[clamp(24px,7vw,33px)] max-[390px]:max-w-[190px] max-[390px]:text-2xl">
+            <h2 className="max-w-[650px] text-[clamp(29px,2.5vw,38px)] font-semibold leading-[1.04] tracking-[-0.055em] text-[#F5F8FF] max-sm:max-w-[250px] max-[390px]:max-w-[190px]">
               Progress, with purpose.
             </h2>
           </div>
@@ -293,11 +293,11 @@ export default function AboutOurJourney({ milestones = JOURNEY_MILESTONES }) {
               <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#8FB5FF] max-sm:text-[8px]">Milestone {currentNumber}</span>
             </div>
 
-            <h3 className="relative mb-[clamp(14px,2vh,24px)]  text-[clamp(29px,3vw,56px)] font-semibold leading-none tracking-[-0.065em] text-[#F7F9FF] [text-wrap:balance] max-md:text-[clamp(27px,3.5vw,39px)] max-sm:mb-[9px] max-sm:max-w-[18ch] max-sm:text-[clamp(23px,6.4vw,31px)] max-sm:leading-[1.02] max-[390px]:text-[22px]">
+            <h3 className="relative mb-[clamp(14px,2vh,24px)] text-[15px] sm:text-[17px] font-semibold leading-none tracking-[-0.065em] text-[#F7F9FF] [text-wrap:balance] max-sm:mb-[9px] max-sm:max-w-[18ch] max-sm:leading-[1.02]">
               {active.headline || active.eyebrow || "A step forward."}
             </h3>
 
-            <p className="relative m-0  text-[clamp(13px,0.94vw,15px)] leading-[1.8] text-[rgba(231,238,252,0.81)] [text-wrap:pretty] max-md:text-xs max-md:leading-[1.65] max-sm:line-clamp-3 max-sm:text-[11px] max-sm:leading-[1.5] max-[390px]:text-[10.5px]">
+            <p className="relative m-0 text-[12px] sm:text-[13px] leading-[1.8] text-[rgba(231,238,252,0.81)] [text-wrap:pretty] max-md:leading-[1.65] max-sm:line-clamp-3 max-sm:leading-[1.5]">
               {active.description}
             </p>
 

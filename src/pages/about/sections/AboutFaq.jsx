@@ -328,7 +328,7 @@ const AboutFaq = () => {
                 MAIN VIEWPORT
             ================================================= */}
 
-            <div className="relative z-20 mx-auto flex min-h-[calc(100svh-92px)] w-full max-w-[1400px] flex-col justify-center px-6 py-10 lg:px-8 lg:py-12">
+            <div className="relative z-20 mx-auto flex w-full max-w-[1400px] flex-col justify-center px-6 py-12 lg:px-8 lg:py-16">
                 {/* =================================================
                     HEADER
                 ================================================= */}
@@ -340,12 +340,12 @@ const AboutFaq = () => {
                          
                             <span className="h-px w-9 bg-gradient-to-r from-cyan-300 via-blue-400 to-transparent" />
 
-                            <span className="text-[8px] font-semibold uppercase tracking-[0.18em] text-blue-100/55 sm:text-[9px]">
+                            <span className="text-[9px] font-semibold uppercase tracking-[0.18em] text-blue-100/55">
                                 {FAQContent.eyebrow}
                             </span>
                         </div>
 
-                        <h2 className="mt-4 text-4xl lg:text-[30px] font-semibold leading-[1.02] tracking-[-0.045em] sm:text-[36px] lg:text-[42px]">
+                        <h2 className="mt-4 text-[clamp(29px,2.5vw,38px)] font-semibold leading-[1.02] tracking-[-0.045em]">
                             {FAQContent.headingPrimary}{" "}
                             <span className="bg-gradient-to-r from-cyan-300 via-blue-400 to-violet-400 bg-clip-text text-transparent">
                                 {FAQContent.headingAccent}
@@ -355,7 +355,7 @@ const AboutFaq = () => {
 
                     {/* RIGHT */}
                     <div className="flex flex-col items-start">
-                        <p className="max-w-[70%] text-sm leading-[1.8] text-blue-100/40 sm:text-[10px]">
+                        <p className="max-w-[70%] text-[12px] leading-[1.8] text-blue-100/40 sm:text-[13px]">
                             {FAQContent.description}
                         </p>
 

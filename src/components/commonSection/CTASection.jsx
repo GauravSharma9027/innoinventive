@@ -3,7 +3,6 @@ import {
     CheckCircle2,
     Home,
     Mail,
-    PhoneCall,
 } from "lucide-react";
 import { NavLink } from "react-router-dom";
 
@@ -22,7 +21,6 @@ const CTAContent = {
     description:
         "Tell us what you are building and let’s create a smarter digital system around it. From websites to automation, we turn ideas into practical solutions.",
     primaryButton: "Start A Conversation",
-    secondaryButton: "Schedule A Call",
     trustItems: [
         "Fast response",
         "Smart workflow",
@@ -49,14 +47,6 @@ const QuickContactData = [
         icon: Mail,
         type: "external",
         value: "mailto:hello@innoinventive.com",
-    },
-    {
-        id: "phone",
-        label: "Phone",
-        detail: "+91 9027535618",
-        icon: PhoneCall,
-        type: "external",
-        value: "tel:+919027535618",
     },
 ];
 
@@ -269,13 +259,13 @@ const CTASection = () => {
                                 <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-cyan-300/15 bg-white/[0.025] px-3 py-1.5">
                                     <span className="h-1.5 w-1.5 rounded-full bg-cyan-300 shadow-[0_0_8px_rgba(25,211,255,0.7)]" />
 
-                                    <span className="text-[11px] font-semibold tracking-[0.16em] text-cyan-200/80">
+                                    <span className="text-[9px] font-semibold tracking-[0.16em] text-cyan-200/80">
                                         {CTAContent.badge}
                                     </span>
                                 </div>
 
                                 {/* Heading */}
-                                <h2 className="max-w-[600px] text-[34px] font-semibold leading-[1.08] tracking-[-0.035em] sm:text-[40px] lg:text-[46px]">
+                                <h2 className="max-w-[600px] text-[clamp(29px,2.5vw,38px)] font-semibold leading-[1.08] tracking-[-0.035em]">
                                     {CTAContent.headingPrimary}
 
                                     <br />
@@ -286,7 +276,7 @@ const CTASection = () => {
                                 </h2>
 
                                 {/* Description */}
-                                <p className="mt-4 max-w-[560px] text-[13px] leading-6 text-white/60 sm:text-[14px]">
+                                <p className="mt-4 max-w-[560px] text-[12px] leading-6 text-white/60 sm:text-[13px]">
                                     {CTAContent.description}
                                 </p>
 
@@ -297,13 +287,6 @@ const CTASection = () => {
                                         icon={ArrowUpRight}
                                         to="/contact/#contact-form"
                                         variant="primary"
-                                    />
-
-                                    <HeroActionButton
-                                        label={CTAContent.secondaryButton}
-                                        icon={PhoneCall}
-                                        to={`tel:+919027535618`}
-                                        variant="secondary"
                                     />
                                 </div>
 

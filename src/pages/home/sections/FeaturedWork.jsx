@@ -619,11 +619,11 @@ const ProjectCard = ({
                                 </span>
                             </div>
 
-                            <h3 className="mt-2 text-[16px] font-semibold leading-tight tracking-tight text-white">
+                            <h3 className="mt-2 text-[15px] sm:text-[17px] font-semibold leading-tight tracking-tight text-white">
                                 {project.title}
                             </h3>
 
-                            <p className="mt-1.5 text-[12px] font-medium leading-[1.5] text-blue-100/60">
+                            <p className="mt-1.5 text-[10px] sm:text-[11px] font-medium leading-[1.5] text-blue-100/60">
                                 {project.description}
                             </p>
                         </div>
@@ -777,11 +777,11 @@ const FeaturedWork = () => {
               <div className="inline-flex items-center gap-2 rounded-full border border-cyan-300/15 bg-cyan-300/[0.035] px-3 py-1.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
                 <span className="h-[5px] w-[5px] rounded-full bg-cyan-300 shadow-[0_0_7px_rgba(25,211,255,0.7)]" />
 
-                <span className="text-[8px] font-semibold uppercase tracking-[0.18em] text-cyan-100/65">Our Portfolio</span>
+                <span className="text-[9px] font-semibold uppercase tracking-[0.18em] text-cyan-100/65">Our Portfolio</span>
               </div>
 
               {/* Heading */}
-              <h2 className="mt-4 text-[34px] font-semibold leading-[1.05] tracking-[-0.04em] text-white sm:text-[40px]">Featured Work</h2>
+              <h2 className="mt-4 text-[clamp(29px,2.5vw,38px)] font-semibold leading-[1.05] tracking-[-0.04em] text-white">Featured Work</h2>
 
               {/* Description */}
               <p className="mt-3 max-w-[620px] text-[12px] font-medium leading-[1.6] text-blue-100/58 sm:text-[13px]">

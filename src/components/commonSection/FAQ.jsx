@@ -164,7 +164,7 @@ const FAQItem = ({
                     {/* Question */}
                     <h3
                         className={[
-                            "min-w-0 flex-1 text-[14px] font-semibold leading-[1.25] tracking-[-0.025em] transition-colors duration-500 sm:text-[16px] lg:text-[17px]",
+                            "min-w-0 flex-1 text-[15px] font-semibold leading-[1.25] tracking-[-0.025em] transition-colors duration-500 sm:text-[17px]",
                             isOpen
                                 ? "text-white"
                                 : "text-white/78",
@@ -318,7 +318,7 @@ const FAQ = () => {
 
             {/* MAIN VIEWPORT */}
 
-            <div className="relative z-20 mx-auto flex min-h-[calc(100svh-92px)] w-full max-w-[1400px] flex-col justify-center px-6 py-10 lg:px-8 lg:py-12">
+            <div className="relative z-20 mx-auto flex w-full max-w-[1400px] flex-col justify-center px-6 py-12 lg:px-8 lg:py-16">
                 {/* HEADER */}
 
                 <div className="grid items-end gap-7 lg:grid-cols-[0.8fr_1.2fr]">
@@ -328,12 +328,12 @@ const FAQ = () => {
                         <div className="inline-flex items-center gap-3">
                             <span className="h-px w-9 bg-gradient-to-r from-cyan-300 via-blue-400 to-transparent" />
 
-                            <span className="text-[8px] font-semibold uppercase tracking-[0.18em] text-blue-100/55 sm:text-[9px]">
+                            <span className="text-[9px] font-semibold uppercase tracking-[0.18em] text-blue-100/55">
                                 {FAQContent.eyebrow}
                             </span>
                         </div>
 
-                        <h2 className="mt-4 text-4xl lg:text-[30px] font-semibold leading-[1.02] tracking-[-0.045em] sm:text-[36px] lg:text-[42px]">
+                        <h2 className="mt-4 text-[clamp(29px,2.5vw,38px)] font-semibold leading-[1.02] tracking-[-0.045em]">
                             {FAQContent.headingPrimary}{" "}
                             <span className="bg-gradient-to-r from-cyan-300 via-blue-400 to-violet-400 bg-clip-text text-transparent">
                                 {FAQContent.headingAccent}
@@ -344,7 +344,7 @@ const FAQ = () => {
                     {/* RIGHT */}
 
                     <div className="flex flex-col items-start lg:items-end lg:text-right">
-                        <p className="max-w-[590px] text-sm lg:text-[9px] leading-[1.8] text-blue-100/40 sm:text-[10px]">
+                        <p className="max-w-[590px] text-[12px] leading-[1.8] text-blue-100/40 sm:text-[13px]">
                             {FAQContent.description}
                         </p>
 

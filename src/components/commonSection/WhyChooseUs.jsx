@@ -83,7 +83,7 @@ const WhyChooseUsCard = ({
         <div className="relative h-full">
             <article
                 className={[
-                    "group relative h-[210px] w-full overflow-hidden rounded-[22px]",
+                    "group relative min-h-[210px] h-full w-full overflow-hidden rounded-[22px]",
                     "border",
                     CurrentAccent.border,
                     "bg-[linear-gradient(145deg,rgba(13,43,88,0.97),rgba(4,20,45,0.99))]",
@@ -118,11 +118,11 @@ const WhyChooseUsCard = ({
                     </div>
 
                     <div className="mt-5">
-                        <h3 className="text-xl lg:text-[13px] font-semibold leading-[1.08] tracking-[-0.035em] text-white">
+                        <h3 className="text-[15px] sm:text-[17px] font-semibold leading-[1.08] tracking-[-0.035em] text-white">
                             {title}
                         </h3>
 
-                        <p className="mt-3 text-sm lg:text-[11px] leading-[1.65] text-white/60">
+                        <p className="mt-3 text-[10px] sm:text-[11px] leading-[1.65] text-white/60">
                             {description}
                         </p>
                     </div>
@@ -150,7 +150,7 @@ const WhyChooseUsCard = ({
 
 const WhyChooseUs = () => {
     return (
-      <section id="why-choose-us" className="relative min-h-screen w-full overflow-hidden bg-[#061633] lg:h-[100vh] lg:min-h-0">
+      <section id="why-choose-us" className="relative w-full overflow-hidden bg-[#061633] py-12 lg:py-14">
         {/* Background Atmosphere */}
         <div className="pointer-events-none absolute inset-0">
           <div className="absolute left-[-8%] top-[8%] h-[340px] w-[340px] rounded-full bg-cyan-400/[0.035] blur-[120px]" />
@@ -160,17 +160,17 @@ const WhyChooseUs = () => {
           <div className="absolute left-[42%] top-[38%] h-[220px] w-[220px] rounded-full bg-blue-500/[0.025] blur-[100px]" />
         </div>
 
-        <div className="relative mx-auto flex h-full w-full max-w-[1400px] flex-col justify-center px-5 py-14 sm:px-6 sm:py-16 lg:px-8 lg:py-10">
+        <div className="relative mx-auto flex h-full w-full max-w-[1400px] flex-col justify-center px-5 sm:px-6 lg:px-8">
           {/* Heading */}
           <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
             <div>
               <div className="flex items-center gap-3">
                 <span className="h-px w-7 bg-cyan-300" />
 
-                <span className="text-[10px] font-semibold uppercase tracking-[0.25em] text-cyan-300">WHY CHOOSE US</span>
+                <span className="text-[9px] font-semibold uppercase tracking-[0.25em] text-cyan-300">WHY CHOOSE US</span>
               </div>
 
-              <h2 className="mt-4 max-w-[680px] text-4xl  lg:text-[clamp(34px,3vw,54px)] font-semibold leading-[0.92] tracking-[-0.06em] text-white">
+              <h2 className="mt-4 max-w-[680px] text-[clamp(29px,2.5vw,38px)] font-semibold leading-[0.92] tracking-[-0.06em] text-white">
                 Your Vision.
                 <span className="block bg-gradient-to-r from-cyan-300 via-blue-400 to-violet-400 bg-clip-text text-transparent">
                   Our Technology. Your Growth.
@@ -178,7 +178,7 @@ const WhyChooseUs = () => {
               </h2>
             </div>
 
-            <p className="max-w-[360px] text-sm lg:text-[12px] leading-[1.7] text-white/60 lg:pb-1">
+            <p className="max-w-[360px] text-[12px] sm:text-[13px] leading-[1.7] text-white/60 lg:pb-1">
               We combine creative design, smart engineering, and digital marketing to build websites, applications, and automated systems that help your
               business stand out, work smarter, and grow online
             </p>

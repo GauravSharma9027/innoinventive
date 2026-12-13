@@ -348,7 +348,7 @@ const ServicesHeroVisual = () => {
 
 const ServicesHero = () => {
   return (
-    <section id="services-hero" className="relative h-[85vh] w-full overflow-hidden bg-[#061633] text-white">
+    <section id="services-hero" className="relative min-h-[85svh] w-full overflow-hidden bg-[#061633] text-white lg:h-[85vh]">
       <div className="pointer-events-none absolute inset-0">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_74%_50%,rgba(25,211,255,0.055),transparent_27%),radial-gradient(circle_at_91%_76%,rgba(124,60,255,0.035),transparent_23%),linear-gradient(112deg,#061633_0%,#082047_48%,#061633_100%)]" />
 
@@ -357,25 +357,25 @@ const ServicesHero = () => {
         <div className="absolute inset-y-0 left-0 w-[40%] bg-[radial-gradient(circle_at_10%_50%,rgba(22,119,255,0.04),transparent_55%)]" />
       </div>
 
-      <div className="relative mx-auto pb-34 lg:pb-0 grid h-[85vh] max-w-[1400px] gap-8 overflow-hidden px-6 py-1 lg:py-12 lg:grid-cols-[0.86fr_1.14fr] lg:gap-8 lg:px-8">
+      <div className="relative mx-auto pb-10 lg:pb-0 grid min-h-[85svh] lg:h-[85vh] max-w-[1400px] gap-8 overflow-hidden px-6 py-4 lg:py-12 lg:grid-cols-[0.86fr_1.14fr] lg:gap-8 lg:px-8">
         {/* LEFT CONTENT */}
 
         <div className="relative z-50 max-w-[580px] pt-5">
           <div className="flex items-center gap-3">
             <span className="h-px w-10 bg-gradient-to-r from-cyan-300 via-blue-400 to-transparent sm:w-11" />
 
-            <span className="text-[clamp(7px,0.52vw,10px)] font-semibold uppercase tracking-[0.21em] text-white/72">{ServicesHeroContent.eyebrow}</span>
+            <span className="text-[8px] font-semibold uppercase tracking-[0.21em] text-white/72">{ServicesHeroContent.eyebrow}</span>
           </div>
 
           <h1 className="services-hero-heading mt-5 tracking-[-0.055em]">
-            <span className="block text-[clamp(31px,3vw,67px)] font-semibold leading-[0.98] text-white">{ServicesHeroContent.headingPrimary}</span>
+            <span className="block text-[clamp(42px,3.8vw,50px)] font-semibold leading-[0.98] text-white">{ServicesHeroContent.headingPrimary}</span>
 
-            <span className="mt-1 block bg-gradient-to-r from-cyan-300 via-blue-400 to-violet-400 bg-clip-text text-[clamp(31px,3vw,67px)] font-semibold leading-[0.98] text-transparent">
+            <span className="mt-1 block bg-gradient-to-r from-cyan-300 via-blue-400 to-violet-400 bg-clip-text text-[clamp(42px,3.8vw,50px)] font-semibold leading-[0.98] text-transparent">
               {ServicesHeroContent.headingAccent}
             </span>
           </h1>
 
-          <p className="services-hero-description mt-[5%] max-w-[510px] text-[clamp(8px,1.63vw,12px)] leading-[1.78] text-white/72">
+          <p className="services-hero-description mt-[5%] max-w-[510px] text-[16px] sm:text-[13px] leading-[1.78] text-white/72">
             {ServicesHeroContent.description}
           </p>
 
@@ -389,7 +389,7 @@ const ServicesHero = () => {
                   ].join(" ")}
                 />
 
-                <span className="services-hero-feature-text whitespace-nowrap text-[clamp(7px,0.8vw,11px)] font-medium text-white/66">{Feature}</span>
+                <span className="services-hero-feature-text whitespace-nowrap text-xs font-medium text-white/66">{Feature}</span>
               </div>
             ))}
           </div>

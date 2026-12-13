@@ -247,7 +247,7 @@ const HeroVisual = () => {
     };
 
     return (
-        <div className="relative h-[650px] w-full max-w-[420px] overflow-visible sm:left-1/2 sm:-translate-x-1/2 sm:h-[420px] sm:min-w-[100vw] sm:max-w-[100vw] lg:left-auto lg:-translate-x-0 lg:h-[min(500px,calc(100vh-190px))] lg:max-w-[680px] lg:min-w-[680px] lg:justify-self-center">
+        <div className="relative h-auto w-full overflow-visible sm:left-1/2 sm:-translate-x-1/2 sm:h-[420px] sm:min-w-[100vw] sm:max-w-[100vw] lg:left-auto lg:-translate-x-0 lg:h-[min(500px,calc(100vh-190px))] lg:max-w-[680px] lg:min-w-[680px] lg:justify-self-center">
 
             {/* =================================================
                 PREMIUM GALAXY ORBIT SYSTEM
@@ -301,7 +301,7 @@ const HeroVisual = () => {
                 Mobile: 1 Card / Row
                 Tablet: 2 Cards / Row
             ================================================= */}
-            <div className="absolute inset-x-0 top-0 grid grid-cols-2 justify-items-center gap-y-5 sm:mt-10 sm:grid-cols-2 sm:gap-x-8 sm:gap-y-14 lg:hidden">
+            <div className="relative grid grid-cols-1 gap-4 sm:absolute sm:inset-x-0 sm:top-0 sm:mt-10 sm:grid-cols-2 sm:justify-items-center sm:gap-x-8 sm:gap-y-14 lg:hidden">
 
                 {HeroAutomationCards.map(
                     (CardData, CardIndex) => {
@@ -315,7 +315,7 @@ const HeroVisual = () => {
                             <div
                                 key={CardData.id}
                                 data-hero-automation-card
-                                className={`relative transition-all duration-500 ${IsCurrentCardInModal
+                                className={`relative w-full sm:w-auto transition-all duration-500 ${IsCurrentCardInModal
                                         ? "scale-100 opacity-0"
                                         : IsAnotherCardActive
                                             ? "scale-[0.97] opacity-30 blur-[1px]"
@@ -507,7 +507,7 @@ const HeroVisual = () => {
 
 const Hero = () => {
     return (
-        <section className="relative m-0 h-auto min-h-[calc(100svh-76px)] max-h-[80vh] sm:min-h-[70vh] sm:max-h-[80vh] overflow-hidden bg-[#061633] px-4 py-10 text-white sm:px-10 sm:py-10 lg:h-[80vh] lg:max-h-[80vh] lg:px-6 lg:py-0">
+        <section className="relative m-0 h-auto min-h-[calc(100svh-96px)] overflow-x-clip bg-[#061633] px-4 py-10 text-white sm:px-10 sm:py-10 lg:min-h-[80svh] lg:px-6 lg:py-8">
 
             {/* Hero Background */}
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_45%,rgba(22,119,255,0.12),transparent_32%),radial-gradient(circle_at_90%_20%,rgba(124,60,255,0.10),transparent_24%)]" />
@@ -524,13 +524,13 @@ const Hero = () => {
                     <div className="relative z-20 max-w-screen">
 
                         {/* Eyebrow */}
-                        <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-cyan-300/20 bg-[#0A1F4A]/60 px-4 py-2 text-xs font-medium text-cyan-300 backdrop-blur-md">
+                        <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-cyan-300/20 bg-[#0A1F4A]/60 px-4 py-2 text-[8px] font-medium text-cyan-300 backdrop-blur-md">
                             <Sparkles size={14} />
                             AI-Powered Automation Solutions
                         </div>
 
                         {/* Heading */}
-                        <h1 className="max-w-[600px] text-5xl lg:text-[clamp(42px,4.5vw,72px)] font-bold leading-[1.02] tracking-[-0.04em]">
+                        <h1 className="max-w-[600px] text-[clamp(42px,3.8vw,50px)] font-bold leading-[1.02] tracking-[-0.04em]">
                             We{" "}
                             <span className="bg-gradient-to-r from-cyan-300 via-blue-500 to-violet-500 bg-clip-text text-transparent">
                                 Automate
@@ -539,7 +539,7 @@ const Hero = () => {
                         </h1>
 
                         {/* Description */}
-                        <p className="mt-5 max-w-[500px] text-[clamp(15px,1.2vw,18px)] leading-7 text-blue-100">
+                        <p className="mt-5 max-w-[500px] text-[16px] sm:text-[13px] leading-7 text-blue-100">
                             Smarter systems. Higher productivity.
                             <br />
                             Real business growth.

@@ -244,9 +244,8 @@ const AutomationCard = ({
         <>
             <div
                 ref={CardElementReference}
-                onMouseEnter={OpenCardModal}
-                onMouseLeave={ScheduleModalClose}
-                className={`relative h-[158px] w-[190px] transition-opacity duration-200 ${IsModalMounted
+                onClick={OpenCardModal}
+                className={`relative h-[158px] w-full sm:w-[190px] cursor-pointer transition-opacity duration-200 ${IsModalMounted
                         ? "pointer-events-none opacity-0"
                         : "opacity-100"
                     }`}

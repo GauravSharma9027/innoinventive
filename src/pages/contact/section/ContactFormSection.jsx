@@ -28,8 +28,6 @@ const ContactFormContent = {
     description:
         "Fill out the form below and we'll get back to you as soon as possible. Whether it's a new idea, a partnership, or just a quick question — we're here to help.",
 
-    // phone: "+91 90275 35618",
-
     email: "hello@innoinventive.com",
 };
 
@@ -107,7 +105,7 @@ const ContactFormSection = ({id}) => {
     return (
         <section
             id={id}
-            className="relative flex min-h-screen h-auto w-full items-center justify-center overflow-hidden bg-[#020B1A] px-4 py-8 text-white sm:px-6 lg:h-[100vh] lg:min-h-0 lg:px-8 lg:py-8"
+            className="relative flex min-h-[100svh] h-auto w-full items-center justify-center overflow-hidden bg-[#020B1A] px-4 py-10 text-white sm:px-6 lg:px-8 lg:py-12"
         >
             {/* =================================================
                 BACKGROUND ATMOSPHERE
@@ -176,7 +174,7 @@ const ContactFormSection = ({id}) => {
                     duration: 0.8,
                     ease: [0.16, 1, 0.3, 1],
                 }}
-                className="relative z-10 h-auto w-full max-w-[900px] overflow-hidden rounded-[16px] border border-blue-400/40 bg-[linear-gradient(145deg,rgba(6,27,58,0.97),rgba(2,14,31,0.99))] shadow-[0_40px_100px_rgba(0,0,0,0.52),0_18px_40px_rgba(10,70,150,0.12),0_0_50px_rgba(25,103,255,0.07),inset_0_2px_0_rgba(255,255,255,0.075),inset_0_-12px_30px_rgba(0,0,0,0.16)] [transform:perspective(1600px)_rotateX(0.45deg)] [transform-style:preserve-3d] lg:h-[58vh] lg:min-h-[420px] lg:max-h-[560px]"
+                className="relative z-10 h-auto w-full max-w-[900px] overflow-hidden rounded-[16px] border border-blue-400/40 bg-[linear-gradient(145deg,rgba(6,27,58,0.97),rgba(2,14,31,0.99))] shadow-[0_40px_100px_rgba(0,0,0,0.52),0_18px_40px_rgba(10,70,150,0.12),0_0_50px_rgba(25,103,255,0.07),inset_0_2px_0_rgba(255,255,255,0.075),inset_0_-12px_30px_rgba(0,0,0,0.16)] [transform:perspective(1600px)_rotateX(0.45deg)] [transform-style:preserve-3d] lg:min-h-[420px]"
             >
                 {/* Top reflection */}
                 <span className="pointer-events-none absolute left-[7%] right-[7%] top-0 h-px bg-gradient-to-r from-transparent via-cyan-300/35 to-transparent" />
@@ -223,15 +221,6 @@ const ContactFormSection = ({id}) => {
 
                         {/* Contact Details */}
                         <div className="relative mt-7 space-y-5">
-
-                            {/* <ContactDetail
-                                icon={Phone}
-                                label="Phone"
-                                value={
-                                    ContactFormContent.phone
-                                }
-                                href={`tel:${ContactFormContent.phone}`}
-                            /> */}
 
                             <ContactDetail
                                 icon={Mail}

@@ -79,13 +79,13 @@ const ProjectsHero = () => {
                         <div className="flex items-center gap-3">
                             <span className="h-px w-8 bg-cyan-300" />
 
-                            <span className="text-[9px] font-semibold uppercase tracking-[0.24em] text-cyan-300">
+                            <span className="text-[8px] font-semibold uppercase tracking-[0.24em] text-cyan-300">
                                 {ProjectsHeroContent.eyebrow}
                             </span>
                         </div>
 
                         {/* Heading */}
-                        <h1 className="mt-5 max-w-[670px] text-5xl lg:text-[clamp(42px,5.3vw,72px)] font-semibold leading-[0.94] tracking-[-0.065em] text-white">
+                        <h1 className="mt-5 max-w-[670px] text-[clamp(42px,3.8vw,50px)] font-semibold leading-[0.94] tracking-[-0.065em] text-white">
                             {ProjectsHeroContent.headingPrimary}
 
                             <span className="mt-1 block bg-gradient-to-r from-cyan-300 via-blue-400 to-violet-400 bg-clip-text text-transparent">
@@ -94,7 +94,7 @@ const ProjectsHero = () => {
                         </h1>
 
                         {/* Description */}
-                        <p className="mt-6 max-w-[510px] lg:text-[13px] leading-[1.8] text-white/58">
+                        <p className="mt-6 max-w-[510px] text-[16px] sm:text-[13px] leading-[1.8] text-white/58">
                             {ProjectsHeroContent.description}
                         </p>
 

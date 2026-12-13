@@ -201,7 +201,7 @@ const PrincipleCard = ({ principle, index }) => {
 
             <span className="pointer-events-none absolute -inset-3 rounded-[27px] bg-cyan-400/[0.018] blur-xl transition-all duration-500 group-hover:bg-cyan-400/[0.065]" />
 
-            <div className="principle-card-body relative h-[232px] overflow-hidden rounded-[20px] border border-cyan-300/[0.15] bg-[linear-gradient(145deg,rgba(12,48,98,0.97),rgba(3,19,45,0.99))] p-3.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.11),inset_0_-18px_28px_rgba(0,5,20,0.25),0_20px_42px_rgba(0,0,0,0.28)] transition-all duration-500 group-hover:-translate-y-2 group-hover:border-cyan-300/32 group-hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.15),0_28px_54px_rgba(0,0,0,0.38),0_0_34px_rgba(25,211,255,0.09)] [transform-style:preserve-3d]">
+            <div className="principle-card-body relative min-h-[232px] h-full overflow-hidden rounded-[20px] border border-cyan-300/[0.15] bg-[linear-gradient(145deg,rgba(12,48,98,0.97),rgba(3,19,45,0.99))] p-3.5 pb-14 shadow-[inset_0_1px_0_rgba(255,255,255,0.11),inset_0_-18px_28px_rgba(0,5,20,0.25),0_20px_42px_rgba(0,0,0,0.28)] transition-all duration-500 group-hover:-translate-y-2 group-hover:border-cyan-300/32 group-hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.15),0_28px_54px_rgba(0,0,0,0.38),0_0_34px_rgba(25,211,255,0.09)] [transform-style:preserve-3d]">
                 <div className="pointer-events-none absolute inset-0 opacity-[0.022] [background-image:linear-gradient(rgba(255,255,255,0.10)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.10)_1px,transparent_1px)] [background-size:20px_20px]" />
 
                 <span className="pointer-events-none absolute inset-[5px] rounded-[15px] border border-white/[0.025]" />
@@ -249,7 +249,7 @@ const PrincipleCard = ({ principle, index }) => {
                 ================================================= */}
 
                 <div className="relative z-20 -mt-1 text-center">
-                    <h3 className="principle-card-title mx-auto max-w-[185px] text-[14px] font-semibold leading-[1.12] tracking-[-0.025em] text-white sm:text-[15px]">
+                    <h3 className="principle-card-title mx-auto max-w-[185px] text-[15px] font-semibold leading-[1.12] tracking-[-0.025em] text-white sm:text-[17px]">
                         {principle.title}
                     </h3>
 
@@ -326,7 +326,7 @@ const AboutPrinciples = () => {
                             </span>
                         </div>
 
-                        <h2 className="principles-heading mt-5 text-[36px] font-semibold leading-[1.02] tracking-[-0.045em] sm:text-[38px] lg:text-[42px]">
+                        <h2 className="principles-heading mt-5 text-[clamp(29px,2.5vw,38px)] font-semibold leading-[1.02] tracking-[-0.045em]">
                             <span className="principles-heading-first whitespace-nowrap">
                                 {PrinciplesContent.headingPrimary}{" "}
                                 <span className="bg-gradient-to-r from-cyan-300 via-blue-400 to-violet-400 bg-clip-text text-transparent">
@@ -339,7 +339,7 @@ const AboutPrinciples = () => {
                             </span>
                         </h2>
 
-                        <p className="principles-description mt-4 w-full max-w-none text-[14px] leading-[1.7] text-blue-100/55 sm:text-[12px] lg:max-w-[360px] lg:text-[12px]">
+                        <p className="principles-description mt-4 w-full max-w-none text-[12px] leading-[1.7] text-blue-100/55 sm:text-[13px] lg:max-w-[360px]">
                             {PrinciplesContent.description}
                         </p>
 

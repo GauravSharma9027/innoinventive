@@ -32,7 +32,7 @@ const ServicesPortfolioTitle = ({ title }) => {
 
     if (!AccentWord) {
         return (
-            <h2 className="services-portfolio-title-single text-[clamp(28px,2vw,32px)] font-semibold leading-[0.98] tracking-[-0.055em] text-white">
+            <h2 className="services-portfolio-title-single text-[clamp(29px,2.5vw,38px)] font-semibold leading-[0.98] tracking-[-0.055em] text-white">
                 {title}
             </h2>
         );
@@ -40,11 +40,11 @@ const ServicesPortfolioTitle = ({ title }) => {
 
     return (
         <h2 className="tracking-[-0.055em]">
-            <span className="services-portfolio-title-primary block text-[clamp(28px,2vw,32px)] font-semibold leading-[0.98] text-white">
+            <span className="services-portfolio-title-primary block text-[clamp(29px,2.5vw,38px)] font-semibold leading-[0.98] text-white">
                 {PrimaryTitle}
             </span>
 
-            <span className="services-portfolio-title-accent mt-1 block bg-gradient-to-r from-cyan-300 via-blue-400 to-violet-400 bg-clip-text text-[clamp(28px,2vw,32px)] font-semibold leading-[0.98] text-transparent">
+            <span className="services-portfolio-title-accent mt-1 block bg-gradient-to-r from-cyan-300 via-blue-400 to-violet-400 bg-clip-text text-[clamp(29px,2.5vw,38px)] font-semibold leading-[0.98] text-transparent">
                 {AccentWord}
             </span>
         </h2>
@@ -1090,7 +1090,7 @@ const ServicesPortfolio = ({ id }) => {
   }
 
   return (
-    <section ref={SectionRef} id={id} className="relative h-[100vh] w-full overflow-hidden bg-[#061633] text-white">
+    <section ref={SectionRef} id={id} className="relative min-h-[100svh] w-full overflow-hidden bg-[#061633] py-10 text-white lg:py-12">
       <ServicesPortfolioBackground activeIndex={activeIndex} />
 
       <div className="pointer-events-none absolute inset-0 z-10">
@@ -1101,8 +1101,8 @@ const ServicesPortfolio = ({ id }) => {
         <div className="absolute inset-0 opacity-[0.025] [background-image:linear-gradient(rgba(255,255,255,0.07)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.07)_1px,transparent_1px)] [background-size:72px_72px]" />
       </div>
 
-      <div className="services-portfolio-shell relative z-20 mx-auto flex h-full w-[94vw] justify-center py-13 lg:w-[65vw]">
-        <div className="pt-5 services-portfolio-foreground relative h-[70vh] w-full max-w-none">
+      <div className="services-portfolio-shell relative z-20 mx-auto flex h-full w-[94vw] flex-col items-center justify-center py-4 lg:w-[65vw]">
+        <div className="services-portfolio-foreground relative min-h-[70vh] w-full max-w-none pt-2 lg:pt-5">
           <span className="pointer-events-none absolute inset-x-3 bottom-[-10px] top-3 rounded-[34px] border border-blue-400/[0.055] bg-[#020B20]/90 shadow-[0_30px_55px_rgba(0,0,0,0.42)]" />
 
           <span className="pointer-events-none absolute -inset-4 rounded-[38px] bg-cyan-400/[0.018] blur-2xl" />
@@ -1130,7 +1130,7 @@ const ServicesPortfolio = ({ id }) => {
                   <div className="flex items-center gap-3">
                     <span className="h-px w-9 bg-gradient-to-r from-cyan-300 to-transparent" />
 
-                    <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-cyan-200/65">SERVICE CAPABILITIES</span>
+                    <span className="font-mono text-[9px] font-semibold uppercase tracking-[0.22em] text-cyan-200/65">SERVICE CAPABILITIES</span>
                   </div>
 
                   <div className="mt-5">
@@ -1140,7 +1140,7 @@ const ServicesPortfolio = ({ id }) => {
                       {ActiveService.subtitle}
                     </p>
 
-                    <p className="services-portfolio-description mt-5 max-w-[500px] text-[10px] leading-[1.72] text-blue-100/48 sm:text-[11px]">
+                    <p className="services-portfolio-description mt-5 max-w-[500px] text-[12px] leading-[1.72] text-blue-100/48 sm:text-[13px]">
                       {ActiveService.description}
                     </p>
                   </div>
@@ -1148,10 +1148,6 @@ const ServicesPortfolio = ({ id }) => {
 
                 <div className="service-portfolio-actions mt-5 flex shrink-0 flex-wrap items-center gap-2.5 lg:mt-4">
                   <HeroActionButton label="See Similar Builds" icon={ArrowUpRight} to="/projects" variant="secondary" />
-
-                  <a href="tel:+919027535618" aria-label="Call us">
-                    <PremiumIconBadge icon={Phone} size="default" />
-                  </a>
                 </div>
               </div>
 
@@ -1185,7 +1181,7 @@ const ServicesPortfolio = ({ id }) => {
                         BOTTOM NAVIGATION
                     ========================================= */}
 
-          <div className="absolute bottom-[-60px] left-0 right-0 z-40 flex items-center gap-5 px-10">
+          <div className="relative z-40 mt-5 flex items-center gap-2.5 px-1 sm:gap-5 sm:px-6 lg:mt-6 lg:px-10">
             <button type="button" onClick={() => setIsServiceMenuOpen(true)}>
               <PremiumIconBadge icon={Filter} size="default" />
             </button>
@@ -1712,7 +1708,10 @@ const ServicesPortfolio = ({ id }) => {
                 @media (max-width: 1023px) {
                     #services-portfolio {
                         height:
-                            100vh;
+                            auto;
+
+                        min-height:
+                            100svh;
                     }
 
                     #services-portfolio
@@ -2043,6 +2042,9 @@ const ServicesPortfolio = ({ id }) => {
                 @media (max-width: 767px) {
                     #services-portfolio {
                         height:
+                            auto;
+
+                        min-height:
                             100svh;
                     }
 

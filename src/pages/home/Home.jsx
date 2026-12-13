@@ -12,7 +12,7 @@ const Home = () => {
     return (
         <div className="flex flex-col items-center justify-center bg-[#061633] text-white">
             <Hero />
-            <div className="mt-20">
+            <div className="mt-4 sm:mt-6 w-full">
                 <Stats />
 
             </div>

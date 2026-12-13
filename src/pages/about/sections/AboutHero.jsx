@@ -346,7 +346,7 @@ const AboutMediaConsole = () => {
 
 const AboutHero = () => {
     return (
-        <section id="about-hero" className="relative h-full lg:h-[calc(100svh-92px)] w-full overflow-hidden bg-[#061633] text-white">
+        <section id="about-hero" className="relative h-full lg:min-h-[calc(100svh-92px)] w-full overflow-hidden bg-[#061633] text-white">
             {/* =================================================
                 BACKGROUND
             ================================================= */}
@@ -365,7 +365,7 @@ const AboutHero = () => {
                 MASTER CONTAINER
             ================================================= */}
 
-            <div className="relative z-20  h-fit w-full max-w-[1400px]  lg:h-[85vh] flex lg:items-center px-6 pb-25 lg:pb-0 lg:px-8">
+            <div className="relative z-20  h-fit w-full max-w-[1400px]  lg:min-h-[85svh] flex lg:items-center px-6 pb-10 lg:pb-0 lg:px-8">
                 <div className="grid w-full min-w-0 grid-cols-1 items-start content-start gap-16 lg:grid-cols-[minmax(0,610px)_minmax(0,1fr)]">
                     {/* =================================================
         LEFT
@@ -373,23 +373,23 @@ const AboutHero = () => {
 
                     <div className="min-w-0 h-fit max-w-[610px] py-5 lg:h-full">
                         <div className="inline-flex items-center gap-3">
-                            <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-cyan-300 sm:text-[11px] lg:text-[12px]">
+                            <span className="text-[8px] font-semibold uppercase tracking-[0.18em] text-cyan-300">
                                 {AboutHeroContent.badge}
                             </span>
 
                             <span className="h-px w-11 bg-gradient-to-r from-cyan-300 via-blue-400 to-transparent" />
                         </div>
 
-                        <h1 className="mt-4 text-5xl font-semibold leading-[0.96] tracking-[-0.045em] sm:text-[48px] lg:text-[54px] xl:text-[60px]">
+                        <h1 className="mt-4 text-[clamp(42px,3.8vw,50px)] font-semibold leading-[0.96] tracking-[-0.045em]">
                             {AboutHeroContent.headingPrimary}{" "}
                             <span className="bg-gradient-to-r from-cyan-300 via-blue-400 to-violet-400 bg-clip-text text-transparent">{AboutHeroContent.headingAccent}</span>
                         </h1>
 
-                        <p className="mt-5 max-w-[570px] text-[18px] font-medium leading-[1.28] tracking-[-0.02em] text-blue-100/90 sm:text-[21px] lg:text-[20px]">
+                        <p className="mt-5 max-w-[570px] text-[15px] font-medium leading-[1.28] tracking-[-0.02em] text-blue-100/90 sm:text-[17px]">
                             {AboutHeroContent.subheading}
                         </p>
 
-                        <p className="mt-4 max-w-[550px] text-[11px] leading-5 text-white/48 sm:text-[12px] sm:leading-6 lg:text-[13px]">{AboutHeroContent.description}</p>
+                        <p className="mt-4 max-w-[550px] text-[16px] leading-5 text-white/48 sm:text-[13px] sm:leading-6">{AboutHeroContent.description}</p>
 
                         <div className="mt-7 flex flex-wrap items-center gap-5">
                             <HeroActionButton label={AboutHeroContent.primaryButton} icon={ArrowRight} to="/about#journey" variant="primary" />

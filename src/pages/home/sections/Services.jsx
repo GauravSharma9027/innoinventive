@@ -483,13 +483,13 @@ const Services = () => {
                         <div className="inline-flex w-fit items-center gap-2 rounded-full border border-cyan-300/15 bg-cyan-300/[0.035] px-2.5 py-[5px] shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
                             <span className="h-[5px] w-[5px] rounded-full bg-cyan-300 shadow-[0_0_7px_rgba(25,211,255,0.7)]" />
 
-                            <span className="text-[7px] font-semibold uppercase tracking-[0.18em] text-cyan-100/65">
+                            <span className="text-[9px] font-semibold uppercase tracking-[0.18em] text-cyan-100/65">
                                 Our Services
                             </span>
                         </div>
 
                         {/* Heading */}
-                        <h2 className="mt-3 w-full max-w-none text-[34px] font-semibold leading-[1.02] tracking-[-0.04em] text-white sm:text-[42px] lg:max-w-[290px] lg:text-[29px]">
+                        <h2 className="mt-3 w-full max-w-none text-[clamp(29px,2.5vw,38px)] font-semibold leading-[1.02] tracking-[-0.04em] text-white lg:max-w-[290px]">
                             End-to-End Tech Solutions
                             <br className="lg:hidden" />
                             <span className="bg-gradient-to-r from-cyan-300 via-blue-400 to-violet-400 bg-clip-text text-transparent">
@@ -498,7 +498,7 @@ const Services = () => {
                         </h2>
 
                         {/* Description */}
-                        <p className="mt-4 w-full max-w-none text-[13px] font-medium leading-[1.7] text-blue-100/55 lg:max-w-[275px] lg:text-[12px]">
+                        <p className="mt-4 w-full max-w-none text-[12px] sm:text-[13px] font-medium leading-[1.7] text-blue-100/55 lg:max-w-[275px]">
                             We don&apos;t just build websites. We build
                             systems that think, connect and grow — so you can
                             focus on what matters.

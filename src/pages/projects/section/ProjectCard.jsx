@@ -155,7 +155,7 @@ const ProjectCard = ({
                             Laptop/Desktop: one line
                         ================================================= */}
 
-                        <h3 className="truncate text-[24px] font-semibold leading-[1.08] tracking-[-0.04em] text-white">
+                        <h3 className="truncate text-[15px] sm:text-[17px] font-semibold leading-[1.08] tracking-[-0.04em] text-white">
                             {ProjectData.title}
                         </h3>
 
@@ -164,7 +164,7 @@ const ProjectCard = ({
                             Laptop/Desktop: two lines
                         ================================================= */}
 
-                        <p className="mt-2 line-clamp-2 min-h-[33px] leading-[1.65] text-white/42">
+                        <p className="mt-2 line-clamp-2 min-h-[33px] text-[10px] sm:text-[11px] leading-[1.65] text-white/42">
                             {ProjectData.description}
                         </p>
 
