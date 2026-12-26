@@ -3,6 +3,7 @@ import { useEffect, useState } from "react"
 
 import HeroActionButton from "../../../components/UI/HeroActionButton"
 import PremiumIconBadge from "../../../components/UI/PremiumIconBadge"
+import { ImageSkeleton } from "../../../components/skeletons/SkeletonPrimitives"
 
 /* =========================================================
    ABOUT HERO CONTENT
@@ -56,6 +57,19 @@ const AboutVideoSlides = [
 
 const AboutVideoLayer = ({ slide, index, activeIndex }) => {
     const IsActive = activeIndex === index
+    const [isLoaded, setIsLoaded] = useState(false)
+
+    useEffect(() => {
+        if (!IsActive || isLoaded) {
+            return
+        }
+
+        const fallbackTimer = window.setTimeout(() => {
+            setIsLoaded(true)
+        }, 3500)
+
+        return () => window.clearTimeout(fallbackTimer)
+    }, [IsActive, isLoaded])
 
     return (
         <div
@@ -65,10 +79,15 @@ const AboutVideoLayer = ({ slide, index, activeIndex }) => {
             ].join(" ")}
             aria-hidden={!IsActive}
         >
+            {IsActive && !isLoaded && (
+                <ImageSkeleton className="pointer-events-none absolute inset-0 z-10 rounded-none" />
+            )}
             <iframe
                 className="pointer-events-none absolute left-1/2 top-1/2 h-[112%] w-[112%] -translate-x-1/2 -translate-y-1/2 scale-[1.015]"
                 src={`https://www.youtube-nocookie.com/embed/${slide.videoId}?autoplay=1&mute=1&loop=1&playlist=${slide.videoId}&controls=0&modestbranding=1&rel=0&playsinline=1&iv_load_policy=3&disablekb=1`}
                 title={slide.title}
+                loading={IsActive ? "eager" : "lazy"}
+                onLoad={() => setIsLoaded(true)}
                 allow="autoplay; encrypted-media; picture-in-picture"
                 allowFullScreen
                 tabIndex={-1}

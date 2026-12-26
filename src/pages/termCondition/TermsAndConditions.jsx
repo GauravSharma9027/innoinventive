@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react"
 import PremiumIconBadge from "../../components/UI/PremiumIconBadge"
 
-import { ArrowUp, ArrowRight, ArrowUpRight, ChevronDown, FileText, Scale, ShieldCheck, Handshake, Gavel, ClipboardCheck, LockKeyhole } from "lucide-react"
+import { ArrowUp, ArrowRight, ArrowUpRight, ChevronDown, FileText, Scale, Handshake, Gavel, ClipboardCheck, LockKeyhole } from "lucide-react"
 
 const LastUpdated = "24 October 2026"
 

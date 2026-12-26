@@ -6,7 +6,6 @@ import {
     ArrowUpRight,
     ChevronDown,
     Filter,
-    Phone,
     X,
 } from "lucide-react";
 import {
@@ -377,98 +376,62 @@ const ServicesPortfolio = ({ id }) => {
   const SectionRef = useRef(null)
 
   const ActiveIndexRef = useRef(0)
-
-  const IsMenuOpenRef = useRef(false)
-
-  const IsSectionLockedRef = useRef(false)
-
-  const IsPreparingLockRef = useRef(false)
-
   const IsTransitionLockedRef = useRef(false)
-
-  const PreviousBodyOverflowRef = useRef("")
-
-  const PreviousHtmlOverflowRef = useRef("")
-
   const TransitionTimerRef = useRef(null)
-
-  const PrepareLockTimerRef = useRef(null)
-
-  /*
-   * TABLET / PHONE TOUCH STATE
-   */
-
-  const TouchStartYRef = useRef(0)
-
-  const TouchStartXRef = useRef(0)
-
-  const TouchTrackingRef = useRef(false)
-
-  /*
-   * Important:
-   * If touch begins inside capability list,
-   * parent service-snap must NOT consume it.
-   */
-
-  const TouchStartedInsideCapabilitiesRef = useRef(false)
-
   const TotalServices = ServicesPortfolioData.length
-
   const ActiveService = ServicesPortfolioData[activeIndex]
 
   useEffect(() => {
     ActiveIndexRef.current = activeIndex
   }, [activeIndex])
 
+  // Lock page scroll only while the service directory modal is open.
   useEffect(() => {
-    IsMenuOpenRef.current = isServiceMenuOpen
-  }, [isServiceMenuOpen])
-
-  const LockDocumentScroll = () => {
-    if (IsSectionLockedRef.current) {
-      return
+    if (!isServiceMenuOpen) {
+      return undefined
     }
 
-    PreviousBodyOverflowRef.current = document.body.style.overflow
-
-    PreviousHtmlOverflowRef.current = document.documentElement.style.overflow
-
+    const previousBodyOverflow = document.body.style.overflow
+    const previousHtmlOverflow = document.documentElement.style.overflow
     document.body.style.overflow = "hidden"
-
     document.documentElement.style.overflow = "hidden"
 
-    IsSectionLockedRef.current = true
-  }
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") {
+        setIsServiceMenuOpen(false)
+      }
+    }
 
-  const UnlockDocumentScroll = () => {
-    document.body.style.overflow = PreviousBodyOverflowRef.current
+    window.addEventListener("keydown", handleKeyDown)
 
-    document.documentElement.style.overflow = PreviousHtmlOverflowRef.current
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown)
+      document.body.style.overflow = previousBodyOverflow
+      document.documentElement.style.overflow = previousHtmlOverflow
+    }
+  }, [isServiceMenuOpen])
 
-    IsSectionLockedRef.current = false
-
-    IsPreparingLockRef.current = false
-  }
+  useEffect(() => {
+    return () => {
+      if (TransitionTimerRef.current) {
+        window.clearTimeout(TransitionTimerRef.current)
+      }
+    }
+  }, [])
 
   const ChangeSlide = (Direction) => {
     if (IsTransitionLockedRef.current) {
       return false
     }
 
-    const CurrentIndex = ActiveIndexRef.current
-
-    const NextIndex = CurrentIndex + Direction
-
+    const NextIndex = ActiveIndexRef.current + Direction
     if (NextIndex < 0 || NextIndex >= TotalServices) {
       return false
     }
 
     IsTransitionLockedRef.current = true
-
     setSlideDirection(Direction > 0 ? "down" : "up")
-
     ActiveIndexRef.current = NextIndex
-
     setActiveIndex(NextIndex)
 
     if (TransitionTimerRef.current) {
@@ -477,580 +440,30 @@ const ServicesPortfolio = ({ id }) => {
 
     TransitionTimerRef.current = window.setTimeout(() => {
       IsTransitionLockedRef.current = false
-    }, 900)
+    }, 650)
 
     return true
   }
 
-  /* =========================================================
-       ORIGINAL DESKTOP ENTRY
-    ========================================================= */
-
-  const EnterSectionExperience = (Direction) => {
+  const ScrollPastSection = (Direction) => {
     const SectionElement = SectionRef.current
-
-    if (!SectionElement || IsSectionLockedRef.current || IsPreparingLockRef.current) {
-      return
-    }
-
-    const Rect = SectionElement.getBoundingClientRect()
-
-    const ViewportHeight = window.innerHeight
-
-    const IsEnteringFromTop = Direction > 0 && Rect.top > 0 && Rect.top < ViewportHeight * 0.92
-
-    const IsEnteringFromBottom = Direction < 0 && Rect.bottom < ViewportHeight && Rect.bottom > ViewportHeight * 0.08
-
-    if (!IsEnteringFromTop && !IsEnteringFromBottom) {
-      return
-    }
-
-    IsPreparingLockRef.current = true
-
-    const TargetScrollTop = window.scrollY + Rect.top
-
-    window.scrollTo({
-      top: TargetScrollTop,
-      behavior: "smooth",
-    })
-
-    if (PrepareLockTimerRef.current) {
-      window.clearTimeout(PrepareLockTimerRef.current)
-    }
-
-    PrepareLockTimerRef.current = window.setTimeout(() => {
-      LockDocumentScroll()
-    }, 420)
-  }
-
-  /* =========================================================
-       RESPONSIVE ENTRY
-    ========================================================= */
-
-  const EnterResponsiveSectionExperience = (Direction) => {
-    const SectionElement = SectionRef.current
-
-    if (!SectionElement || IsSectionLockedRef.current || IsPreparingLockRef.current) {
-      return
-    }
-
-    const Rect = SectionElement.getBoundingClientRect()
-
-    const ViewportHeight = window.innerHeight
-
-    const IsEnteringFromTop = Direction > 0 && Rect.top > -ViewportHeight * 0.12 && Rect.top < ViewportHeight * 0.84
-
-    const IsEnteringFromBottom = Direction < 0 && Rect.bottom > ViewportHeight * 0.16 && Rect.bottom < ViewportHeight * 1.12
-
-    if (!IsEnteringFromTop && !IsEnteringFromBottom) {
-      return
-    }
-
-    IsPreparingLockRef.current = true
-
-    const TargetScrollTop = window.scrollY + Rect.top
-
-    window.scrollTo({
-      top: TargetScrollTop,
-      behavior: "smooth",
-    })
-
-    if (PrepareLockTimerRef.current) {
-      window.clearTimeout(PrepareLockTimerRef.current)
-    }
-
-    PrepareLockTimerRef.current = window.setTimeout(() => {
-      LockDocumentScroll()
-    }, 420)
-  }
-
-  /* =========================================================
-       ORIGINAL DESKTOP EXIT
-    ========================================================= */
-
-  const LeaveSectionExperience = (Direction) => {
-    const SectionElement = SectionRef.current
-
     if (!SectionElement) {
       return
     }
 
     const Rect = SectionElement.getBoundingClientRect()
-
     const SectionTop = window.scrollY + Rect.top
-
     const SectionBottom = SectionTop + SectionElement.offsetHeight
 
-    UnlockDocumentScroll()
-
-    IsTransitionLockedRef.current = false
-
-    if (Direction > 0) {
-      window.scrollTo({
-        top: SectionBottom + 2,
-        behavior: "smooth",
-      })
-    } else {
-      window.scrollTo({
-        top: Math.max(0, SectionTop - Math.round(window.innerHeight * 0.78)),
-        behavior: "smooth",
-      })
-    }
+    window.scrollTo({
+      top: Direction > 0 ? SectionBottom + 2 : Math.max(0, SectionTop - Math.round(window.innerHeight * 0.78)),
+      behavior: "smooth",
+    })
   }
-
-  /* =========================================================
-       LAPTOP / DESKTOP WHEEL
-       ORIGINAL SYSTEM PRESERVED
-    ========================================================= */
-
-  useEffect(() => {
-    const HandleWheel = (event) => {
-      const DeltaY = event.deltaY
-
-      if (Math.abs(DeltaY) < 2) {
-        return
-      }
-
-      const Direction = DeltaY > 0 ? 1 : -1
-
-      if (IsMenuOpenRef.current) {
-        const Target = event.target
-
-        if (Target instanceof Element && Target.closest(".service-menu-scroll")) {
-          return
-        }
-
-        event.preventDefault()
-
-        return
-      }
-
-      const SectionElement = SectionRef.current
-
-      if (!SectionElement) {
-        return
-      }
-
-      /*
-       * IMPORTANT:
-       * Tablet/phone wheel inside the
-       * capabilities list belongs to
-       * the inner list, not the parent slider.
-       */
-
-      if (window.innerWidth < 1024) {
-        const Target = event.target
-
-        if (Target instanceof Element && Target.closest(".service-portfolio-grid")) {
-          return
-        }
-      }
-
-      const Rect = SectionElement.getBoundingClientRect()
-
-      const ViewportHeight = window.innerHeight
-
-      const SectionIsVisible = Rect.top < ViewportHeight * 0.96 && Rect.bottom > ViewportHeight * 0.08
-
-      if (!SectionIsVisible) {
-        return
-      }
-
-      if (!IsSectionLockedRef.current) {
-        const IsApproachingDown = Direction > 0 && Rect.top > -20 && Rect.top < ViewportHeight * 0.82
-
-        const IsApproachingUp = Direction < 0 && Rect.bottom > ViewportHeight * 0.18 && Rect.bottom < ViewportHeight + 20
-
-        if (IsApproachingDown || IsApproachingUp) {
-          event.preventDefault()
-
-          if (window.innerWidth < 1024) {
-            EnterResponsiveSectionExperience(Direction)
-          } else {
-            EnterSectionExperience(Direction)
-          }
-
-          return
-        }
-
-        return
-      }
-
-      event.preventDefault()
-      event.stopPropagation()
-
-      const CurrentIndex = ActiveIndexRef.current
-
-      const IsAtFirstSlide = CurrentIndex === 0
-
-      const IsAtLastSlide = CurrentIndex === TotalServices - 1
-
-      if (Direction > 0 && IsAtLastSlide) {
-        LeaveSectionExperience(1)
-
-        return
-      }
-
-      if (Direction < 0 && IsAtFirstSlide) {
-        LeaveSectionExperience(-1)
-
-        return
-      }
-
-      if (IsTransitionLockedRef.current) {
-        return
-      }
-
-      ChangeSlide(Direction)
-    }
-
-    window.addEventListener("wheel", HandleWheel, {
-      passive: false,
-      capture: true,
-    })
-
-    return () => {
-      window.removeEventListener("wheel", HandleWheel, true)
-    }
-  }, [TotalServices])
-
-  /* =========================================================
-       TABLET + PHONE TOUCH SNAP
-    ========================================================= */
-
-  useEffect(() => {
-    const HandleTouchStart = (event) => {
-      if (window.innerWidth >= 1024) {
-        return
-      }
-
-      if (IsMenuOpenRef.current) {
-        TouchTrackingRef.current = false
-
-        TouchStartedInsideCapabilitiesRef.current = false
-
-        return
-      }
-
-      const Target = event.target
-
-      /*
-       * CRITICAL:
-       * Touch started inside capability
-       * cards => let native inner scroll
-       * handle the gesture.
-       */
-
-      if (Target instanceof Element && Target.closest(".service-portfolio-grid")) {
-        TouchTrackingRef.current = false
-
-        TouchStartedInsideCapabilitiesRef.current = true
-
-        return
-      }
-
-      TouchStartedInsideCapabilitiesRef.current = false
-
-      const Touch = event.touches[0]
-
-      if (!Touch) {
-        return
-      }
-
-      const SectionElement = SectionRef.current
-
-      if (!SectionElement) {
-        return
-      }
-
-      const Rect = SectionElement.getBoundingClientRect()
-
-      const ViewportHeight = window.innerHeight
-
-      const SectionIsVisible = Rect.top < ViewportHeight * 0.98 && Rect.bottom > ViewportHeight * 0.02
-
-      if (!SectionIsVisible) {
-        TouchTrackingRef.current = false
-
-        return
-      }
-
-      TouchStartYRef.current = Touch.clientY
-
-      TouchStartXRef.current = Touch.clientX
-
-      TouchTrackingRef.current = true
-    }
-
-    const HandleTouchMove = (event) => {
-      if (window.innerWidth >= 1024) {
-        return
-      }
-
-      /*
-       * Inner capability scrolling:
-       * NEVER consume the gesture here.
-       */
-
-      if (TouchStartedInsideCapabilitiesRef.current) {
-        return
-      }
-
-      if (!TouchTrackingRef.current || IsMenuOpenRef.current) {
-        return
-      }
-
-      const Target = event.target
-
-      if (Target instanceof Element && Target.closest(".service-portfolio-grid")) {
-        return
-      }
-
-      if (IsSectionLockedRef.current) {
-        event.preventDefault()
-
-        return
-      }
-
-      const Touch = event.touches[0]
-
-      if (!Touch) {
-        return
-      }
-
-      const DeltaY = TouchStartYRef.current - Touch.clientY
-
-      const DeltaX = TouchStartXRef.current - Touch.clientX
-
-      if (Math.abs(DeltaY) <= Math.abs(DeltaX)) {
-        return
-      }
-
-      if (Math.abs(DeltaY) < 18) {
-        return
-      }
-
-      const SectionElement = SectionRef.current
-
-      if (!SectionElement) {
-        return
-      }
-
-      const Rect = SectionElement.getBoundingClientRect()
-
-      const ViewportHeight = window.innerHeight
-
-      const Direction = DeltaY > 0 ? 1 : -1
-
-      const IsApproachingDown = Direction > 0 && Rect.top > -ViewportHeight * 0.12 && Rect.top < ViewportHeight * 0.84
-
-      const IsApproachingUp = Direction < 0 && Rect.bottom > ViewportHeight * 0.16 && Rect.bottom < ViewportHeight * 1.12
-
-      if (IsApproachingDown || IsApproachingUp) {
-        event.preventDefault()
-      }
-    }
-
-    const HandleTouchEnd = (event) => {
-      if (window.innerWidth >= 1024) {
-        TouchTrackingRef.current = false
-
-        return
-      }
-
-      /*
-       * If gesture began inside the
-       * capabilities list, don't send
-       * it to the service slider.
-       */
-
-      if (TouchStartedInsideCapabilitiesRef.current) {
-        TouchStartedInsideCapabilitiesRef.current = false
-
-        TouchTrackingRef.current = false
-
-        return
-      }
-
-      if (!TouchTrackingRef.current) {
-        return
-      }
-
-      TouchTrackingRef.current = false
-
-      if (IsMenuOpenRef.current) {
-        return
-      }
-
-      const ChangedTouch = event.changedTouches?.[0]
-
-      if (!ChangedTouch) {
-        return
-      }
-
-      const DeltaY = TouchStartYRef.current - ChangedTouch.clientY
-
-      const DeltaX = TouchStartXRef.current - ChangedTouch.clientX
-
-      if (Math.abs(DeltaY) <= Math.abs(DeltaX)) {
-        return
-      }
-
-      if (Math.abs(DeltaY) < 48) {
-        return
-      }
-
-      const Direction = DeltaY > 0 ? 1 : -1
-
-      const SectionElement = SectionRef.current
-
-      if (!SectionElement) {
-        return
-      }
-
-      /*
-       * Already inside locked portfolio.
-       */
-
-      if (IsSectionLockedRef.current) {
-        event.preventDefault()
-
-        const CurrentIndex = ActiveIndexRef.current
-
-        const IsAtFirstSlide = CurrentIndex === 0
-
-        const IsAtLastSlide = CurrentIndex === TotalServices - 1
-
-        if (Direction > 0 && IsAtLastSlide) {
-          LeaveSectionExperience(1)
-
-          return
-        }
-
-        if (Direction < 0 && IsAtFirstSlide) {
-          LeaveSectionExperience(-1)
-
-          return
-        }
-
-        if (IsTransitionLockedRef.current) {
-          return
-        }
-
-        ChangeSlide(Direction)
-
-        return
-      }
-
-      const Rect = SectionElement.getBoundingClientRect()
-
-      const ViewportHeight = window.innerHeight
-
-      const IsEnteringFromTop = Direction > 0 && Rect.top > -ViewportHeight * 0.12 && Rect.top < ViewportHeight * 0.84
-
-      const IsEnteringFromBottom = Direction < 0 && Rect.bottom > ViewportHeight * 0.16 && Rect.bottom < ViewportHeight * 1.12
-
-      if (IsEnteringFromTop || IsEnteringFromBottom) {
-        EnterResponsiveSectionExperience(Direction)
-      }
-    }
-
-    window.addEventListener("touchstart", HandleTouchStart, {
-      passive: true,
-      capture: true,
-    })
-
-    window.addEventListener("touchmove", HandleTouchMove, {
-      passive: false,
-      capture: true,
-    })
-
-    window.addEventListener("touchend", HandleTouchEnd, {
-      passive: false,
-      capture: true,
-    })
-
-    return () => {
-      window.removeEventListener("touchstart", HandleTouchStart, true)
-
-      window.removeEventListener("touchmove", HandleTouchMove, true)
-
-      window.removeEventListener("touchend", HandleTouchEnd, true)
-    }
-  }, [TotalServices])
-
-  /* =========================================================
-       KEYBOARD
-    ========================================================= */
-
-  useEffect(() => {
-    const HandleKeyDown = (event) => {
-      if (IsMenuOpenRef.current) {
-        if (event.key === "Escape") {
-          setIsServiceMenuOpen(false)
-        }
-
-        return
-      }
-
-      if (!IsSectionLockedRef.current) {
-        return
-      }
-
-      if (event.key === "ArrowDown" || event.key === "PageDown") {
-        event.preventDefault()
-
-        if (ActiveIndexRef.current < TotalServices - 1) {
-          ChangeSlide(1)
-        } else {
-          LeaveSectionExperience(1)
-        }
-      }
-
-      if (event.key === "ArrowUp" || event.key === "PageUp") {
-        event.preventDefault()
-
-        if (ActiveIndexRef.current > 0) {
-          ChangeSlide(-1)
-        } else {
-          LeaveSectionExperience(-1)
-        }
-      }
-
-      if (event.key === "Escape") {
-        UnlockDocumentScroll()
-      }
-    }
-
-    window.addEventListener("keydown", HandleKeyDown)
-
-    return () => {
-      window.removeEventListener("keydown", HandleKeyDown)
-    }
-  }, [TotalServices])
-
-  /* =========================================================
-       CLEANUP
-    ========================================================= */
-
-  useEffect(() => {
-    return () => {
-      UnlockDocumentScroll()
-
-      if (TransitionTimerRef.current) {
-        window.clearTimeout(TransitionTimerRef.current)
-      }
-
-      if (PrepareLockTimerRef.current) {
-        window.clearTimeout(PrepareLockTimerRef.current)
-      }
-    }
-  }, [])
 
   const GoToNextService = () => {
     if (ActiveIndexRef.current === TotalServices - 1) {
-      LeaveSectionExperience(1)
-
+      ScrollPastSection(1)
       return
     }
 
@@ -1059,8 +472,7 @@ const ServicesPortfolio = ({ id }) => {
 
   const GoToPreviousService = () => {
     if (ActiveIndexRef.current === 0) {
-      LeaveSectionExperience(-1)
-
+      ScrollPastSection(-1)
       return
     }
 

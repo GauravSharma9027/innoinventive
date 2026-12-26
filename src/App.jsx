@@ -1,52 +1,24 @@
-// import { BrowserRouter, Route, Routes } from 'react-router-dom'
-
-// import Layout from './Layout/Layout'
-// import Home from './pages/home/Home'
-// import About from './pages/about/About'
-// import Services from './pages/services/Services'
-// import Projects from './pages/projects/Projects'
-// import ContactUs from './pages/contact/ContactUs'
-// import ScrollToTop from './components/commonSection/ScrollToTop'
-// import PrivacyPolicy from './pages/Privacy/PrivacyPolicy'
-// import TermsAndConditions from "./pages/termCondition/TermsAndConditions"
-
-
-// const App = () => {
-//     return (
-//       <BrowserRouter>
-//         <ScrollToTop />
-//         <Routes>
-//           <Route path="/" element={<Layout />}>
-//             <Route index element={<Home />} />
-//             <Route path="/home" element={<Home />} />
-//             <Route path="/about" element={<About />} />
-//             <Route path="/services" element={<Services />} />
-//             <Route path="/projects" element={<Projects />} />
-//             <Route path="/contact" element={<ContactUs />} />
-//             <Route path="/privacy-policy" element={<PrivacyPolicy />} />
-//             <Route path="/terms-and-conditions" element={<TermsAndConditions />} />
-//             <Route path="*" element={<Home />} />
-//           </Route>
-//         </Routes>
-//       </BrowserRouter>
-//     )
-// }
-
-// export default App
-
-
+import { lazy, Suspense } from "react"
 import { BrowserRouter, Route, Routes } from "react-router-dom"
 import { Helmet, HelmetProvider } from "react-helmet-async"
 
 import Layout from "./Layout/Layout"
 import Home from "./pages/home/Home"
-import About from "./pages/about/About"
-import Services from "./pages/services/Services"
-import Projects from "./pages/projects/Projects"
-import ContactUs from "./pages/contact/ContactUs"
 import ScrollToTop from "./components/commonSection/ScrollToTop"
-import PrivacyPolicy from "./pages/Privacy/PrivacyPolicy"
-import TermsAndConditions from "./pages/termCondition/TermsAndConditions"
+import {
+  AboutPageSkeleton,
+  ContactPageSkeleton,
+  LegalPageSkeleton,
+  ProjectsPageSkeleton,
+  ServicesPageSkeleton,
+} from "./components/skeletons/PageSkeletons"
+
+const About = lazy(() => import("./pages/about/About"))
+const Services = lazy(() => import("./pages/services/Services"))
+const Projects = lazy(() => import("./pages/projects/Projects"))
+const ContactUs = lazy(() => import("./pages/contact/ContactUs"))
+const PrivacyPolicy = lazy(() => import("./pages/Privacy/PrivacyPolicy"))
+const TermsAndConditions = lazy(() => import("./pages/termCondition/TermsAndConditions"))
 
 const SiteSEO = ({ title, description, path }) => {
   const siteUrl = "https://innoinventive.com"
@@ -71,12 +43,18 @@ const SiteSEO = ({ title, description, path }) => {
   )
 }
 
-const PageWithSEO = ({ Component, title, description, path }) => {
+const PageWithSEO = ({ Component, Fallback, title, description, path }) => {
   return (
     <>
       <SiteSEO title={title} description={description} path={path} />
 
-      <Component />
+      {Fallback ? (
+        <Suspense fallback={<Fallback />}>
+          <Component />
+        </Suspense>
+      ) : (
+        <Component />
+      )}
     </>
   )
 }
@@ -118,6 +96,7 @@ const App = () => {
               element={
                 <PageWithSEO
                   Component={About}
+                  Fallback={AboutPageSkeleton}
                   title="About Us | InnoInventive"
                   description="Learn about InnoInventive and our approach to intelligent automation, business efficiency, and technology-driven growth."
                   path="/about"
@@ -130,6 +109,7 @@ const App = () => {
               element={
                 <PageWithSEO
                   Component={Services}
+                  Fallback={ServicesPageSkeleton}
                   title="AI Automation Services | InnoInventive"
                   description="Explore InnoInventive's AI automation, workflow optimization, and custom business automation services."
                   path="/services"
@@ -142,6 +122,7 @@ const App = () => {
               element={
                 <PageWithSEO
                   Component={Projects}
+                  Fallback={ProjectsPageSkeleton}
                   title="Our Projects | InnoInventive"
                   description="Explore InnoInventive's projects and discover how intelligent automation can improve business processes."
                   path="/projects"
@@ -154,6 +135,7 @@ const App = () => {
               element={
                 <PageWithSEO
                   Component={ContactUs}
+                  Fallback={ContactPageSkeleton}
                   title="Contact Us | InnoInventive"
                   description="Contact InnoInventive to discuss your business automation needs and find the right solution for your goals."
                   path="/contact"
@@ -166,6 +148,7 @@ const App = () => {
               element={
                 <PageWithSEO
                   Component={PrivacyPolicy}
+                  Fallback={LegalPageSkeleton}
                   title="Privacy Policy | InnoInventive"
                   description="Read the InnoInventive Privacy Policy to understand how information is collected, used, and protected."
                   path="/privacy-policy"
@@ -178,6 +161,7 @@ const App = () => {
               element={
                 <PageWithSEO
                   Component={TermsAndConditions}
+                  Fallback={LegalPageSkeleton}
                   title="Terms and Conditions | InnoInventive"
                   description="Read the terms and conditions governing the use of the InnoInventive website and services."
                   path="/terms-and-conditions"

@@ -14,6 +14,7 @@ import {
     useMemo,
     useState,
 } from "react";
+import { SkeletonImage } from "../../../components/skeletons/SkeletonPrimitives";
 
 import PremiumButton from "../../../components/UI/PremiumButton";
 import PremiumIconBadge from "../../../components/UI/PremiumIconBadge";
@@ -209,9 +210,10 @@ const ProjectModal = ({
 
                                 <div className="relative h-[190px] overflow-hidden rounded-[13px] bg-[#061633] sm:h-[235px] lg:h-[275px]">
 
-                                    <img
+                                    <SkeletonImage
                                         src={ActiveImage}
                                         alt={project.title}
+                                        loading="eager"
                                         className="h-full w-full object-contain"
                                     />
 
@@ -261,9 +263,10 @@ const ProjectModal = ({
                                                         : "border-white/[0.08] hover:border-cyan-300/25",
                                                 ].join(" ")}
                                             >
-                                                <img
+                                                <SkeletonImage
                                                     src={Image}
                                                     alt={`${project.title} preview ${Index + 1}`}
+                                                    loading="lazy"
                                                     className="h-full w-full rounded-[7px] object-cover transition-transform duration-500 group-hover:scale-[1.04]"
                                                 />
 

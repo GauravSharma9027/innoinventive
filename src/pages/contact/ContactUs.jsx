@@ -1,8 +1,7 @@
-import React, { useEffect } from 'react';
+import { useEffect } from 'react';
 import ContactHero from './section/ContactHero';
 import ContactFormSection from './section/ContactFormSection';
 import ContactAvailability from './section/ContactAvailability';
-// import ContactMapSection from './section/ContactMapSection'
 
 const ContactUs = () => {
     useEffect(() => {
@@ -39,7 +38,6 @@ const ContactUs = () => {
         <div>
             <ContactHero />
             <ContactFormSection id="contact-form" />
-            {/* <ContactMapSection /> */}
             <ContactAvailability />
         </div>
     );

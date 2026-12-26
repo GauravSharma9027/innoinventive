@@ -151,17 +151,6 @@ const FooterSocialLinkData = [
     href: "https://www.linkedin.com/company/innoinventive/",
     icon: "in",
   },
-  
-  //   {
-  //     label: "YouTube",
-  //     href: "#",
-  //     icon: "▶",
-  //   },
-  //   {
-  //     label: "Instagram",
-  //     href: "#",
-  //     icon: "◎",
-  //   },
 ]
 
 /* =========================================================
@@ -187,10 +176,18 @@ function FooterBrandSection() {
             <img
               src={FooterBrandLogo}
               alt="InnoInventive"
+              loading="lazy"
+              decoding="async"
               className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-[1.03]"
             />
           </div>
-          <img src={FooterLogoText} alt="InnoInventive" className="h-20 w-60 object-contain transition-transform duration-300 group-hover:scale-[1.03]" />
+          <img
+            src={FooterLogoText}
+            alt="InnoInventive"
+            loading="lazy"
+            decoding="async"
+            className="h-20 w-60 object-contain transition-transform duration-300 group-hover:scale-[1.03]"
+          />
         </NavLink>
 
         {/* =================================================

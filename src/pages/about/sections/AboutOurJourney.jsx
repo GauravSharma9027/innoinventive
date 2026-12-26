@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react"
 import { ArrowUpRight, Flag, Layers, Pause, Play, Sparkles } from "lucide-react"
+import { SkeletonImage } from "../../../components/skeletons/SkeletonPrimitives"
 
 /* --------------------------------------------------------------------------
  * INNOINVENTIVE — ABOUT OUR JOURNEY
@@ -249,11 +250,11 @@ export default function AboutOurJourney({ milestones = JOURNEY_MILESTONES }) {
             <div className="absolute inset-[10%_12%_4%_4%] rounded-[32px] bg-[rgba(23,105,255,0.23)] blur-[47px] max-sm:blur-[30px]" aria-hidden="true" />
 
             <div className="absolute inset-0 mr-[5%] overflow-hidden rounded-[25px] border border-[rgba(197,218,255,0.32)] bg-gradient-to-br from-[#112F61] to-[#071733] shadow-[0_34px_90px_rgba(0,0,0,0.4),inset_0_1px_rgba(255,255,255,0.18)] [transform:perspective(1200px)_rotateY(5deg)_rotateX(1deg)] [transform-origin:60%_50%] transition-all duration-700 hover:border-[rgba(119,183,255,0.56)] hover:[transform:perspective(1200px)_rotateY(1deg)_rotateX(0deg)_translateY(-3px)] max-sm:inset-0 max-sm:rounded-[18px] max-sm:[transform:none] max-sm:hover:[transform:none]">
-              <img
+              <SkeletonImage
                 className="h-full w-full animate-[aj-image-in_.95s_ease-out_both] object-cover saturate-[0.84] contrast-[1.06]"
                 src={active.image}
                 alt={active.imageAlt || `A moment from our ${active.year} journey`}
-                loading="eager"
+                loading="lazy"
                 decoding="async"
                 onError={(event) => {
                   event.currentTarget.style.opacity = "0"

@@ -9,6 +9,7 @@ import {
 import { createPortal } from "react-dom";
 
 import PremiumIconBadge from "../../../components/UI/PremiumIconBadge";
+import { SkeletonImage } from "../../../components/skeletons/SkeletonPrimitives";
 import ProjectModal from "./ProjectModal";
 
 /* =========================================================
@@ -96,7 +97,7 @@ const ProjectCard = ({
 
                     <div className="relative m-2 overflow-hidden rounded-[11px] border border-white/[0.08] bg-[#04152E] p-[1px] shadow-[inset_0_1px_0_rgba(255,255,255,0.05),0_10px_22px_rgba(0,0,0,0.22)]">
                         <div className="relative h-60 lg:h-[158px] overflow-hidden rounded-[10px]">
-                            <img
+                            <SkeletonImage
                                 src={ProjectData.image}
                                 alt={ProjectData.title}
                                 loading="lazy"

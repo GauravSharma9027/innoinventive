@@ -201,6 +201,8 @@ const CtaVisual = () => {
                     <img
                         src={Logo}
                         alt="InnoInventive"
+                        loading="lazy"
+                        decoding="async"
                         className="relative z-10 h-[72px] w-auto max-w-[82px] object-contain drop-shadow-[0_0_18px_rgba(25,211,255,0.16)]"
                     />
                 </div>
