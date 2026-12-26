@@ -336,23 +336,27 @@ const AutomationStudioPopup = ({ cooldownMs = DEFAULT_COOLDOWN_MS }) => {
       {/* Bottom-right anchor & persistent Automation Studio launcher */}
       <div
         ref={anchorRef}
-        className="pointer-events-none fixed bottom-4 right-4 z-[9990] sm:bottom-6 sm:right-6"
+        className="pointer-events-none fixed bottom-3 right-3 z-[9990] sm:bottom-6 sm:right-6"
       >
         {modalState === "closed" ? (
-          <div className="relative pointer-events-auto">
+          <div className="group relative pointer-events-auto">
             {showCatchPulse && !isReducedMotion && (
               <span
                 aria-hidden="true"
                 className="automation-anchor-ripple pointer-events-none absolute -inset-1 rounded-[20px] border border-cyan-300/70 shadow-[0_0_24px_rgba(25,211,255,0.45)]"
               />
             )}
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute -inset-1 -z-10 rounded-[20px] bg-gradient-to-r from-cyan-400/20 via-blue-500/15 to-violet-500/20 opacity-75 blur-lg transition-opacity duration-300 group-hover:opacity-100"
+            />
             <button
               ref={fabButtonRef}
               type="button"
               onClick={() => openModal(true)}
               aria-label="Open Automation Studio preview"
               aria-haspopup="dialog"
-              className={`group relative inline-flex max-w-[calc(100vw-2rem)] cursor-pointer items-center gap-2.5 rounded-2xl border border-cyan-300/30 bg-gradient-to-br from-[#11376F]/95 via-[#081F44]/95 to-[#041128]/98 py-1.5 pl-1.5 pr-4 text-left text-white shadow-[0_6px_0_#020B20,0_16px_36px_rgba(22,119,255,0.28),inset_0_1px_0_rgba(255,255,255,0.16)] backdrop-blur-xl transition-all duration-300 ease-out hover:-translate-y-1 hover:border-cyan-200/50 hover:shadow-[0_9px_0_#020B20,0_22px_45px_rgba(25,211,255,0.26),inset_0_1px_0_rgba(255,255,255,0.22)] active:translate-y-[2px] active:shadow-[0_3px_0_#020B20,0_10px_22px_rgba(22,119,255,0.2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300/70 ${
+              className={`relative inline-flex max-w-[calc(100vw-1.5rem)] cursor-pointer items-center gap-2 rounded-2xl border border-cyan-300/30 bg-gradient-to-br from-[#11376F]/95 via-[#081F44]/95 to-[#041128]/98 py-1.5 pl-1.5 pr-3.5 text-left text-white shadow-[0_6px_0_#020B20,0_16px_36px_rgba(22,119,255,0.28),inset_0_1px_0_rgba(255,255,255,0.16)] backdrop-blur-xl transition-all duration-300 ease-out hover:-translate-y-1 hover:border-cyan-200/50 hover:shadow-[0_9px_0_#020B20,0_22px_45px_rgba(25,211,255,0.26),inset_0_1px_0_rgba(255,255,255,0.22)] active:translate-y-[2px] active:shadow-[0_3px_0_#020B20,0_10px_22px_rgba(22,119,255,0.2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300/70 sm:gap-2.5 sm:pr-4 ${
                 showCatchPulse && !isReducedMotion ? "automation-anchor-catch" : ""
               }`}
             >
@@ -360,27 +364,23 @@ const AutomationStudioPopup = ({ cooldownMs = DEFAULT_COOLDOWN_MS }) => {
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-x-4 top-0 h-px bg-gradient-to-r from-transparent via-cyan-300/80 to-transparent"
               />
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute -inset-1 -z-10 rounded-[20px] bg-gradient-to-r from-cyan-400/20 via-blue-500/15 to-violet-500/20 opacity-75 blur-lg transition-opacity duration-300 group-hover:opacity-100"
-              />
 
               <span className="shrink-0">
                 <PremiumIconBadge icon={Sparkles} size="default" />
               </span>
 
-              <span className="flex items-center gap-2 whitespace-nowrap pr-0.5 text-[13px] font-semibold tracking-[-0.01em] text-white">
+              <span className="flex shrink-0 items-center gap-2 whitespace-nowrap text-[12px] font-semibold tracking-[-0.01em] text-white sm:text-[13px]">
                 <span>Automation Studio</span>
                 <span
                   aria-hidden="true"
-                  className="h-1.5 w-1.5 rounded-full bg-cyan-300 shadow-[0_0_8px_rgba(25,211,255,0.95)]"
+                  className="h-1.5 w-1.5 shrink-0 rounded-full bg-cyan-300 shadow-[0_0_8px_rgba(25,211,255,0.95)]"
                 />
               </span>
             </button>
           </div>
         ) : (
           /* Invisible sizing footprint so anchor coordinates stay exact while dialog is open */
-          <div aria-hidden="true" className="h-[54px] w-[200px]" />
+          <div aria-hidden="true" className="h-[52px] w-[192px] sm:h-[54px] sm:w-[200px]" />
         )}
       </div>
 

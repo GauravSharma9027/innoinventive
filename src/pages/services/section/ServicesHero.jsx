@@ -1816,68 +1816,60 @@ const ServicesHero = () => {
                 @media (max-width: 1023px) {
                     /*
                        Tablet + Phone:
-                       The right visual breaks out of
-                       the parent container and becomes
-                       full viewport width.
+                       Allow the visual stage to flow naturally in document height
+                       so LiveChart & ActivityPanel are never clipped at the bottom.
                     */
 
                     #services-hero {
                         height: auto;
-                        min-height: 85svh;
-                        overflow: visible;
+                        min-height: auto;
+                        overflow-x: clip;
+                        overflow-y: visible;
                     }
 
-                    /*
-                       Full 100vw right-side section.
-                       No left/right outer gap.
-                    */
+                    #services-hero > .relative.mx-auto {
+                        height: auto;
+                        min-height: auto;
+                        overflow: visible;
+                        padding-bottom: 36px;
+                    }
 
                     #services-hero .services-right-visual {
                         position: relative;
-                        left: 50%;
-                        width: 100vw;
-                        max-width: 100vw;
-                        margin-left: -50vw;
-                        margin-top: -16px;
+                        width: 100%;
+                        max-width: 100%;
+                        height: auto;
+                        margin-top: 8px;
                         padding-left: 0;
                         padding-right: 0;
                         transform: none;
                     }
 
-                    /*
-                       Remove desktop width restriction.
-                    */
-
                     #services-hero .services-visual {
                         width: 100%;
+                        height: auto;
                         max-width: none;
                         transform: none;
                         transform-origin: center;
                     }
 
-                    /*
-                       Full-width stage with internal px-6.
-                    */
-
                     #services-hero .services-visual-stage {
+                        position: relative;
+                        inset: auto;
                         width: 100%;
                         max-width: none;
-                        padding-left: 24px;
-                        padding-right: 24px;
-                        padding-top: 0;
-                        padding-bottom: 32px;
+                        padding-left: 0;
+                        padding-right: 0;
+                        padding-top: 4px;
+                        padding-bottom: 12px;
                     }
-
-                    /*
-                       Remove the 78% width restriction
-                       from the internal visual wrapper.
-                    */
 
                     #services-hero
                         .services-visual-stage
                         > div {
                         width: 100%;
-                        max-width: none;
+                        max-width: 560px;
+                        margin-inline: auto;
                     }
                 }
 
@@ -1887,49 +1879,27 @@ const ServicesHero = () => {
                 ================================= */
 
                 @media (min-width: 768px) and (max-width: 1023px) {
-                    /*
-                       Heading matched with previous
-                       responsive sections.
-                    */
-
                     #services-hero .services-hero-heading {
                         font-size: 52px;
                         line-height: 1;
                     }
-
-                    /*
-                       Description enlarged.
-                    */
 
                     #services-hero .services-hero-description {
                         font-size: 18px;
                         line-height: 1.65;
                     }
 
-                    /*
-                       Feature labels enlarged.
-                    */
-
                     #services-hero .services-hero-feature-text {
                         font-size: 18px;
                         line-height: 1.4;
                     }
 
-                    /*
-                       Keep visual close to
-                       the left content.
-                    */
-
                     #services-hero .services-right-visual {
-                        margin-top: -22px;
+                        margin-top: 12px;
                     }
 
-                    /*
-                       Reduce vertical gap.
-                    */
-
                     #services-hero > .relative.mx-auto {
-                        row-gap: 12px;
+                        row-gap: 20px;
                     }
                 }
 
@@ -1939,61 +1909,63 @@ const ServicesHero = () => {
                 ================================= */
 
                 @media (max-width: 767px) {
-                    /*
-                       Heading matched with
-                       previous sections.
-                    */
-
                     #services-hero .services-hero-heading {
                         font-size: 36px;
                         line-height: 1.02;
                     }
-
-                    /*
-                       Description enlarged.
-                    */
 
                     #services-hero .services-hero-description {
                         font-size: 14px;
                         line-height: 1.68;
                     }
 
-                    /*
-                       Feature labels enlarged.
-                    */
-
                     #services-hero .services-hero-feature-text {
                         font-size: 14px;
                         line-height: 1.45;
                     }
 
-                    /*
-                       Move visual upward.
-                    */
-
                     #services-hero .services-right-visual {
-                        margin-top: -30px;
+                        margin-top: 12px;
                     }
-
-                    /*
-                       Remove extra vertical gap
-                       between hero rows.
-                    */
 
                     #services-hero > .relative.mx-auto {
-                        row-gap: 6px;
+                        row-gap: 20px;
+                        padding-left: 16px;
+                        padding-right: 16px;
+                        padding-bottom: 40px;
                     }
 
-                    /*
-                       Keep 24px internal breathing room
-                       while outer section touches
-                       viewport edges.
-                    */
-
                     #services-hero .services-visual-stage {
-                        padding-left: 24px;
-                        padding-right: 24px;
-                        padding-bottom: 28px;
+                        padding-left: 0;
+                        padding-right: 0;
+                        padding-bottom: 8px;
+                    }
+
+                    #services-hero .services-visual-stage > div {
+                        gap: 20px;
+                        --tw-space-y-reverse: 0;
+                        margin-top: 0;
+                    }
+
+                    #services-hero .data-gateway > div {
+                        width: 118px;
+                        height: 68px;
+                        border-radius: 16px;
+                    }
+
+                    #services-hero .data-gateway .px-3\\.5 {
+                        padding-left: 10px;
+                        padding-right: 10px;
+                    }
+
+                    #services-hero .data-gateway .h-9.w-4 {
+                        display: none;
+                    }
+                }
+
+                @media (max-width: 480px) {
+                    #services-hero .services-visual-stage .grid {
+                        grid-template-columns: 1fr;
                     }
                 }
 
