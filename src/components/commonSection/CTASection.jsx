@@ -287,7 +287,7 @@ const CTASection = () => {
                                     <HeroActionButton
                                         label={CTAContent.primaryButton}
                                         icon={ArrowUpRight}
-                                        to="/contact/#contact-form"
+                                        to="/contact#contact-form"
                                         variant="primary"
                                     />
                                 </div>

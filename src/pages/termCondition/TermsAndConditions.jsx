@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react"
+import { Link } from "react-router-dom"
 import PremiumIconBadge from "../../components/UI/PremiumIconBadge"
 
 import { ArrowUp, ArrowRight, ArrowUpRight, ChevronDown, FileText, Scale, Handshake, Gavel, ClipboardCheck, LockKeyhole } from "lucide-react"
@@ -186,11 +187,11 @@ const TermsAndConditions = () => {
                   <span className="text-[10px] font-semibold uppercase tracking-[0.17em] text-cyan-100/85 sm:text-[11px]">Legal · Terms & Agreement</span>
                 </div>
 
-                <h1 className="mt-5 text-[clamp(2.35rem,5.8vw,5.1rem)] font-semibold leading-[0.96] tracking-[-0.067em] text-white drop-shadow-[0_8px_28px_rgba(0,0,0,0.25)] sm:mt-6">
+                <h1 className="mt-5 text-[clamp(42px,3.8vw,50px)] font-semibold leading-[0.98] tracking-[-0.055em] text-white drop-shadow-[0_8px_28px_rgba(0,0,0,0.25)] sm:mt-6">
                   Terms <span className="bg-gradient-to-r from-cyan-200 via-blue-400 to-violet-400 bg-clip-text text-transparent">& Conditions</span>
                 </h1>
 
-                <p className="mt-4 max-w-[670px] text-[13px] leading-7 text-blue-100/70 sm:mt-5 sm:text-[14px] sm:leading-8 lg:text-[15px]">
+                <p className="mt-4 max-w-[670px] text-[12px] leading-7 text-blue-100/70 sm:mt-5 sm:text-[13px] sm:leading-7">
                   These terms explain how to use the InnoInventive website and set out general information about our digital services, project enquiries, and
                   working arrangements.
                 </p>
@@ -555,9 +556,9 @@ const TermsAndConditions = () => {
           <TermsSection id="privacy" number="13" title="Privacy and Personal Information">
             <p>
               Your use of our website and the handling of personal information are also addressed in our{" "}
-              <a href="/privacy-policy" className="terms-inline-link">
+              <Link to="/privacy-policy" className="terms-inline-link">
                 Privacy Policy
-              </a>
+              </Link>
               .
             </p>
             <p>You can review the Privacy Policy through the relevant link on the InnoInventive website.</p>
@@ -659,12 +660,12 @@ const TermsAndConditions = () => {
                     innoinventive.com <ArrowUpRight size={14} />
                   </a>
                 </div>
-                <a
-                  href="/contact"
+                <Link
+                  to="/contact"
                   className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-xl border border-cyan-200/25 bg-cyan-300/[0.09] px-4 py-2.5 text-sm font-semibold text-cyan-100 shadow-[inset_0_1px_0_rgba(255,255,255,0.07)] transition-all duration-200 hover:border-cyan-200/45 hover:bg-cyan-300/[0.14] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300/60"
                 >
                   Contact Us <ArrowRight size={15} />
-                </a>
+                </Link>
               </div>
             </div>
           </TermsSection>
@@ -710,7 +711,7 @@ const TermsAndConditions = () => {
                 }
                 .terms-copy {
                     color: rgba(222, 235, 255, 0.76);
-                    font-size: 14px;
+                    font-size: 13px;
                     line-height: 1.9;
                     letter-spacing: 0.002em;
                     overflow-wrap: anywhere;
@@ -722,7 +723,7 @@ const TermsAndConditions = () => {
                     margin-top: 1.45rem;
                     margin-bottom: 0.45rem;
                     color: rgba(236, 254, 255, 0.88);
-                    font-size: 13px;
+                    font-size: 15px;
                     font-weight: 600;
                     letter-spacing: 0.005em;
                 }

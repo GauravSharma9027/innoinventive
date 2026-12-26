@@ -16,6 +16,7 @@ import {
 
 import HeroActionButton from "../../../components/UI/HeroActionButton";
 import PremiumIconBadge from "../../../components/UI/PremiumIconBadge";
+import { SERVICES_DATA as ServicesPortfolioData } from "../data/servicesData";
 
 const ServicesPortfolioTitle = ({ title }) => {
     const TitleWords =
@@ -38,102 +39,17 @@ const ServicesPortfolioTitle = ({ title }) => {
     }
 
     return (
-        <h2 className="tracking-[-0.055em]">
-            <span className="services-portfolio-title-primary block text-[clamp(29px,2.5vw,38px)] font-semibold leading-[0.98] text-white">
+        <h2 className="text-[clamp(29px,2.5vw,38px)] font-semibold leading-[0.98] tracking-[-0.055em]">
+            <span className="services-portfolio-title-primary block text-white">
                 {PrimaryTitle}
             </span>
 
-            <span className="services-portfolio-title-accent mt-1 block bg-gradient-to-r from-cyan-300 via-blue-400 to-violet-400 bg-clip-text text-[clamp(29px,2.5vw,38px)] font-semibold leading-[0.98] text-transparent">
+            <span className="services-portfolio-title-accent mt-1 block bg-gradient-to-r from-cyan-300 via-blue-400 to-violet-400 bg-clip-text text-transparent">
                 {AccentWord}
             </span>
         </h2>
     );
 };
-
-const ServicesPortfolioData = [
-  {
-    id: "web-engineering",
-    title: "Web Engineering",
-    subtitle: "Scalable digital products built for real business growth.",
-    description:
-      "Custom web applications, business platforms and high-performance digital experiences engineered around your workflows, users and long-term product goals.",
-    services: [
-      "Custom Web Applications",
-      "Business Platforms",
-      "React / Next.js Development",
-      "Frontend Engineering",
-      "Backend Systems",
-      "Performance Optimization",
-    ],
-    image: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=2200&q=85",
-  },
-  {
-    id: "mobile-development",
-    title: "Mobile App Development",
-    subtitle: "Mobile experiences designed around your users.",
-    description: "Modern mobile applications with thoughtful UX, reliable APIs and scalable architecture for consumer and business use cases.",
-    services: ["iOS Applications", "Android Applications", "Cross-Platform Apps", "React Native Development", "Mobile UI Engineering", "App Performance"],
-    image: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=2200&q=85",
-  },
-  {
-    id: "ai-automation",
-    title: "AI & Automation",
-    subtitle: "Turn repetitive work into intelligent systems.",
-    description: "AI-powered workflows, intelligent assistants and business automation systems designed to reduce manual work and increase operational speed.",
-    services: ["AI Automation", "AI Assistants", "Workflow Automation", "LLM Integrations", "Document Intelligence", "Business AI Systems"],
-    image: "https://images.unsplash.com/photo-1518779578993-ec3579fee39f?auto=format&fit=crop&w=2200&q=85",
-  },
-  {
-    id: "api-integrations",
-    title: "API & Integrations",
-    subtitle: "Connect every moving part of your digital operation.",
-    description:
-      "Reliable API architecture and third-party integrations that allow your applications, internal systems and external services to work together seamlessly.",
-    services: ["REST APIs", "Third-Party Integrations", "Payment Integrations", "Authentication Systems", "Webhook Systems", "Automation APIs"],
-    image: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=2200&q=85",
-  },
-  {
-    id: "ecommerce",
-    title: "E-commerce & Platforms",
-    subtitle: "Digital commerce experiences built to convert.",
-    description: "Flexible commerce platforms and custom digital storefronts designed around your products, customers, operational workflows and growth goals.",
-    services: ["Custom E-commerce", "Commerce Platforms", "Product Systems", "Checkout Experiences", "Order Management", "Admin Platforms"],
-    image: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=2200&q=85",
-  },
-  {
-    id: "product-design",
-    title: "UI/UX & Product Design",
-    subtitle: "Interfaces that make complex products feel simple.",
-    description:
-      "Strategic product design, interaction systems and polished interfaces that bridge business requirements with clear, intuitive user experiences.",
-    services: ["Product Strategy", "UX Research", "UI Design", "Design Systems", "Interaction Design", "Prototype Development"],
-    image: "https://images.unsplash.com/photo-1559028012-481c04fa702d?auto=format&fit=crop&w=2200&q=85",
-  },
-  {
-    id: "cloud-devops",
-    title: "Digital Marketing & Growth",
-    subtitle: "Strategies designed to increase visibility, engagement, and conversions.",
-    description:
-      "From SEO and social media marketing to Google Ads and content optimization, we help your business reach the right audience, generate quality leads, and grow online",
-    services: [
-      "Search Engine Optimization(SEO)",
-      "Social media Marketing",
-      "Social media Optimization",
-      "Google Ads & PPC Campaigns",
-      "Content Marketing",
-      "Analysis & Conversion Optimization",
-    ],
-    image: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=2200&q=85",
-  },
-  {
-    id: "data-analytics",
-    title: "Data & Analytics",
-    subtitle: "Transform business data into useful decisions.",
-    description: "Data systems, dashboards and analytics workflows that turn operational information into actionable business intelligence.",
-    services: ["Business Dashboards", "Data Visualization", "Analytics Systems", "Reporting Automation", "Data Pipelines", "KPI Systems"],
-    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=2200&q=85",
-  },
-]
 
 /* =========================================================
    BACKGROUND TRACK
@@ -373,6 +289,12 @@ const ServicesPortfolio = ({ id }) => {
 
   const [isServiceMenuOpen, setIsServiceMenuOpen] = useState(false)
 
+  const [isPaused, setIsPaused] = useState(false)
+
+  const AUTO_ADVANCE_MS = 5000
+  const RemainingMsRef = useRef(AUTO_ADVANCE_MS)
+  const TimerStartedAtRef = useRef(0)
+
   const SectionRef = useRef(null)
 
   const ActiveIndexRef = useRef(0)
@@ -384,6 +306,39 @@ const ServicesPortfolio = ({ id }) => {
   useEffect(() => {
     ActiveIndexRef.current = activeIndex
   }, [activeIndex])
+
+  // Reset remaining auto-advance time whenever the active slide changes.
+  useEffect(() => {
+    RemainingMsRef.current = AUTO_ADVANCE_MS
+  }, [activeIndex])
+
+  // Auto-advance services smoothly; pause/resume remaining time on hover or modal open.
+  useEffect(() => {
+    if (isServiceMenuOpen || isPaused) {
+      return undefined
+    }
+
+    const delay = Math.max(0, RemainingMsRef.current)
+    TimerStartedAtRef.current = performance.now()
+
+    const autoTimer = window.setTimeout(() => {
+      if (IsTransitionLockedRef.current) {
+        return
+      }
+
+      RemainingMsRef.current = AUTO_ADVANCE_MS
+      const nextIndex = (ActiveIndexRef.current + 1) % TotalServices
+      setSlideDirection("down")
+      ActiveIndexRef.current = nextIndex
+      setActiveIndex(nextIndex)
+    }, delay)
+
+    return () => {
+      window.clearTimeout(autoTimer)
+      const elapsed = performance.now() - TimerStartedAtRef.current
+      RemainingMsRef.current = Math.max(0, delay - elapsed)
+    }
+  }, [isServiceMenuOpen, isPaused, TotalServices, activeIndex])
 
   // Lock page scroll only while the service directory modal is open.
   useEffect(() => {
@@ -514,7 +469,11 @@ const ServicesPortfolio = ({ id }) => {
       </div>
 
       <div className="services-portfolio-shell relative z-20 mx-auto flex h-full w-[94vw] flex-col items-center justify-center py-4 lg:w-[65vw]">
-        <div className="services-portfolio-foreground relative min-h-[70vh] w-full max-w-none pt-2 lg:pt-5">
+        <div
+          className="services-portfolio-foreground relative min-h-[70vh] w-full max-w-none pt-2 lg:pt-5"
+          onMouseEnter={() => setIsPaused(true)}
+          onMouseLeave={() => setIsPaused(false)}
+        >
           <span className="pointer-events-none absolute inset-x-3 bottom-[-10px] top-3 rounded-[34px] border border-blue-400/[0.055] bg-[#020B20]/90 shadow-[0_30px_55px_rgba(0,0,0,0.42)]" />
 
           <span className="pointer-events-none absolute -inset-4 rounded-[38px] bg-cyan-400/[0.018] blur-2xl" />
@@ -540,9 +499,7 @@ const ServicesPortfolio = ({ id }) => {
               <div className="service-portfolio-left relative flex min-h-0 flex-col justify-between border-b border-cyan-300/[0.06] p-6 sm:p-8 lg:border-b-0 lg:border-r lg:p-9 xl:p-10">
                 <div className="min-h-0">
                   <div className="flex items-center gap-3">
-                    <span className="h-px w-9 bg-gradient-to-r from-cyan-300 to-transparent" />
-
-                    <span className="font-mono text-[9px] font-semibold uppercase tracking-[0.22em] text-cyan-200/65">SERVICE CAPABILITIES</span>
+                    <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-cyan-200/65">SERVICE CAPABILITIES</span>
                   </div>
 
                   <div className="mt-5">
@@ -559,6 +516,7 @@ const ServicesPortfolio = ({ id }) => {
                 </div>
 
                 <div className="service-portfolio-actions mt-5 flex shrink-0 flex-wrap items-center gap-2.5 lg:mt-4">
+                  <HeroActionButton label="Learn More" icon={ArrowUpRight} to={ActiveService.path} variant="primary" />
                   <HeroActionButton label="See Similar Builds" icon={ArrowUpRight} to="/projects" variant="secondary" />
                 </div>
               </div>
@@ -598,11 +556,25 @@ const ServicesPortfolio = ({ id }) => {
               <PremiumIconBadge icon={Filter} size="default" />
             </button>
 
-            <div className="flex h-[48px] min-w-0 flex-1 items-center justify-between rounded-full border border-cyan-300/[0.08] bg-[#061633]/94 px-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.06),0_12px_30px_rgba(0,0,0,0.26)] backdrop-blur-xl sm:px-5">
+            <div className="relative flex h-[48px] min-w-0 flex-1 items-center justify-between overflow-hidden rounded-full border border-cyan-300/[0.08] bg-[#061633]/94 px-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.06),0_12px_30px_rgba(0,0,0,0.26)] backdrop-blur-xl sm:px-5">
               <span className="truncate pr-3 text-[10px] font-semibold text-white sm:text-[11px]">{ActiveService.title}</span>
 
               <span className="shrink-0 font-mono text-[8px] text-blue-100/35">
                 {String(activeIndex + 1).padStart(2, "0")} / {String(TotalServices).padStart(2, "0")}
+              </span>
+
+              {/* Auto-advance progress track */}
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] bg-white/[0.06]"
+              >
+                <span
+                  key={activeIndex}
+                  className="service-progress-fill block h-full w-full origin-left bg-gradient-to-r from-cyan-300 via-blue-400 to-violet-400 shadow-[0_0_10px_rgba(25,211,255,0.65)]"
+                  style={{
+                    animationPlayState: isPaused || isServiceMenuOpen ? "paused" : "running",
+                  }}
+                />
               </span>
             </div>
 
@@ -1716,6 +1688,21 @@ const ServicesPortfolio = ({ id }) => {
 
                         transition:
                             none !important;
+                    }
+                }
+
+                #services-portfolio .service-progress-fill {
+                    animation: serviceSlideProgress 5000ms linear forwards;
+                    will-change: transform;
+                }
+
+                @keyframes serviceSlideProgress {
+                    from {
+                        transform: scaleX(0);
+                    }
+
+                    to {
+                        transform: scaleX(1);
                     }
                 }
             `}</style>

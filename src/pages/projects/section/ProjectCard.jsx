@@ -99,7 +99,7 @@ const ProjectCard = ({
                         <div className="relative h-60 lg:h-[158px] overflow-hidden rounded-[10px]">
                             <SkeletonImage
                                 src={ProjectData.image}
-                                alt={ProjectData.title}
+                                alt={`${ProjectData.title} — ${ProjectData.category} by InnoInventive`}
                                 loading="lazy"
                                 className="h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.045]"
                             />

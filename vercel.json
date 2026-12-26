@@ -1,8 +1,19 @@
 {
   "rewrites": [
-    {
-      "source": "/(.*)",
-      "destination": "/index.html"
-    }
+    { "source": "/home", "destination": "/index.html" },
+    { "source": "/about", "destination": "/about.html" },
+    { "source": "/services", "destination": "/services.html" },
+    { "source": "/services/web-engineering", "destination": "/services/web-engineering.html" },
+    { "source": "/services/mobile-app-development", "destination": "/services/mobile-app-development.html" },
+    { "source": "/services/ai-automation", "destination": "/services/ai-automation.html" },
+    { "source": "/services/api-integrations", "destination": "/services/api-integrations.html" },
+    { "source": "/services/ecommerce-platforms", "destination": "/services/ecommerce-platforms.html" },
+    { "source": "/services/ui-ux-product-design", "destination": "/services/ui-ux-product-design.html" },
+    { "source": "/services/digital-marketing-growth", "destination": "/services/digital-marketing-growth.html" },
+    { "source": "/services/data-analytics", "destination": "/services/data-analytics.html" },
+    { "source": "/projects", "destination": "/projects.html" },
+    { "source": "/contact", "destination": "/contact.html" },
+    { "source": "/privacy-policy", "destination": "/privacy-policy.html" },
+    { "source": "/terms-and-conditions", "destination": "/terms-and-conditions.html" }
   ]
 }

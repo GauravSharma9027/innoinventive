@@ -58,9 +58,6 @@ const HeroVisual = () => {
     const ActiveCardData = HeroAutomationCards.find(
         (CardData) => CardData.id === ActiveCardId,
     );
-    const ActiveCardIndex = HeroAutomationCards.findIndex(
-        (CardData) => CardData.id === ActiveCardId,
-    );
     const ActiveCardIcon = ActiveCardData?.icon;
 
     // Keep the page stationary while a card is expanded. Without this lock,
@@ -274,7 +271,9 @@ const HeroVisual = () => {
                     <div className="relative flex h-28 w-28 items-center justify-center rounded-full border border-cyan-300/20 bg-[#061633]/75 shadow-[0_0_65px_rgba(22,119,255,0.2)] backdrop-blur-md lg:h-36 lg:w-36">
                         <img
                             src={Logo}
-                            alt="InnoInventive"
+                            alt="InnoInventive AI automation emblem"
+                            fetchPriority="high"
+                            decoding="async"
                             className="relative w-[90px] object-contain lg:w-[118px]"
                         />
                     </div>
@@ -524,7 +523,7 @@ const Hero = () => {
                     <div className="relative z-20 max-w-screen">
 
                         {/* Eyebrow */}
-                        <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-cyan-300/20 bg-[#0A1F4A]/60 px-4 py-2 text-[8px] font-medium text-cyan-300 backdrop-blur-md">
+                        <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-cyan-300/20 bg-[#0A1F4A]/60 px-4 py-2 text-[10px] font-medium text-cyan-300 backdrop-blur-md">
                             <Sparkles size={14} />
                             AI-Powered Automation Solutions
                         </div>
@@ -549,13 +548,13 @@ const Hero = () => {
                         <div className="mt-7 flex flex-col items-start gap-5 flex-row sm:items-center sm:gap-4">
 
                             <PremiumButton
-                                to="/contact/#contact-form"
+                                to="/contact#contact-form"
                                 label="Contact Us"
                                 icon={ArrowRight}
                             />
 
                             <HeroActionButton 
-                            to="/projects/#projects"
+                            to="/projects#projects"
                                 label="Watch Demo"
                                 icon={Play}
                                 variant="secondary"

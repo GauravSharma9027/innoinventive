@@ -413,29 +413,6 @@ const Services = () => {
             );
     }, []);
 
-    /* =========================================================
-       SERVICES NAVIGATION
-    ========================================================= */
-
-    const HandleServicesNavigation = () => {
-        const ServicesElement =
-            document.getElementById(
-                "services",
-            );
-
-        if (ServicesElement) {
-            ServicesElement.scrollIntoView({
-                behavior: "smooth",
-                block: "start",
-            });
-
-            return;
-        }
-
-        window.location.href =
-            "/services";
-    };
-
     return (
         <section
             id="services"
@@ -512,9 +489,6 @@ const Services = () => {
                             <PremiumButton
                                 type="button"
                                 to="/services"
-                                // onClick={
-                                //     HandleServicesNavigation
-                                // }
                                 label="View All Services"
                                 icon={ArrowUpRight}
                             />

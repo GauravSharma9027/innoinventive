@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { NavLink } from "react-router-dom";
-import { ArrowRight, Menu, Moon, Sun, X } from "lucide-react";
+import { ArrowRight, Menu, X } from "lucide-react";
 
 import Logo from "../../assets/Logo.png";
 import LogoText from "../../assets/logoText.png";
@@ -42,7 +42,6 @@ const NavigationLinks = ({ isMobile = false, onNavigate }) => {
 
 const Header = () => {
     const [IsMobileMenuOpen, SetIsMobileMenuOpen] = useState(false);
-    const [IsDarkModeEnabled, SetIsDarkModeEnabled] = useState(true);
 
     const HandleMobileMenuToggle = () => {
         SetIsMobileMenuOpen((CurrentMenuState) => !CurrentMenuState);
@@ -52,10 +51,6 @@ const Header = () => {
         SetIsMobileMenuOpen(false);
     };
 
-    const HandleThemeToggle = () => {
-        SetIsDarkModeEnabled((CurrentThemeState) => !CurrentThemeState);
-    };
-
     return (
         <header className="absolute left-0 top-0 z-[999] w-full bg-[#050B18]">
             <div className="mx-auto flex h-[96px] max-w-[1400px] items-center justify-between px-6 lg:px-8">
@@ -63,7 +58,7 @@ const Header = () => {
                 {/* Brand */}
                 <NavLink to="/" className="shrink-0 flex space-x-0.5 justify-center items-center" aria-label="InnoInventive Home">
                     <img src={Logo} alt="InnoInventive" className="w-15 object-contain" />
-                    <img src={LogoText} alt="InnoInventive" className="w-40 object-contain" />
+                    <img src={LogoText} alt="" aria-hidden="true" className="w-40 object-contain" />
                 </NavLink>
 
                 {/* Desktop Navigation */}

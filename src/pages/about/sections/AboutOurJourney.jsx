@@ -207,8 +207,7 @@ export default function AboutOurJourney({ milestones = JOURNEY_MILESTONES }) {
 
         <header className="flex shrink-0 items-end justify-between gap-5 max-sm:items-start max-sm:gap-3">
           <div className="min-w-0">
-            <p className="mb-2.5 flex items-center gap-2.5 text-[9px] font-bold uppercase tracking-[0.21em] text-[#8BB3FF] max-sm:mb-2 max-sm:tracking-[0.16em]">
-              <span className="h-px w-5 shrink-0 bg-[#3382FF] shadow-[0_0_12px_rgba(51,130,255,0.7)]" />
+            <p className="mb-2.5 flex items-center gap-2.5 text-[10px] font-bold uppercase tracking-[0.21em] text-[#8BB3FF] max-sm:mb-2 max-sm:tracking-[0.16em]">
               Our journey, our story
             </p>
 

@@ -2,7 +2,6 @@ import {
     ArrowRight,
     Check,
     Mail,
-    Phone,
     RotateCcw,
     Send,
 } from "lucide-react";
@@ -196,9 +195,7 @@ const ContactFormSection = ({id}) => {
 
                         {/* Eyebrow */}
                         <div className="relative flex items-center gap-2.5">
-                            <span className="h-[2px] w-5 bg-gradient-to-r from-cyan-300 to-violet-400" />
-
-                            <span className="text-[9px] font-semibold uppercase tracking-[0.2em] text-cyan-200/70">
+                            <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-cyan-200/70">
                                 {
                                     ContactFormContent.eyebrow
                                 }

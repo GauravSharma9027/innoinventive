@@ -77,9 +77,7 @@ const ProjectsHero = () => {
                     <div className="max-w-[620px] py-16 sm:py-20 lg:py-0">
                         {/* Eyebrow */}
                         <div className="flex items-center gap-3">
-                            <span className="h-px w-8 bg-cyan-300" />
-
-                            <span className="text-[8px] font-semibold uppercase tracking-[0.24em] text-cyan-300">
+                            <span className="text-[10px] font-semibold uppercase tracking-[0.24em] text-cyan-300">
                                 {ProjectsHeroContent.eyebrow}
                             </span>
                         </div>

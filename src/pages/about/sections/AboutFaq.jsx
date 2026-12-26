@@ -337,10 +337,7 @@ const AboutFaq = () => {
                     {/* LEFT */}
                     <div className="">
                         <div className="inline-flex items-center gap-3">
-                         
-                            <span className="h-px w-9 bg-gradient-to-r from-cyan-300 via-blue-400 to-transparent" />
-
-                            <span className="text-[9px] font-semibold uppercase tracking-[0.18em] text-blue-100/55">
+                            <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-blue-100/55">
                                 {FAQContent.eyebrow}
                             </span>
                         </div>

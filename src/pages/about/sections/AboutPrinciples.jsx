@@ -318,10 +318,7 @@ const AboutPrinciples = () => {
 
                     <div className="principles-copy w-full max-w-none lg:max-w-[390px]">
                         <div className="inline-flex items-center gap-3">
-
-                            <span className="h-px w-10 bg-gradient-to-r from-cyan-300 via-blue-400 to-transparent" />
-
-                            <span className="text-[9px] font-semibold uppercase tracking-[0.18em] text-blue-100/65 sm:text-[10px]">
+                            <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-blue-100/65">
                                 {PrinciplesContent.eyebrow}
                             </span>
                         </div>

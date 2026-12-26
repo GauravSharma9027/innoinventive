@@ -1,4 +1,4 @@
-import { ArrowRight, BrainCircuit, Globe2, Network, Sparkles } from "lucide-react"
+import { ArrowRight, Globe2, Network, Sparkles } from "lucide-react"
 import { useEffect, useState } from "react"
 
 import HeroActionButton from "../../../components/UI/HeroActionButton"
@@ -392,11 +392,9 @@ const AboutHero = () => {
 
                     <div className="min-w-0 h-fit max-w-[610px] py-5 lg:h-full">
                         <div className="inline-flex items-center gap-3">
-                            <span className="text-[8px] font-semibold uppercase tracking-[0.18em] text-cyan-300">
+                            <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-cyan-300">
                                 {AboutHeroContent.badge}
                             </span>
-
-                            <span className="h-px w-11 bg-gradient-to-r from-cyan-300 via-blue-400 to-transparent" />
                         </div>
 
                         <h1 className="mt-4 text-[clamp(42px,3.8vw,50px)] font-semibold leading-[0.96] tracking-[-0.045em]">

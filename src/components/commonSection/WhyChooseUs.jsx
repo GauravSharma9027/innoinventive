@@ -165,9 +165,7 @@ const WhyChooseUs = () => {
           <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
             <div>
               <div className="flex items-center gap-3">
-                <span className="h-px w-7 bg-cyan-300" />
-
-                <span className="text-[9px] font-semibold uppercase tracking-[0.25em] text-cyan-300">WHY CHOOSE US</span>
+                <span className="text-[10px] font-semibold uppercase tracking-[0.25em] text-cyan-300">WHY CHOOSE US</span>
               </div>
 
               <h2 className="mt-4 max-w-[680px] text-[clamp(29px,2.5vw,38px)] font-semibold leading-[0.92] tracking-[-0.06em] text-white">

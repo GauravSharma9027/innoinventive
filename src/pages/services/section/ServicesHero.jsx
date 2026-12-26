@@ -362,15 +362,13 @@ const ServicesHero = () => {
 
         <div className="relative z-50 max-w-[580px] pt-5">
           <div className="flex items-center gap-3">
-            <span className="h-px w-10 bg-gradient-to-r from-cyan-300 via-blue-400 to-transparent sm:w-11" />
-
-            <span className="text-[8px] font-semibold uppercase tracking-[0.21em] text-white/72">{ServicesHeroContent.eyebrow}</span>
+            <span className="text-[10px] font-semibold uppercase tracking-[0.21em] text-white/72">{ServicesHeroContent.eyebrow}</span>
           </div>
 
-          <h1 className="services-hero-heading mt-5 tracking-[-0.055em]">
-            <span className="block text-[clamp(42px,3.8vw,50px)] font-semibold leading-[0.98] text-white">{ServicesHeroContent.headingPrimary}</span>
+          <h1 className="services-hero-heading mt-5 text-[clamp(42px,3.8vw,50px)] font-semibold leading-[0.98] tracking-[-0.055em]">
+            <span className="block text-white">{ServicesHeroContent.headingPrimary}</span>
 
-            <span className="mt-1 block bg-gradient-to-r from-cyan-300 via-blue-400 to-violet-400 bg-clip-text text-[clamp(42px,3.8vw,50px)] font-semibold leading-[0.98] text-transparent">
+            <span className="mt-1 block bg-gradient-to-r from-cyan-300 via-blue-400 to-violet-400 bg-clip-text text-transparent">
               {ServicesHeroContent.headingAccent}
             </span>
           </h1>

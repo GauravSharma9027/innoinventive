@@ -4,11 +4,7 @@ import {
     BarChart3,
     Bot,
     CheckCircle2,
-    Database,
-    Globe2,
     LineChart,
-    Layers3,
-    MessagesSquare,
     ShoppingBag,
     UsersRound,
     Workflow,
@@ -725,14 +721,6 @@ const FeaturedWork = () => {
 
         return () => window.clearInterval(Interval);
     }, []);
-
-    /* =====================================================
-       PROJECT NAVIGATION
-    ===================================================== */
-
-    const HandleProjectsNavigation = () => {
-        window.location.href = "/case-studies";
-    };
 
     return (
       <section id="case-studies" className="relative w-full overflow-hidden bg-[#061633] text-white">

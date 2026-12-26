@@ -1,10 +1,13 @@
 import { lazy, Suspense } from "react"
 import { BrowserRouter, Route, Routes } from "react-router-dom"
-import { Helmet, HelmetProvider } from "react-helmet-async"
 
 import Layout from "./Layout/Layout"
 import Home from "./pages/home/Home"
+import NotFound from "./pages/notFound/NotFound"
 import ScrollToTop from "./components/commonSection/ScrollToTop"
+import SiteSEO from "./components/seo/SiteSEO"
+import { PAGE_SEO } from "./seo/seoConfig"
+import { SERVICES_DATA } from "./pages/services/data/servicesData"
 import {
   AboutPageSkeleton,
   ContactPageSkeleton,
@@ -15,38 +18,16 @@ import {
 
 const About = lazy(() => import("./pages/about/About"))
 const Services = lazy(() => import("./pages/services/Services"))
+const ServiceDetail = lazy(() => import("./pages/services/ServiceDetail"))
 const Projects = lazy(() => import("./pages/projects/Projects"))
 const ContactUs = lazy(() => import("./pages/contact/ContactUs"))
 const PrivacyPolicy = lazy(() => import("./pages/Privacy/PrivacyPolicy"))
 const TermsAndConditions = lazy(() => import("./pages/termCondition/TermsAndConditions"))
 
-const SiteSEO = ({ title, description, path }) => {
-  const siteUrl = "https://innoinventive.com"
-  const canonicalUrl = `${siteUrl}${path}`
-
-  return (
-    <Helmet>
-      <title>{title}</title>
-
-      <meta name="description" content={description} />
-
-      <link rel="canonical" href={canonicalUrl} />
-
-      <meta property="og:title" content={title} />
-
-      <meta property="og:description" content={description} />
-
-      <meta property="og:url" content={canonicalUrl} />
-
-      <meta property="og:type" content="website" />
-    </Helmet>
-  )
-}
-
-const PageWithSEO = ({ Component, Fallback, title, description, path }) => {
+const PageWithSEO = ({ Component, Fallback, seo }) => {
   return (
     <>
-      <SiteSEO title={title} description={description} path={path} />
+      <SiteSEO seo={seo} />
 
       {Fallback ? (
         <Suspense fallback={<Fallback />}>
@@ -61,7 +42,6 @@ const PageWithSEO = ({ Component, Fallback, title, description, path }) => {
 
 const App = () => {
   return (
-    <HelmetProvider>
       <BrowserRouter>
         <ScrollToTop />
 
@@ -69,26 +49,12 @@ const App = () => {
           <Route path="/" element={<Layout />}>
             <Route
               index
-              element={
-                <PageWithSEO
-                  Component={Home}
-                  title="AI Business Automation Solutions | InnoInventive"
-                  description="InnoInventive helps businesses automate workflows with AI-powered solutions, smart integrations, and intelligent automation systems."
-                  path="/"
-                />
-              }
+              element={<PageWithSEO Component={Home} seo={PAGE_SEO.home} />}
             />
 
             <Route
               path="home"
-              element={
-                <PageWithSEO
-                  Component={Home}
-                  title="AI Business Automation Solutions | InnoInventive"
-                  description="Discover intelligent business automation solutions from InnoInventive to streamline workflows and improve productivity."
-                  path="/"
-                />
-              }
+              element={<PageWithSEO Component={Home} seo={PAGE_SEO.home} />}
             />
 
             <Route
@@ -97,9 +63,7 @@ const App = () => {
                 <PageWithSEO
                   Component={About}
                   Fallback={AboutPageSkeleton}
-                  title="About Us | InnoInventive"
-                  description="Learn about InnoInventive and our approach to intelligent automation, business efficiency, and technology-driven growth."
-                  path="/about"
+                  seo={PAGE_SEO.about}
                 />
               }
             />
@@ -110,12 +74,25 @@ const App = () => {
                 <PageWithSEO
                   Component={Services}
                   Fallback={ServicesPageSkeleton}
-                  title="AI Automation Services | InnoInventive"
-                  description="Explore InnoInventive's AI automation, workflow optimization, and custom business automation services."
-                  path="/services"
+                  seo={PAGE_SEO.services}
                 />
               }
             />
+
+            {SERVICES_DATA.map((service) => (
+              <Route
+                key={service.slug}
+                path={`services/${service.slug}`}
+                element={
+                  <>
+                    <SiteSEO seo={PAGE_SEO[`service_${service.slug}`]} />
+                    <Suspense fallback={<ServicesPageSkeleton />}>
+                      <ServiceDetail key={service.slug} service={service} />
+                    </Suspense>
+                  </>
+                }
+              />
+            ))}
 
             <Route
               path="projects"
@@ -123,9 +100,7 @@ const App = () => {
                 <PageWithSEO
                   Component={Projects}
                   Fallback={ProjectsPageSkeleton}
-                  title="Our Projects | InnoInventive"
-                  description="Explore InnoInventive's projects and discover how intelligent automation can improve business processes."
-                  path="/projects"
+                  seo={PAGE_SEO.projects}
                 />
               }
             />
@@ -136,9 +111,7 @@ const App = () => {
                 <PageWithSEO
                   Component={ContactUs}
                   Fallback={ContactPageSkeleton}
-                  title="Contact Us | InnoInventive"
-                  description="Contact InnoInventive to discuss your business automation needs and find the right solution for your goals."
-                  path="/contact"
+                  seo={PAGE_SEO.contact}
                 />
               }
             />
@@ -149,9 +122,7 @@ const App = () => {
                 <PageWithSEO
                   Component={PrivacyPolicy}
                   Fallback={LegalPageSkeleton}
-                  title="Privacy Policy | InnoInventive"
-                  description="Read the InnoInventive Privacy Policy to understand how information is collected, used, and protected."
-                  path="/privacy-policy"
+                  seo={PAGE_SEO.privacyPolicy}
                 />
               }
             />
@@ -162,18 +133,18 @@ const App = () => {
                 <PageWithSEO
                   Component={TermsAndConditions}
                   Fallback={LegalPageSkeleton}
-                  title="Terms and Conditions | InnoInventive"
-                  description="Read the terms and conditions governing the use of the InnoInventive website and services."
-                  path="/terms-and-conditions"
+                  seo={PAGE_SEO.terms}
                 />
               }
             />
 
-            <Route path="*" element={<Home />} />
+            <Route
+              path="*"
+              element={<PageWithSEO Component={NotFound} seo={PAGE_SEO.notFound} />}
+            />
           </Route>
         </Routes>
       </BrowserRouter>
-    </HelmetProvider>
   )
 }
 

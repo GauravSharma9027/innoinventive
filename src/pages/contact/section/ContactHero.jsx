@@ -1,7 +1,6 @@
 import {
     ArrowUpRight,
     Clock3,
-    CornerDownLeft,
     Headphones,
     MessageCircle,
     Send,
@@ -69,7 +68,7 @@ const VisualBadges = [
         icon: MessageCircle,
 
         /* Add your link here */
-        link: "#",
+        link: "mailto:hello@innoinventive.com",
 
         position:
             "left-[18%] top-[29%] sm:left-[14%] sm:top-[27%] lg:left-[12%] lg:top-[29%]",
@@ -82,7 +81,7 @@ const VisualBadges = [
         icon: MessageCircle,
 
         /* Add your link here */
-        link: "#",
+        link: "mailto:hello@innoinventive.com",
 
         position:
             "right-[20%] top-[15%] sm:right-[17%] sm:top-[12%] lg:right-[17%] lg:top-[13%]",
@@ -95,7 +94,7 @@ const VisualBadges = [
         icon: Send,
 
         /* Add your link here */
-        link: "#",
+        link: "mailto:hello@innoinventive.com",
 
         position:
             "right-[7%] top-[44%] sm:right-[5%] sm:top-[44%] lg:right-[4%] lg:top-[45%]",
@@ -229,9 +228,7 @@ const ContactHero = () => {
                         }}
                         className="inline-flex items-center gap-2.5"
                     >
-                        <span className="h-[2px] w-6 bg-gradient-to-r from-cyan-300 to-violet-400" />
-
-                        <span className="text-[8px] font-semibold uppercase tracking-[0.22em] text-cyan-100/70">
+                        <span className="text-[10px] font-semibold uppercase tracking-[0.22em] text-cyan-100/70">
                             {ContactHeroContent.eyebrow}
                         </span>
                     </motion.div>
@@ -324,7 +321,7 @@ const ContactHero = () => {
                             label={
                                 ContactHeroContent.secondaryButton
                             }
-                            to="/process"
+                            to="/#process"
                             icon={ArrowUpRight}
                             variant="secondary"
                         />
@@ -672,8 +669,6 @@ const ContactHero = () => {
                                     <motion.a
                                         key={Badge.id}
                                         href={Badge.link}
-                                        target="_blank"
-                                        rel="noreferrer"
                                         onClick={(Event) =>
                                             Event.stopPropagation()
                                         }
@@ -689,7 +684,7 @@ const ContactHero = () => {
                                                 "easeInOut",
                                         }}
                                         className={`pointer-events-auto absolute ${Badge.position} block rounded-[14px] outline-none focus-visible:ring-2 focus-visible:ring-cyan-300/60`}
-                                        aria-label={`Open ${Badge.id} link`}
+                                        aria-label="Email InnoInventive at hello@innoinventive.com"
                                     >
                                         <div className="flex h-[48px] w-[48px] items-center justify-center rounded-[13px] border border-blue-300/30 bg-[#061633]/48 shadow-[0_14px_30px_rgba(0,0,0,0.28),0_0_24px_rgba(25,105,255,0.12),inset_0_1px_0_rgba(255,255,255,0.11)] backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-cyan-200/45 hover:bg-[#092044]/62 hover:shadow-[0_18px_34px_rgba(0,0,0,0.30),0_0_28px_rgba(25,211,255,0.15),inset_0_1px_0_rgba(255,255,255,0.13)] sm:h-[54px] sm:w-[54px]">
                                             <PremiumIconBadge

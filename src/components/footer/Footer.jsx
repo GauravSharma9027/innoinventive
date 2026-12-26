@@ -12,16 +12,11 @@ import {
     ArrowRight,
     ArrowUp,
     BrainCircuit,
-    Clock3,
     Code2,
     Mail,
     MapPin,
-    Phone,
     Send,
-    ShieldCheck,
     Sparkles,
-    TrendingUp,
-    Zap,
 } from "lucide-react";
 import { NavLink } from "react-router-dom";
 import FooterBrandLogo from "../../assets/Logo.png";
@@ -57,11 +52,11 @@ const FooterQuickLinks = [
 const FooterServiceLinks = [
     {
         label: "Web & App Development",
-        href: "/services",
+        href: "/services/web-engineering",
     },
     {
         label: "AI & Automation",
-        href: "/services",
+        href: "/services/ai-automation",
     },
     {
         label: "Cloud Solutions",
@@ -69,15 +64,15 @@ const FooterServiceLinks = [
     },
     {
         label: "Data & Analytics",
-        href: "/services",
+        href: "/services/data-analytics",
     },
     {
         label: "UI/UX Design",
-        href: "/services",
+        href: "/services/ui-ux-product-design",
     },
     {
         label: "API Integration",
-        href: "/services",
+        href: "/services/api-integrations",
     },
 ];
 
@@ -101,29 +96,6 @@ const FooterCompanyLinks = [
     {
         label: "Terms & Conditions",
         href: "/terms-and-conditions",
-    },
-];
-
-const FooterFeatureHighlights = [
-    {
-        title: "Modern",
-        subtitle: "Technology",
-        icon: Zap,
-    },
-    {
-        title: "Secure",
-        subtitle: "& Reliable",
-        icon: ShieldCheck,
-    },
-    {
-        title: "AI-Powered",
-        subtitle: "Solutions",
-        icon: BrainCircuit,
-    },
-    {
-        title: "Scalable",
-        subtitle: "Growth",
-        icon: TrendingUp,
     },
 ];
 
@@ -183,7 +155,8 @@ function FooterBrandSection() {
           </div>
           <img
             src={FooterLogoText}
-            alt="InnoInventive"
+            alt=""
+            aria-hidden="true"
             loading="lazy"
             decoding="async"
             className="h-20 w-60 object-contain transition-transform duration-300 group-hover:scale-[1.03]"
@@ -535,7 +508,10 @@ function Footer() {
                             <div>
                                 <img
                                     src={FooterLogoText}
-                                    alt="InnoInventive"
+                                    alt=""
+                                    aria-hidden="true"
+                                    loading="lazy"
+                                    decoding="async"
                                     className="h-fit w-30 object-contain transition-transform duration-300 group-hover:scale-[1.03]"
                                 />
                             </div>
