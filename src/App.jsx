@@ -19,6 +19,7 @@ import {
 const About = lazy(() => import("./pages/about/About"))
 const Services = lazy(() => import("./pages/services/Services"))
 const ServiceDetail = lazy(() => import("./pages/services/ServiceDetail"))
+const AutomationStudio = lazy(() => import("./pages/automationStudio/AutomationStudio"))
 const Projects = lazy(() => import("./pages/projects/Projects"))
 const ContactUs = lazy(() => import("./pages/contact/ContactUs"))
 const PrivacyPolicy = lazy(() => import("./pages/Privacy/PrivacyPolicy"))
@@ -93,6 +94,17 @@ const App = () => {
                 }
               />
             ))}
+
+            <Route
+              path="automation-studio"
+              element={
+                <PageWithSEO
+                  Component={AutomationStudio}
+                  Fallback={ServicesPageSkeleton}
+                  seo={PAGE_SEO.automationStudio}
+                />
+              }
+            />
 
             <Route
               path="projects"

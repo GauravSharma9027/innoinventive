@@ -75,6 +75,17 @@ export const PAGE_SEO = {
     robots: "index, follow",
     includeServicesSchema: true,
   },
+  automationStudio: {
+    outputFile: "automation-studio.html",
+    title: "Interactive Automation Studio | InnoInventive",
+    description:
+      "Describe a repetitive business workflow and experience a live, interactive in-browser automation blueprint and simulation with synthetic sample data.",
+    path: "/automation-studio",
+    ogType: "website",
+    pageType: "WebPage",
+    breadcrumbName: "Automation Studio",
+    robots: "index, follow",
+  },
   projects: {
     outputFile: "projects.html",
     title: "Web, App & AI Automation Projects | InnoInventive",

@@ -11,6 +11,7 @@ import {
     useRef,
     useState,
 } from "react";
+import { useLocation } from "react-router-dom";
 
 import HeroActionButton from "../../../components/UI/HeroActionButton";
 import PremiumButton from "../../../components/UI/PremiumButton";
@@ -50,12 +51,15 @@ const SubjectOptions = [
 ========================================================= */
 
 const ContactFormSection = ({id}) => {
-    const [FormData, SetFormData] = useState({
+    const location = useLocation();
+    const initialBrief = location.state?.automationBrief;
+
+    const [FormData, SetFormData] = useState(() => ({
         FullName: "",
         Email: "",
-        Subject: "",
-        Message: "",
-    });
+        Subject: initialBrief?.subject || "",
+        Message: initialBrief?.message || "",
+    }));
 
     const [IsSubmitted, SetIsSubmitted] =
         useState(false);

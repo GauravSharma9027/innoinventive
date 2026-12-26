@@ -11,6 +11,7 @@
     { "source": "/services/ui-ux-product-design", "destination": "/services/ui-ux-product-design.html" },
     { "source": "/services/digital-marketing-growth", "destination": "/services/digital-marketing-growth.html" },
     { "source": "/services/data-analytics", "destination": "/services/data-analytics.html" },
+    { "source": "/automation-studio", "destination": "/automation-studio.html" },
     { "source": "/projects", "destination": "/projects.html" },
     { "source": "/contact", "destination": "/contact.html" },
     { "source": "/privacy-policy", "destination": "/privacy-policy.html" },

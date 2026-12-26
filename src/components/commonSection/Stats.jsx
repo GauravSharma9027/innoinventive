@@ -160,7 +160,7 @@ const Stats = () => {
     return (
         <section
             ref={SectionRef}
-            className="relative z-10 -mt-12 h-[610px] w-full overflow-visible bg-transparent text-white sm:h-[360px] lg:h-[235px]"
+            className="relative z-10 h-[610px] w-full overflow-visible bg-transparent text-white sm:h-[360px] lg:h-[235px]"
         >
             <style>
                 {`
@@ -272,7 +272,7 @@ const Stats = () => {
                 FULL VIEWPORT BACKGROUND
             ===================================================== */}
 
-            <div className="pointer-events-none absolute left-1/2 top-0 z-0 h-full w-[98vw] -translate-x-1/2 overflow-hidden bg-[#061633]">
+            <div className="pointer-events-none absolute left-1/2 top-0 z-0 h-full w-full -translate-x-1/2 overflow-hidden bg-[#061633]">
 
                 {/* Main radial atmosphere */}
                 <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_35%,rgba(22,119,255,0.11),transparent_42%)]" />

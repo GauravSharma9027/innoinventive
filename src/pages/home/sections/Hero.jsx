@@ -506,7 +506,7 @@ const HeroVisual = () => {
 
 const Hero = () => {
     return (
-        <section className="relative m-0 h-auto min-h-[calc(100svh-96px)] overflow-x-clip bg-[#061633] px-4 py-10 text-white sm:px-10 sm:py-10 lg:min-h-[80svh] lg:px-6 lg:py-8">
+        <section className="relative m-0 h-auto w-full min-h-[calc(100svh-96px)] overflow-x-clip bg-[#061633] px-4 py-10 text-white sm:px-10 sm:py-10 lg:min-h-[80svh] lg:px-6 lg:py-8">
 
             {/* Hero Background */}
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_45%,rgba(22,119,255,0.12),transparent_32%),radial-gradient(circle_at_90%_20%,rgba(124,60,255,0.10),transparent_24%)]" />
@@ -515,12 +515,12 @@ const Hero = () => {
             <div className="hidden lg:block absolute inset-x-0 bottom-0 h-[220px] bg-[radial-gradient(ellipse_at_center,rgba(22,119,255,0.10),transparent_65%)]" />
 
             {/* Locked Global Container */}
-            <div className="relative mx-0 flex h-full max-w-[1400px] items-center">
+            <div className="relative mx-auto flex h-full w-full max-w-[1400px] items-center">
 
                 <div className="grid w-full min-h-0 grid-cols-1 items-center gap-8 sm:gap-10 md:gap-8 lg:grid-cols-[0.92fr_1.08fr] lg:gap-6">
 
                     {/* Left Content */}
-                    <div className="relative z-20 max-w-screen">
+                    <div className="relative z-20 min-w-0 w-full">
 
                         {/* Eyebrow */}
                         <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-cyan-300/20 bg-[#0A1F4A]/60 px-4 py-2 text-[10px] font-medium text-cyan-300 backdrop-blur-md">
@@ -545,7 +545,7 @@ const Hero = () => {
                         </p>
 
                         {/* Actions */}
-                        <div className="mt-7 flex flex-col items-start gap-5 flex-row sm:items-center sm:gap-4">
+                        <div className="mt-7 flex flex-wrap items-center gap-4">
 
                             <PremiumButton
                                 to="/contact#contact-form"

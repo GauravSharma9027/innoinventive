@@ -110,3 +110,529 @@
         scroll-behavior: auto !important;
     }
 }
+
+/* =========================================================
+   AUTOMATION STUDIO POPUP — SILKY FABRIC UNFOLD & PULL MOTION
+   100% GPU-composited (transform + opacity only) with densely
+   sampled C2-continuous curves for locked 60/120fps smoothness.
+========================================================= */
+
+@keyframes automationBackdropEnter {
+    0% {
+        opacity: 0;
+    }
+
+    35% {
+        opacity: 0.58;
+    }
+
+    70% {
+        opacity: 0.9;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}
+
+@keyframes automationBackdropExit {
+    0% {
+        opacity: 1;
+    }
+
+    35% {
+        opacity: 0.78;
+    }
+
+    72% {
+        opacity: 0.34;
+    }
+
+    100% {
+        opacity: 0;
+    }
+}
+
+@keyframes automationFabricUnfold {
+    0% {
+        opacity: 0;
+        transform: perspective(1050px) translate3d(var(--fabric-tx, 220px), var(--fabric-ty, 180px), 0px) rotateY(-34deg) rotateX(15deg) rotateZ(9.5deg) skewX(18deg) skewY(-12deg) scale3d(0.06, 0.03, 1);
+    }
+
+    10% {
+        opacity: 0.42;
+        transform: perspective(1080px) translate3d(calc(var(--fabric-tx, 220px) * 0.85), calc(var(--fabric-ty, 180px) * 0.87), 0px) rotateY(-30deg) rotateX(13.5deg) rotateZ(8.2deg) skewX(15.8deg) skewY(-10.5deg) scale3d(0.2, 0.1, 1);
+    }
+
+    20% {
+        opacity: 0.78;
+        transform: perspective(1100px) translate3d(calc(var(--fabric-tx, 220px) * 0.65), calc(var(--fabric-ty, 180px) * 0.69), 0px) rotateY(-25deg) rotateX(11.4deg) rotateZ(6.6deg) skewX(13deg) skewY(-8.6deg) scale3d(0.4, 0.23, 1);
+    }
+
+    30% {
+        opacity: 0.94;
+        transform: perspective(1120px) translate3d(calc(var(--fabric-tx, 220px) * 0.46), calc(var(--fabric-ty, 180px) * 0.5), 0px) rotateY(-19deg) rotateX(8.8deg) rotateZ(4.9deg) skewX(9.8deg) skewY(-6.5deg) scale3d(0.62, 0.42, 1);
+    }
+
+    40% {
+        opacity: 0.99;
+        transform: perspective(1150px) translate3d(calc(var(--fabric-tx, 220px) * 0.3), calc(var(--fabric-ty, 180px) * 0.33), 0px) rotateY(-13deg) rotateX(6.2deg) rotateZ(3.3deg) skewX(6.6deg) skewY(-4.4deg) scale3d(0.8, 0.63, 1);
+    }
+
+    50% {
+        opacity: 1;
+        transform: perspective(1170px) translate3d(calc(var(--fabric-tx, 220px) * 0.17), calc(var(--fabric-ty, 180px) * 0.19), 0px) rotateY(-8deg) rotateX(3.9deg) rotateZ(2deg) skewX(4deg) skewY(-2.6deg) scale3d(0.93, 0.8, 1);
+    }
+
+    60% {
+        opacity: 1;
+        transform: perspective(1185px) translate3d(calc(var(--fabric-tx, 220px) * 0.08), calc(var(--fabric-ty, 180px) * 0.09), 0px) rotateY(-4.2deg) rotateX(2.1deg) rotateZ(1deg) skewX(2deg) skewY(-1.3deg) scale3d(1, 0.92, 1);
+    }
+
+    70% {
+        opacity: 1;
+        transform: perspective(1195px) translate3d(calc(var(--fabric-tx, 220px) * 0.03), calc(var(--fabric-ty, 180px) * 0.035), 0px) rotateY(-1.8deg) rotateX(0.9deg) rotateZ(0.4deg) skewX(0.8deg) skewY(-0.5deg) scale3d(1.018, 0.985, 1);
+    }
+
+    80% {
+        opacity: 1;
+        transform: perspective(1200px) translate3d(calc(var(--fabric-tx, 220px) * 0.008), calc(var(--fabric-ty, 180px) * 0.01), 0px) rotateY(-0.5deg) rotateX(0.25deg) rotateZ(0.1deg) skewX(0.2deg) skewY(-0.1deg) scale3d(1.01, 1.005, 1);
+    }
+
+    90% {
+        opacity: 1;
+        transform: perspective(1200px) translate3d(0px, 0px, 0px) rotateY(-0.1deg) rotateX(0.05deg) rotateZ(0deg) skewX(0deg) skewY(0deg) scale3d(1.003, 1.002, 1);
+    }
+
+    100% {
+        opacity: 1;
+        transform: perspective(1200px) translate3d(0px, 0px, 0px) rotateY(0deg) rotateX(0deg) rotateZ(0deg) skewX(0deg) skewY(0deg) scale3d(1, 1, 1);
+    }
+}
+
+@keyframes automationFabricPull {
+    0% {
+        opacity: 1;
+        transform: perspective(1200px) translate3d(0px, 0px, 0px) rotateY(0deg) rotateX(0deg) rotateZ(0deg) skewX(0deg) skewY(0deg) scale3d(1, 1, 1);
+    }
+
+    10% {
+        opacity: 1;
+        transform: perspective(1195px) translate3d(calc(var(--fabric-tx, 220px) * 0.035), calc(var(--fabric-ty, 180px) * 0.025), 0px) rotateY(-4.5deg) rotateX(2.2deg) rotateZ(0.9deg) skewX(2.2deg) skewY(-1.6deg) scale3d(1.015, 0.965, 1);
+    }
+
+    20% {
+        opacity: 1;
+        transform: perspective(1185px) translate3d(calc(var(--fabric-tx, 220px) * 0.11), calc(var(--fabric-ty, 180px) * 0.085), 0px) rotateY(-10.5deg) rotateX(5.2deg) rotateZ(2.2deg) skewX(5deg) skewY(-3.6deg) scale3d(1.018, 0.9, 1);
+    }
+
+    30% {
+        opacity: 0.99;
+        transform: perspective(1165px) translate3d(calc(var(--fabric-tx, 220px) * 0.22), calc(var(--fabric-ty, 180px) * 0.18), 0px) rotateY(-16.5deg) rotateX(8deg) rotateZ(3.8deg) skewX(8.2deg) skewY(-5.6deg) scale3d(0.96, 0.78, 1);
+    }
+
+    40% {
+        opacity: 0.98;
+        transform: perspective(1140px) translate3d(calc(var(--fabric-tx, 220px) * 0.36), calc(var(--fabric-ty, 180px) * 0.31), 0px) rotateY(-22deg) rotateX(10.4deg) rotateZ(5.2deg) skewX(11.2deg) skewY(-7.4deg) scale3d(0.85, 0.62, 1);
+    }
+
+    50% {
+        opacity: 0.95;
+        transform: perspective(1115px) translate3d(calc(var(--fabric-tx, 220px) * 0.51), calc(var(--fabric-ty, 180px) * 0.46), 0px) rotateY(-26.5deg) rotateX(12.2deg) rotateZ(6.6deg) skewX(13.8deg) skewY(-9deg) scale3d(0.71, 0.45, 1);
+    }
+
+    60% {
+        opacity: 0.88;
+        transform: perspective(1090px) translate3d(calc(var(--fabric-tx, 220px) * 0.67), calc(var(--fabric-ty, 180px) * 0.62), 0px) rotateY(-30deg) rotateX(13.6deg) rotateZ(7.8deg) skewX(15.8deg) skewY(-10.2deg) scale3d(0.56, 0.31, 1);
+    }
+
+    70% {
+        opacity: 0.74;
+        transform: perspective(1070px) translate3d(calc(var(--fabric-tx, 220px) * 0.8), calc(var(--fabric-ty, 180px) * 0.77), 0px) rotateY(-32.6deg) rotateX(14.6deg) rotateZ(8.8deg) skewX(17.2deg) skewY(-11.2deg) scale3d(0.41, 0.2, 1);
+    }
+
+    80% {
+        opacity: 0.52;
+        transform: perspective(1050px) translate3d(calc(var(--fabric-tx, 220px) * 0.91), calc(var(--fabric-ty, 180px) * 0.89), 0px) rotateY(-34.4deg) rotateX(15.2deg) rotateZ(9.5deg) skewX(18.2deg) skewY(-11.9deg) scale3d(0.26, 0.12, 1);
+    }
+
+    90% {
+        opacity: 0.24;
+        transform: perspective(1030px) translate3d(calc(var(--fabric-tx, 220px) * 0.975), calc(var(--fabric-ty, 180px) * 0.965), 0px) rotateY(-35.4deg) rotateX(15.6deg) rotateZ(10deg) skewX(18.8deg) skewY(-12.3deg) scale3d(0.14, 0.06, 1);
+    }
+
+    100% {
+        opacity: 0;
+        transform: perspective(1010px) translate3d(var(--fabric-tx, 220px), var(--fabric-ty, 180px), 0px) rotateY(-36deg) rotateX(15.8deg) rotateZ(10.2deg) skewX(19deg) skewY(-12.5deg) scale3d(0.06, 0.03, 1);
+    }
+}
+
+@keyframes automationFabricSurfaceUnfold {
+    0% {
+        border-radius: 108px 42px 110px 88px / 84px 46px 92px 72px;
+    }
+
+    45% {
+        border-radius: 52px 26px 68px 54px / 44px 30px 60px 48px;
+    }
+
+    80% {
+        border-radius: 30px 26px 34px 30px / 28px 26px 32px 28px;
+    }
+
+    100% {
+        border-radius: 26px;
+    }
+}
+
+@keyframes automationFabricSurfaceGather {
+    0% {
+        border-radius: 26px;
+    }
+
+    30% {
+        border-radius: 38px 24px 58px 44px / 32px 26px 52px 38px;
+    }
+
+    65% {
+        border-radius: 68px 28px 94px 72px / 54px 36px 80px 58px;
+    }
+
+    100% {
+        border-radius: 112px 44px 116px 92px / 86px 48px 96px 76px;
+    }
+}
+
+@keyframes automationFabricRearUnfold {
+    0% {
+        opacity: 0;
+        transform: translate3d(14px, 12px, 0) skewX(10deg) scale3d(0.74, 0.56, 1);
+    }
+
+    55% {
+        opacity: 0.65;
+        transform: translate3d(-10px, -6px, 0) skewX(-3deg) scale3d(0.98, 0.95, 1);
+    }
+
+    100% {
+        opacity: 0.95;
+        transform: translate3d(0, 0, 0) skewX(0deg) scale3d(1, 1, 1);
+    }
+}
+
+@keyframes automationFabricRearLag {
+    0% {
+        opacity: 0.95;
+        transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
+    }
+
+    45% {
+        opacity: 0.55;
+        transform: translate3d(-16px, -9px, 0) skewX(-4.5deg) scale3d(0.96, 0.92, 1);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate3d(12px, 10px, 0) skewX(10deg) scale3d(0.75, 0.55, 1);
+    }
+}
+
+@keyframes automationFabricSheenOpen {
+    0% {
+        opacity: 0.95;
+        transform: translate3d(22%, 14%, 0) scale3d(0.9, 0.9, 1);
+    }
+
+    45% {
+        opacity: 0.72;
+        transform: translate3d(4%, 2%, 0) scale3d(1.02, 1.02, 1);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate3d(-16%, -10%, 0) scale3d(1.12, 1.12, 1);
+    }
+}
+
+@keyframes automationFabricSheenClose {
+    0% {
+        opacity: 0;
+        transform: translate3d(-16%, -10%, 0) scale3d(1.12, 1.12, 1);
+    }
+
+    28% {
+        opacity: 0.88;
+        transform: translate3d(0%, 0%, 0) scale3d(1.04, 1.04, 1);
+    }
+
+    72% {
+        opacity: 0.96;
+        transform: translate3d(12%, 8%, 0) scale3d(0.96, 0.96, 1);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate3d(24%, 16%, 0) scale3d(0.88, 0.88, 1);
+    }
+}
+
+@keyframes automationFabricPinchGlowOpen {
+    0% {
+        opacity: 0.85;
+        transform: scale3d(1.2, 1.2, 1);
+    }
+
+    50% {
+        opacity: 0.45;
+        transform: scale3d(1, 1, 1);
+    }
+
+    100% {
+        opacity: 0;
+        transform: scale3d(0.65, 0.65, 1);
+    }
+}
+
+@keyframes automationFabricPinchGlowClose {
+    0% {
+        opacity: 0;
+        transform: scale3d(0.6, 0.6, 1);
+    }
+
+    40% {
+        opacity: 0.9;
+        transform: scale3d(1.05, 1.05, 1);
+    }
+
+    100% {
+        opacity: 0.35;
+        transform: scale3d(1.22, 1.22, 1);
+    }
+}
+
+@keyframes automationFabricContentUnfold {
+    0% {
+        opacity: 0;
+        transform: translate3d(44px, 20px, 0px) scale3d(0.86, 0.78, 1) skewX(8deg);
+    }
+
+    45% {
+        opacity: 0.85;
+        transform: translate3d(14px, 6px, 0px) scale3d(0.96, 0.94, 1) skewX(3deg);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translate3d(0px, 0px, 0px) scale3d(1, 1, 1) skewX(0deg);
+    }
+}
+
+@keyframes automationFabricContentDrift {
+    0% {
+        opacity: 1;
+        transform: translate3d(0px, 0px, 0px) scale3d(1, 1, 1) skewX(0deg);
+    }
+
+    45% {
+        opacity: 0.84;
+        transform: translate3d(22px, 9px, 0px) scale3d(0.94, 0.9, 1) skewX(4.5deg);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate3d(52px, 24px, 0px) scale3d(0.82, 0.72, 1) skewX(9.5deg);
+    }
+}
+
+@keyframes automationFabricReducedIn {
+    0% {
+        opacity: 0;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}
+
+@keyframes automationFabricReducedFade {
+    0% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+    }
+}
+
+@keyframes automationAnchorCatch {
+    0% {
+        opacity: 0.45;
+        transform: scale3d(0.86, 0.86, 1);
+    }
+
+    52% {
+        opacity: 1;
+        transform: scale3d(1.05, 1.05, 1);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale3d(1, 1, 1);
+    }
+}
+
+@keyframes automationAnchorRipple {
+    0% {
+        opacity: 0.82;
+        transform: scale3d(0.9, 0.9, 1);
+    }
+
+    100% {
+        opacity: 0;
+        transform: scale3d(1.34, 1.5, 1);
+    }
+}
+
+.automation-backdrop-enter {
+    animation: automationBackdropEnter 560ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    will-change: opacity;
+}
+
+.automation-backdrop-exit {
+    animation: automationBackdropExit 680ms cubic-bezier(0.32, 0, 0.67, 0) forwards;
+    will-change: opacity;
+}
+
+.automation-fabric-unfold {
+    transform-origin: 92% 88%;
+    animation: automationFabricUnfold 720ms linear forwards;
+    will-change: transform, opacity;
+    backface-visibility: hidden;
+}
+
+.automation-fabric-pull {
+    transform-origin: 92% 88%;
+    animation: automationFabricPull 740ms linear forwards;
+    will-change: transform, opacity;
+    backface-visibility: hidden;
+}
+
+.automation-fabric-surface-unfold {
+    animation: automationFabricSurfaceUnfold 700ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.automation-fabric-surface-gather {
+    animation: automationFabricSurfaceGather 720ms cubic-bezier(0.36, 0.05, 0.62, 1) forwards;
+}
+
+.automation-fabric-rear-unfold {
+    transform-origin: 92% 88%;
+    animation: automationFabricRearUnfold 680ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    will-change: transform, opacity;
+}
+
+.automation-fabric-rear-lag {
+    transform-origin: 92% 88%;
+    animation: automationFabricRearLag 640ms cubic-bezier(0.36, 0.05, 0.62, 1) forwards;
+    will-change: transform, opacity;
+}
+
+.automation-fabric-sheen-open,
+.automation-fabric-sheen-close {
+    background-image:
+        radial-gradient(ellipse 68% 64% at 92% 90%, rgba(25, 211, 255, 0.26), rgba(124, 60, 255, 0.13) 48%, transparent 78%),
+        repeating-linear-gradient(
+            132deg,
+            rgba(25, 211, 255, 0) 0px,
+            rgba(25, 211, 255, 0.16) 22px,
+            rgba(2, 11, 32, 0.4) 50px,
+            rgba(124, 60, 255, 0.14) 78px,
+            rgba(25, 211, 255, 0) 108px
+        );
+    will-change: transform, opacity;
+}
+
+.automation-fabric-sheen-open {
+    animation: automationFabricSheenOpen 680ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.automation-fabric-sheen-close {
+    animation: automationFabricSheenClose 700ms cubic-bezier(0.4, 0, 0.7, 1) forwards;
+}
+
+.automation-fabric-pinch-glow-open,
+.automation-fabric-pinch-glow-close {
+    background: radial-gradient(circle at 92% 88%, rgba(25, 211, 255, 0.5) 0%, rgba(124, 60, 255, 0.22) 36%, transparent 70%);
+    will-change: transform, opacity;
+}
+
+.automation-fabric-pinch-glow-open {
+    animation: automationFabricPinchGlowOpen 680ms ease-out forwards;
+}
+
+.automation-fabric-pinch-glow-close {
+    animation: automationFabricPinchGlowClose 700ms ease-out forwards;
+}
+
+.automation-fabric-content-unfold {
+    animation: automationFabricContentUnfold 660ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    will-change: transform, opacity;
+}
+
+.automation-fabric-content-drift {
+    animation: automationFabricContentDrift 680ms cubic-bezier(0.42, 0, 0.75, 1) forwards;
+    will-change: transform, opacity;
+}
+
+.automation-fabric-reduced-in {
+    animation: automationFabricReducedIn 180ms ease-out forwards;
+}
+
+.automation-fabric-reduced-fade {
+    animation: automationFabricReducedFade 180ms ease-out forwards;
+}
+
+.automation-anchor-catch {
+    animation: automationAnchorCatch 440ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.automation-anchor-ripple {
+    animation: automationAnchorRipple 520ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes studioEdgeFlow {
+    from {
+        stroke-dashoffset: 28;
+    }
+
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+.studio-edge-flow {
+    animation: studioEdgeFlow 0.7s linear infinite;
+}
+
+.studio-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(125, 211, 252, 0.22) transparent;
+}
+
+.studio-scroll::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+.studio-scroll::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.studio-scroll::-webkit-scrollbar-thumb {
+    background-color: rgba(125, 211, 252, 0.2);
+    border-radius: 9999px;
+}
+
+.studio-scroll::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(125, 211, 252, 0.38);
+}

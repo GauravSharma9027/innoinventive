@@ -1,3 +1,4 @@
+import { ImageOff } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 export const BaseSkeleton = ({ className = "" }) => (
@@ -93,6 +94,16 @@ export const SkeletonImage = ({
                 <ImageSkeleton
                     className={`pointer-events-none absolute inset-0 z-10 rounded-none ${skeletonClassName}`}
                 />
+            )}
+            {status === "error" && (
+                <div
+                    role="img"
+                    aria-label={alt || "Image unavailable"}
+                    className="pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-center gap-2 bg-[linear-gradient(145deg,#0A2348,#061633_60%,#041025)] px-4 text-center text-blue-100/45"
+                >
+                    <ImageOff size={22} strokeWidth={1.6} className="text-cyan-300/45" />
+                    {alt && <span className="line-clamp-2 max-w-[220px] text-[11px] leading-snug">{alt}</span>}
+                </div>
             )}
             <img
                 ref={imgRef}
