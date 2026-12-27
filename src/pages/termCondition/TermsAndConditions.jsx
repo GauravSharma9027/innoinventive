@@ -178,14 +178,9 @@ const TermsAndConditions = () => {
             <div className="relative z-10 grid items-center gap-5 px-5 py-7 sm:gap-7 sm:px-8 sm:py-9 lg:grid-cols-[minmax(0,1.08fr)_minmax(290px,0.82fr)] lg:gap-8 lg:px-11 lg:py-10 xl:px-12">
               {/* Hero copy */}
               <div className="relative z-10 min-w-0">
-                <div className="inline-flex items-center gap-2 rounded-full border border-cyan-200/20 bg-[#061633]/65 px-3.5 py-2 shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_8px_22px_rgba(0,0,0,0.16)] backdrop-blur-xl">
-                  <span className="relative flex h-2 w-2 items-center justify-center">
-                    <span className="absolute inset-0 rounded-full bg-cyan-300/40 blur-[3px]" />
-                    <span className="relative h-1.5 w-1.5 rounded-full bg-cyan-200 shadow-[0_0_10px_rgba(103,232,249,0.8)]" />
-                  </span>
-                  <Scale size={14} strokeWidth={1.8} className="text-cyan-200" />
-                  <span className="text-[10px] font-semibold uppercase tracking-[0.17em] text-cyan-100/85 sm:text-[11px]">Legal · Terms & Agreement</span>
-                </div>
+                <p className="text-[10px] font-semibold uppercase tracking-[0.17em] text-cyan-100/85 sm:text-[11px]">
+                  Legal · Terms &amp; Agreement
+                </p>
 
                 <h1 className="mt-5 text-[clamp(42px,3.8vw,50px)] font-semibold leading-[0.98] tracking-[-0.055em] text-white drop-shadow-[0_8px_28px_rgba(0,0,0,0.25)] sm:mt-6">
                   Terms <span className="bg-gradient-to-r from-cyan-200 via-blue-400 to-violet-400 bg-clip-text text-transparent">& Conditions</span>

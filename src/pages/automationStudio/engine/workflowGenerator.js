@@ -101,10 +101,10 @@ export const STUDIO_EXAMPLE_PROMPTS = [
 
 export const GENERATION_STAGES = [
   "Understanding your requirement",
-  "Identifying workflow steps",
-  "Mapping input and output data",
-  "Preparing synthetic sample records",
-  "Building your interactive automation",
+  "AI designing workflow steps",
+  "Mapping dummy input & output data",
+  "Generating simulated step code",
+  "Building your interactive visual flow",
 ];
 
 export function sanitizeText(value, maxLength = 500) {
@@ -1301,24 +1301,26 @@ function adaptNodesToRequirement(baseNodes, prompt, processingGoal, desiredOutpu
   return nodes;
 }
 
-function computeNodePositions(nodes) {
+export function computeNodePositions(nodes) {
   const count = nodes.length;
   if (count === 0) return [];
 
-  // Keep workflows readable at high zoom: 1 row for <=4 nodes, balanced 2 rows for 5+ nodes.
-  const colsPerRow = count <= 4 ? count : Math.ceil(count / 2);
-  const gapX = 360;
-  const startX = 48;
-  const row1Y = 66;
-  const row2Y = 296;
+  // Scale cleanly across ANY dynamic AI node count:
+  // 1-4 nodes -> 1 row | 5-8 nodes -> 2 rows | 9-12 nodes -> 3 rows
+  const rowCount = count <= 4 ? 1 : count <= 8 ? 2 : 3;
+  const colsPerRow = Math.ceil(count / rowCount);
+  const gapX = 312;
+  const rowGap = 190;
+  const startX = 36;
+  const startY = 48;
 
   return nodes.map((node, index) => {
     const row = Math.floor(index / colsPerRow);
     const col = index % colsPerRow;
     const isStartOrEnd = index === 0 || index === count - 1;
-    // Subtle vertical rhythm gives horizontal cubic Beziers a gentle, organic n8n flow.
-    const staggerY = isStartOrEnd ? 0 : col % 2 === 1 ? -20 : 14;
-    const baseY = row === 0 ? row1Y : row2Y;
+    // Subtle vertical rhythm gives horizontal cubic Beziers a gentle, organic flow.
+    const staggerY = isStartOrEnd ? 0 : col % 2 === 1 ? -12 : 10;
+    const baseY = startY + row * rowGap;
 
     return {
       ...node,
@@ -1328,6 +1330,300 @@ function computeNodePositions(nodes) {
       },
     };
   });
+}
+
+function toSafeFunctionName(label, index) {
+  const cleaned = String(label || `step${index + 1}`)
+    .replace(/[^a-zA-Z0-9\s]/g, " ")
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 4)
+    .map((word, idx) =>
+      idx === 0
+        ? word.toLowerCase()
+        : word.charAt(0).toUpperCase() + word.slice(1).toLowerCase(),
+    )
+    .join("");
+  const base = cleaned && /^[a-zA-Z]/.test(cleaned) ? cleaned : `step${index + 1}`;
+  return `step${String(index + 1).padStart(2, "0")}_${base}`;
+}
+
+function sanitizeCodeSnippet(rawCode, maxLen = 1400) {
+  if (typeof rawCode !== "string") return "";
+  return rawCode
+    .replace(/\r\n/g, "\n")
+    .replace(/<\/script/gi, "<\\/script")
+    .trim()
+    .slice(0, maxLen);
+}
+
+export function buildStepDummyCode(node, index) {
+  const fnName = toSafeFunctionName(node?.label, index);
+  const rulesComments = (node?.rules || [])
+    .slice(0, 3)
+    .map((rule) => `  // - ${sanitizeText(rule, 110)}`)
+    .join("\n");
+  const sampleOut = JSON.stringify(node?.outputPreview || { status: "simulated_ok" }, null, 2)
+    .split("\n")
+    .map((line, i) => (i === 0 ? line : `  ${line}`))
+    .join("\n");
+
+  return [
+    `// Step ${index + 1}: ${node?.label || "Workflow Step"} (${node?.type || "transformation"})`,
+    `// SAFE DUMMY SANDBOX — No live integrations or external requests.`,
+    `export async function ${fnName}(input, sandbox) {`,
+    rulesComments || "  // Apply simulated workflow rule",
+    `  const simulatedOutput = ${sampleOut};`,
+    `  sandbox.log("${sanitizeText(node?.logMessage || "Completed simulated step.", 140).replace(/"/g, '\\"')}");`,
+    `  return { ...input, ...simulatedOutput, _simulated: true };`,
+    `}`,
+  ].join("\n");
+}
+
+function normalizeSnippetFunctionName(snippet, uniqueFnName, fallbackSnippet) {
+  const src = (snippet || "").trim() || fallbackSnippet;
+  const fnDeclRegex = /\b(export\s+)?(async\s+)?function\s+[a-zA-Z_$][\w$]*\s*\(/;
+  if (fnDeclRegex.test(src)) {
+    return src.replace(
+      fnDeclRegex,
+      (_, exp = "", asyncKw = "") => `${exp}${asyncKw}function ${uniqueFnName}(`,
+    );
+  }
+  const indented = src
+    .split("\n")
+    .map((line) => `  ${line}`)
+    .join("\n");
+  return `export async function ${uniqueFnName}(input, sandbox) {\n${indented}\n}`;
+}
+
+export function buildWorkflowDummyCode(blueprint) {
+  const nodes = blueprint?.nodes || [];
+  const stepFns = nodes.map((node, index) => {
+    const fnName = toSafeFunctionName(node.label, index);
+    const fallbackSnippet = buildStepDummyCode(node, index);
+    const snippet = normalizeSnippetFunctionName(node.codeSnippet, fnName, fallbackSnippet);
+    return { fnName, node, snippet };
+  });
+
+  const sampleInputJson = JSON.stringify(blueprint?.sampleInput || {}, null, 2);
+
+  const lines = [
+    `/**`,
+    ` * ${blueprint?.title || "InnoInventive Automation Workflow"}`,
+    ` * Category: ${blueprint?.categoryLabel || "Business Automation"}`,
+    ` * Generated: ${blueprint?.generationSource === "gemini-ai" ? `Gemini AI (${blueprint?.aiModel || "gemini"})` : "InnoInventive Smart Sandbox"}`,
+    ` * Mode: SAFE DUMMY SIMULATION (No real emails, webhooks, or live databases are touched)`,
+    ` */`,
+    ``,
+    `const SANDBOX_MODE = true;`,
+    ``,
+    `const sampleInput = ${sampleInputJson};`,
+    ``,
+    `const createDummySandbox = () => ({`,
+    `  mode: SANDBOX_MODE ? "simulated" : "disabled",`,
+    `  logs: [],`,
+    `  log(message) {`,
+    `    this.logs.push({ time: new Date().toISOString(), message });`,
+    `  },`,
+    `  mockResult(payload, extra = {}) {`,
+    `    return { ...payload, ...extra, _simulated: true };`,
+    `  },`,
+    `});`,
+    ``,
+    `// --- Step Handlers (${nodes.length} steps) ---`,
+    ...stepFns.flatMap((entry, idx) => [
+      `// [${String(idx + 1).padStart(2, "0")}/${String(nodes.length).padStart(2, "0")}] ${entry.node.label}`,
+      entry.snippet,
+      ``,
+    ]),
+    `// --- End-to-End Dummy Pipeline Runner ---`,
+    `export async function runSimulatedWorkflow(input = sampleInput) {`,
+    `  const sandbox = createDummySandbox();`,
+    `  let payload = { ...input };`,
+    ...stepFns.map(
+      (entry, idx) =>
+        `  // Step ${idx + 1}: ${entry.node.label}\n  payload = await ${entry.fnName}(payload, sandbox);`,
+    ),
+    `  return { simulatedOnly: true, stepsExecuted: ${nodes.length}, finalOutput: payload, logs: sandbox.logs };`,
+    `}`,
+  ];
+
+  return lines.join("\n");
+}
+
+function sanitizeJsonObject(value, fallbackObj = {}) {
+  if (!value || typeof value !== "object" || Array.isArray(value)) {
+    return fallbackObj;
+  }
+  const clean = {};
+  const entries = Object.entries(value).slice(0, 10);
+  for (const [rawKey, rawVal] of entries) {
+    const key = sanitizeText(String(rawKey), 48);
+    if (!key) continue;
+    if (rawVal === null || rawVal === undefined) {
+      clean[key] = "—";
+    } else if (typeof rawVal === "boolean" || typeof rawVal === "number") {
+      clean[key] = rawVal;
+    } else if (typeof rawVal === "string") {
+      clean[key] = sanitizeText(rawVal, 220);
+    } else if (Array.isArray(rawVal)) {
+      clean[key] = rawVal
+        .slice(0, 6)
+        .map((item) =>
+          typeof item === "object" && item !== null
+            ? sanitizeJsonObject(item, {})
+            : sanitizeText(String(item), 120),
+        );
+    } else if (typeof rawVal === "object") {
+      clean[key] = sanitizeJsonObject(rawVal, {});
+    }
+  }
+  return Object.keys(clean).length > 0 ? clean : fallbackObj;
+}
+
+export function normalizeAiBlueprint(rawAiWorkflow, rawFormInput = {}, meta = {}) {
+  const prompt = sanitizeText(rawFormInput?.prompt, 800);
+  const selectedDataTypes = Array.isArray(rawFormInput?.dataTypes)
+    ? rawFormInput.dataTypes.filter((id) => AUTOMATION_DATA_TYPES.some((item) => item.id === id))
+    : [];
+
+  const rawNodes = Array.isArray(rawAiWorkflow?.nodes) ? rawAiWorkflow.nodes.slice(0, 12) : [];
+  if (rawNodes.length < 3) {
+    throw new Error("AI workflow must include at least 3 valid steps.");
+  }
+
+  const sampleInput = sanitizeJsonObject(rawAiWorkflow?.sampleInput, {
+    event: "workflow.triggered",
+    source: sanitizeText(rawFormInput?.sourceInput, 120) || "Simulated business trigger",
+    referenceId: "DEMO-2026-1001",
+    mode: "Dummy Sample Payload",
+  });
+
+  let previousOutput = sampleInput;
+  const cleanedNodes = rawNodes.map((rawNode, index) => {
+    const isFirst = index === 0;
+    const isLast = index === rawNodes.length - 1;
+    let resolvedType = APPROVED_NODE_TYPES.includes(rawNode?.type)
+      ? rawNode.type
+      : "transformation";
+    if (isFirst) resolvedType = "trigger";
+    if (isLast) resolvedType = "output";
+
+    const label = sanitizeText(rawNode?.label, 52) || `Workflow Step ${index + 1}`;
+    const shortLabel =
+      sanitizeText(rawNode?.shortLabel, 24) || label.split(" ").slice(0, 2).join(" ");
+    const purpose =
+      sanitizeText(rawNode?.purpose, 220) ||
+      `Processes the simulated business record at step ${index + 1}.`;
+    const rules = Array.isArray(rawNode?.rules)
+      ? rawNode.rules
+          .map((rule) => sanitizeText(String(rule), 160))
+          .filter(Boolean)
+          .slice(0, 4)
+      : ["Evaluate simulated business rule", "Forward enriched dummy payload to next step"];
+
+    const inputPreview = sanitizeJsonObject(rawNode?.inputPreview, previousOutput);
+    const outputPreview = sanitizeJsonObject(rawNode?.outputPreview, {
+      ...inputPreview,
+      stepCompleted: label,
+      simulatedOnly: true,
+    });
+    previousOutput = outputPreview;
+
+    const logMessage =
+      sanitizeText(rawNode?.logMessage, 220) ||
+      `Completed simulated step "${label}" with sample payload.`;
+
+    const nodeObj = {
+      id: `ai-node-${index + 1}`,
+      type: resolvedType,
+      label,
+      shortLabel,
+      purpose,
+      edgeLabel: sanitizeText(rawNode?.edgeLabel, 22),
+      rules: rules.length > 0 ? rules : ["Execute simulated step rule"],
+      inputPreview,
+      outputPreview,
+      logMessage,
+    };
+
+    const rawSnippet = sanitizeCodeSnippet(rawNode?.codeSnippet);
+    nodeObj.codeSnippet = rawSnippet || buildStepDummyCode(nodeObj, index);
+
+    return nodeObj;
+  });
+
+  const positionedNodes = computeNodePositions(cleanedNodes);
+
+  const connections = positionedNodes.slice(0, -1).map((node, index) => {
+    const nextNode = positionedNodes[index + 1];
+    return {
+      id: `edge-${index + 1}`,
+      from: node.id,
+      to: nextNode.id,
+      label: node.edgeLabel || inferEdgeLabel(node, nextNode),
+    };
+  });
+
+  const finalOutput = positionedNodes[positionedNodes.length - 1]?.outputPreview || {};
+  const selectedDataLabels =
+    selectedDataTypes.length > 0
+      ? selectedDataTypes
+          .map((id) => AUTOMATION_DATA_TYPES.find((item) => item.id === id)?.label)
+          .filter(Boolean)
+      : Object.keys(sampleInput).slice(0, 5).map((k) => k.replace(/([a-z])([A-Z])/g, "$1 $2"));
+
+  const manualTasksSimplified = Array.isArray(rawAiWorkflow?.manualTasksSimplified)
+    ? rawAiWorkflow.manualTasksSimplified
+        .map((item) => sanitizeText(String(item), 140))
+        .filter(Boolean)
+        .slice(0, 5)
+    : [
+        "Eliminates repetitive manual data copying between tools",
+        "Standardizes decision checks and routing automatically",
+        "Generates ready-to-review outputs in seconds",
+      ];
+
+  const blueprint = {
+    id: `ai-bp-${Date.now()}`,
+    domain: sanitizeText(rawAiWorkflow?.domain, 48) || "ai-custom-workflow",
+    title: sanitizeText(rawAiWorkflow?.title, 64) || "AI-Designed Automation Flow",
+    categoryLabel: sanitizeText(rawAiWorkflow?.categoryLabel, 48) || "Custom AI Automation",
+    requirementSummary:
+      sanitizeText(rawAiWorkflow?.requirementSummary, 260) ||
+      summarizePrompt(prompt, "Custom end-to-end simulated automation generated by Gemini AI."),
+    originalPrompt: prompt,
+    triggerSummary:
+      sanitizeText(rawAiWorkflow?.triggerSummary, 200) ||
+      positionedNodes[0]?.purpose ||
+      "Triggered by simulated incoming event.",
+    inputDataLabels: selectedDataLabels,
+    processingSteps: positionedNodes.map((n) => n.label),
+    decisionLogic:
+      sanitizeText(rawAiWorkflow?.decisionLogic, 220) ||
+      "Applies structured validation, classification, and routing checks using dummy data.",
+    outputSummary:
+      sanitizeText(rawAiWorkflow?.outputSummary, 220) ||
+      positionedNodes[positionedNodes.length - 1]?.purpose ||
+      "Produces final simulated output payload.",
+    manualTasksSimplified,
+    assumptions: [],
+    sampleInput,
+    inputSchema: buildDataSchema(sampleInput),
+    outputSchema: buildDataSchema(finalOutput),
+    nodes: positionedNodes,
+    connections,
+    executionSequence: positionedNodes.map((n) => n.id),
+    finalOutput,
+    simulatedOnly: true,
+    generationSource: "gemini-ai",
+    aiModel: sanitizeText(meta?.model, 60) || "gemini-2.5-flash",
+  };
+
+  blueprint.workflowCode = buildWorkflowDummyCode(blueprint);
+  blueprint.validation = validateWorkflowConfiguration(blueprint);
+  return blueprint;
 }
 
 function buildDataSchema(record) {
@@ -1412,10 +1708,13 @@ export function generateAutomationBlueprint(rawInput) {
     desiredOutput,
   );
 
-  // Ensure every generated node strictly belongs to APPROVED_NODE_TYPES and has deterministic canvas coordinates
+  // Ensure every generated node strictly belongs to APPROVED_NODE_TYPES, has coordinates, and has dummy code
   const safeNodes = computeNodePositions(
     adaptedNodes.filter((node) => APPROVED_NODE_TYPES.includes(node.type)),
-  );
+  ).map((node, index) => ({
+    ...node,
+    codeSnippet: node.codeSnippet || buildStepDummyCode(node, index),
+  }));
 
   const connections = safeNodes.slice(0, -1).map((node, index) => ({
     id: `edge-${index + 1}`,
@@ -1474,8 +1773,11 @@ export function generateAutomationBlueprint(rawInput) {
     executionSequence: safeNodes.map((n) => n.id),
     finalOutput,
     simulatedOnly: true,
+    generationSource: "local-template",
+    aiModel: null,
   };
 
+  blueprint.workflowCode = buildWorkflowDummyCode(blueprint);
   blueprint.validation = validateWorkflowConfiguration(blueprint);
   return blueprint;
 }

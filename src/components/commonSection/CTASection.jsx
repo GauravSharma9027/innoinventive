@@ -258,13 +258,9 @@ const CTASection = () => {
                         <div className="flex items-center px-6 py-8 sm:px-8 sm:py-10 lg:px-9 lg:py-9 xl:px-10">
                             <div className="max-w-[610px]">
                                 {/* Badge */}
-                                <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-cyan-300/15 bg-white/[0.025] px-3 py-1.5">
-                                    <span className="h-1.5 w-1.5 rounded-full bg-cyan-300 shadow-[0_0_8px_rgba(25,211,255,0.7)]" />
-
-                                    <span className="text-[9px] font-semibold tracking-[0.16em] text-cyan-200/80">
-                                        {CTAContent.badge}
-                                    </span>
-                                </div>
+                                <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.18em] text-cyan-200/85">
+                                    {CTAContent.badge}
+                                </p>
 
                                 {/* Heading */}
                                 <h2 className="max-w-[600px] text-[clamp(29px,2.5vw,38px)] font-semibold leading-[1.08] tracking-[-0.035em]">

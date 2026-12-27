@@ -2506,12 +2506,9 @@ const AutomationExperience = () => {
 
       {/* Heading */}
       <div className="relative max-w-[1400px] px-6 pt-12 text-center">
-        <div className="inline-flex items-center gap-2 rounded-full border border-violet-300/15 bg-[#0A1F4A]/60 px-3.5 py-1.5 text-[9px] font-medium text-cyan-300 shadow-[0_0_20px_rgba(25,211,255,0.06)] backdrop-blur-md">
-          <span className="flex h-4 w-4 items-center justify-center rounded-full bg-gradient-to-br from-violet-500/35 to-cyan-400/20">
-            <Zap size={10} strokeWidth={2} />
-          </span>
+        <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-cyan-300">
           Automation Experience
-        </div>
+        </p>
 
         <h2 className="mx-auto mt-3 max-w-[900px] text-[clamp(29px,2.5vw,38px)] font-bold leading-[1.02] tracking-[-0.045em]">
           Good Ideas <span className="bg-gradient-to-r from-cyan-300 via-blue-500 to-violet-500 bg-clip-text text-transparent">Deserve Better</span> Digital

@@ -3,7 +3,6 @@
 // Premium glass section + flat 2D progressive growth graph
 // ============================================================
 
-import { Sparkles } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 import PremiumButton from "../../../components/UI/PremiumButton";
@@ -338,22 +337,9 @@ const AboutImpact = () => {
                     <div className="relative grid min-h-[350px] lg:grid-cols-[0.96fr_1.04fr]">
                         {/* LEFT */}
                         <div className="relative z-10 flex flex-col justify-center px-7 py-10 sm:px-10 lg:px-12 lg:py-12">
-                            <div className="mb-5 inline-flex w-fit items-center gap-2.5 rounded-full border border-cyan-300/[0.10] bg-cyan-300/[0.025] px-3 py-1.5 backdrop-blur-md">
-                                <span className="relative flex h-1.5 w-1.5">
-                                    <span className="absolute inset-0 animate-ping rounded-full bg-cyan-300/40" />
-                                    <span className="relative h-1.5 w-1.5 rounded-full bg-cyan-300 shadow-[0_0_9px_rgba(25,211,255,0.8)]" />
-                                </span>
-
-                                <Sparkles
-                                    size={9}
-                                    strokeWidth={1.7}
-                                    className="text-cyan-300"
-                                />
-
-                                <span className="text-[9px] font-semibold uppercase tracking-[0.23em] text-cyan-100/55">
-                                    {ImpactContent.eyebrow}
-                                </span>
-                            </div>
+                            <p className="mb-4 text-[10px] font-semibold uppercase tracking-[0.22em] text-cyan-100/70">
+                                {ImpactContent.eyebrow}
+                            </p>
 
                             <h2 className="max-w-[520px] text-[clamp(29px,2.5vw,38px)] font-medium leading-[1.06] tracking-[-0.04em] text-white">
                                 {ImpactContent.headingPrimary}

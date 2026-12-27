@@ -55,11 +55,10 @@ const NotFound = () => {
                         className="pointer-events-none absolute inset-x-12 top-0 h-px bg-gradient-to-r from-transparent via-cyan-300/70 to-transparent"
                     />
 
-                    {/* Eyebrow badge */}
-                    <div className="inline-flex items-center gap-2 rounded-full border border-cyan-300/20 bg-[#0A1F4A]/70 px-3.5 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-cyan-200 sm:text-[11px]">
-                        <span className="h-1.5 w-1.5 rounded-full bg-cyan-300 shadow-[0_0_9px_rgba(25,211,255,0.85)]" />
+                    {/* Eyebrow */}
+                    <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-cyan-200 sm:text-[11px]">
                         Error 404
-                    </div>
+                    </p>
 
                     {/* Large decorative code + semantic H1 */}
                     <p

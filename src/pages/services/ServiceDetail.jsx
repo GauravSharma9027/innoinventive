@@ -155,12 +155,9 @@ const ServiceDetail = ({ service }) => {
               variants={RevealUp}
               transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
             >
-              <div className="inline-flex items-center gap-2.5 rounded-full border border-cyan-300/20 bg-[#0A1F4A]/70 px-3.5 py-1.5 backdrop-blur-md">
-                <span className="h-1.5 w-1.5 rounded-full bg-cyan-300 shadow-[0_0_9px_rgba(25,211,255,0.85)]" />
-                <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-cyan-200">
-                  {service.eyebrow || service.title}
-                </span>
-              </div>
+              <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-cyan-200">
+                {service.eyebrow || service.title}
+              </p>
 
               <h1 className="mt-5 text-[clamp(42px,3.8vw,50px)] font-semibold leading-[1.01] tracking-[-0.045em] text-white">
                 {accentWord ? (

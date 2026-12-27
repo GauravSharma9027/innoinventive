@@ -191,11 +191,9 @@ const WhyChooseUs = () => {
 
           {/* Flow Legend */}
           <div className="mt-5 flex items-center justify-center">
-            <div className="flex items-center gap-3 rounded-full border border-white/[0.06] bg-[#071A38]/70 px-4 py-2 backdrop-blur-xl">
-              <span className="h-1.5 w-1.5 rounded-full bg-cyan-300 shadow-[0_0_10px_rgba(25,211,255,0.8)]" />
-
-              <span className="text-[8px] font-semibold uppercase tracking-[0.18em] text-white/60">Strategy → Engineering → Automation → Growth</span>
-            </div>
+            <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-white/60">
+              Strategy → Engineering → Automation → Growth
+            </p>
           </div>
 
           {/* CTA */}

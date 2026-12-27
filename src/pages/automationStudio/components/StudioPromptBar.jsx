@@ -17,6 +17,14 @@ import {
   STUDIO_EXAMPLE_PROMPTS,
 } from "../engine/workflowGenerator";
 
+const SHORT_EXAMPLE_LABELS = {
+  "website-leads": "Lead Triage",
+  "support-triage": "Support Tickets",
+  "spreadsheet-cleanup": "Spreadsheets",
+  "email-workflow": "Email Routing",
+  "business-process": "Approvals",
+};
+
 const StudioPromptBar = ({
   formState,
   onChange,
@@ -26,6 +34,7 @@ const StudioPromptBar = ({
   onCloseOptions,
   isGenerating,
   activeStageIndex,
+  highlightTarget,
 }) => {
   const [validationError, setValidationError] = useState("");
 
@@ -80,104 +89,113 @@ const StudioPromptBar = ({
     (formState.desiredOutput ? 1 : 0);
 
   return (
-    <div data-prompt-command-bar="true" className="flex max-h-full w-full flex-col">
-      {/* Compact Floating Command Bar */}
-      <form
-        onSubmit={handleSubmit}
-        className="flex shrink-0 items-center gap-1.5 rounded-2xl border border-cyan-300/28 bg-[#04142E]/94 p-1.5 shadow-[0_14px_38px_rgba(0,0,0,0.52),inset_0_1px_0_rgba(255,255,255,0.09)] backdrop-blur-xl sm:gap-2 sm:p-2"
-      >
-        <div className="hidden h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-cyan-300/25 bg-cyan-400/10 text-cyan-300 sm:flex">
-          {isGenerating ? (
-            <Loader2 size={15} className="animate-spin" />
-          ) : (
-            <Sparkles size={15} />
-          )}
-        </div>
-
-        <label htmlFor="automation-requirement-prompt" className="sr-only">
-          What would you like to automate?
-        </label>
-        <input
-          id="automation-requirement-prompt"
-          type="text"
-          maxLength={600}
-          value={formState.prompt}
-          onChange={(event) => updateField("prompt", event.target.value)}
-          placeholder="What would you like to automate? (e.g., route support tickets, clean spreadsheets, automate leads...)"
-          className="min-w-0 flex-1 bg-transparent px-2 py-1.5 text-[12.5px] text-white placeholder:text-blue-100/42 focus:outline-none sm:text-[13px]"
-        />
-
-        <button
-          type="button"
-          onClick={onToggleOptions}
-          aria-expanded={isOptionsOpen}
-          className={`inline-flex h-8 shrink-0 cursor-pointer items-center gap-1.5 rounded-xl border px-2.5 text-[11.5px] font-medium transition-colors ${
-            isOptionsOpen
-              ? "border-cyan-300/45 bg-cyan-400/16 text-white"
-              : "border-white/[0.10] bg-white/[0.04] text-blue-100/80 hover:border-cyan-300/35 hover:text-white"
-          }`}
+    <div
+      data-prompt-command-bar="true"
+      className={`relative z-30 border-b border-white/[0.08] bg-[#041229]/92 px-3 py-2 backdrop-blur-xl transition-all sm:px-4 ${
+        highlightTarget === "prompt"
+          ? "ring-2 ring-inset ring-cyan-300/85"
+          : ""
+      }`}
+    >
+      <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-2 xl:flex-row xl:items-center xl:gap-3">
+        {/* Clean Plain-English Prompt Input Bar */}
+        <form
+          onSubmit={handleSubmit}
+          className="flex min-w-0 flex-1 items-center gap-1.5 rounded-xl border border-cyan-300/24 bg-[#030F24]/95 p-1 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] transition-colors focus-within:border-cyan-300/55 sm:gap-2 sm:p-1.5"
         >
-          <SlidersHorizontal size={12} className="text-cyan-300" />
-          <span className="hidden sm:inline">Options</span>
-          {activeFilterCount > 0 && (
-            <span className="rounded-full bg-cyan-300/20 px-1.5 py-0.2 font-mono text-[9.5px] text-cyan-200">
-              {activeFilterCount}
-            </span>
-          )}
-        </button>
+          <div className="hidden h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-cyan-300/22 bg-cyan-400/10 text-cyan-300 sm:flex">
+            {isGenerating ? (
+              <Loader2 size={14} className="animate-spin" />
+            ) : (
+              <Sparkles size={14} />
+            )}
+          </div>
 
-        <button
-          type="submit"
-          disabled={isGenerating}
-          className="inline-flex h-8 shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-xl border border-cyan-200/30 bg-gradient-to-r from-[#19D3FF] via-[#1677FF] to-[#7C3CFF] px-3.5 text-[12px] font-semibold text-white shadow-[0_6px_18px_rgba(22,119,255,0.35)] transition-transform hover:-translate-y-0.5 disabled:opacity-60"
-        >
-          <span>{isGenerating ? "Building..." : "Generate"}</span>
-          <ArrowRight size={13} />
-        </button>
-      </form>
+          <label htmlFor="automation-requirement-prompt" className="sr-only">
+            What would you like to automate?
+          </label>
+          <input
+            id="automation-requirement-prompt"
+            type="text"
+            maxLength={600}
+            value={formState.prompt}
+            onChange={(event) => updateField("prompt", event.target.value)}
+            placeholder="Describe any task you want to automate (e.g., sort customer emails, qualify leads)..."
+            className="min-w-0 flex-1 bg-transparent px-2 py-1 text-[12.5px] text-white placeholder:text-blue-100/45 focus:outline-none sm:text-[13px]"
+          />
 
-      {/* Compact 1-click scenario switcher strip (immediately discoverable without opening Options) */}
-      {!isOptionsOpen && !isGenerating && (
+          <button
+            type="button"
+            onClick={onToggleOptions}
+            aria-expanded={isOptionsOpen}
+            className={`inline-flex h-7 shrink-0 cursor-pointer items-center gap-1.5 rounded-lg border px-2.5 text-[11.5px] font-medium transition-colors ${
+              isOptionsOpen
+                ? "border-cyan-300/45 bg-cyan-400/16 text-white"
+                : "border-white/[0.10] bg-white/[0.04] text-blue-100/80 hover:border-cyan-300/35 hover:text-white"
+            }`}
+          >
+            <SlidersHorizontal size={12} className="text-cyan-300" />
+            <span className="hidden sm:inline">Customize</span>
+            {activeFilterCount > 0 && (
+              <span className="rounded-full bg-cyan-300/20 px-1.5 font-mono text-[9.5px] text-cyan-200">
+                {activeFilterCount}
+              </span>
+            )}
+          </button>
+
+          <button
+            type="submit"
+            disabled={isGenerating}
+            className="inline-flex h-7 shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-lg border border-cyan-200/30 bg-gradient-to-r from-[#19D3FF] via-[#1677FF] to-[#7C3CFF] px-3 text-[12px] font-semibold text-white shadow-[0_4px_14px_rgba(22,119,255,0.32)] transition-transform hover:-translate-y-0.5 disabled:opacity-60"
+          >
+            <span>{isGenerating ? "Building..." : "Generate"}</span>
+            <ArrowRight size={12} />
+          </button>
+        </form>
+
+        {/* Single-Line Non-Wrapping Quick Example Switcher */}
         <div
           data-quick-scenarios="true"
-          className="mt-1.5 hidden flex-wrap items-center justify-center gap-1.5 sm:flex"
+          className="flex shrink-0 items-center gap-1.5 overflow-x-auto pb-0.5 xl:pb-0"
         >
-          <span className="font-mono text-[9.5px] uppercase tracking-[0.14em] text-blue-200/50">
-            Try:
+          <span className="shrink-0 text-[11px] font-medium text-blue-100/55">
+            Examples:
           </span>
           {STUDIO_EXAMPLE_PROMPTS.map((preset) => {
-            const isCurrent = formState.category === preset.category && formState.prompt === preset.prompt;
+            const isCurrent =
+              formState.category === preset.category && formState.prompt === preset.prompt;
             return (
               <button
                 key={preset.id}
                 type="button"
                 onClick={() => applyPresetAndGenerate(preset)}
-                className={`cursor-pointer rounded-full border px-2.5 py-0.5 text-[10.5px] font-medium transition-colors ${
+                title={preset.label}
+                className={`shrink-0 cursor-pointer whitespace-nowrap rounded-full border px-2.5 py-1 text-[11px] font-medium transition-colors ${
                   isCurrent
-                    ? "border-cyan-300/45 bg-cyan-400/16 text-white"
-                    : "border-white/[0.08] bg-[#04142E]/82 text-blue-100/72 hover:border-cyan-300/35 hover:text-white"
+                    ? "border-cyan-300/50 bg-cyan-400/18 text-white"
+                    : "border-white/[0.09] bg-white/[0.03] text-blue-100/75 hover:border-cyan-300/35 hover:text-white"
                 }`}
               >
-                {preset.label}
+                {SHORT_EXAMPLE_LABELS[preset.id] || preset.label}
               </button>
             );
           })}
         </div>
-      )}
+      </div>
 
       {/* Validation feedback */}
       {validationError && (
-        <div className="mt-1.5 rounded-xl border border-amber-300/30 bg-[#081A38]/95 px-3 py-1.5 text-[11.5px] text-amber-200 shadow-lg">
+        <div className="mx-auto mt-1.5 max-w-[1440px] rounded-lg border border-amber-300/30 bg-[#081A38]/95 px-3 py-1.5 text-[11.5px] text-amber-200">
           {validationError}
         </div>
       )}
 
-      {/* Honest 5-Stage Inline Generation Ribbon (zero fake percentages) */}
+      {/* Honest 5-Stage Inline Generation Ribbon */}
       {isGenerating && (
         <div
           role="status"
           aria-live="polite"
-          className="mt-2 flex flex-wrap items-center gap-2 rounded-xl border border-cyan-300/25 bg-[#04142E]/96 px-3.5 py-2 text-[11px] text-cyan-100 shadow-[0_12px_32px_rgba(0,0,0,0.48)] backdrop-blur-xl"
+          className="mx-auto mt-2 flex max-w-[1440px] flex-wrap items-center gap-2 rounded-xl border border-cyan-300/25 bg-[#031026]/96 px-3.5 py-2 text-[11.5px] text-cyan-100"
         >
           <Loader2 size={13} className="shrink-0 animate-spin text-cyan-300" />
           <span className="font-medium text-white">
@@ -203,11 +221,11 @@ const StudioPromptBar = ({
         </div>
       )}
 
-      {/* Collapsible Compact Requirement Configuration Drawer (flex-bounded inside canvas, sticky CTA) */}
+      {/* Anchored Customize Popover Drawer (never crushes canvas layout) */}
       {isOptionsOpen && (
         <div
           data-prompt-drawer="true"
-          className="mt-2 flex min-h-0 flex-1 flex-col overflow-hidden rounded-2xl border border-cyan-300/25 bg-[#04132C]/98 text-white shadow-[0_24px_65px_rgba(0,0,0,0.62)] backdrop-blur-2xl"
+          className="absolute left-1/2 top-full z-50 mt-2 flex max-h-[min(66dvh,470px)] w-[min(740px,calc(100vw-1.5rem))] -translate-x-1/2 flex-col overflow-hidden rounded-2xl border border-cyan-300/28 bg-[#04132C]/98 text-white shadow-[0_28px_75px_rgba(0,0,0,0.72)] backdrop-blur-2xl"
         >
           <div className="flex shrink-0 items-center justify-between gap-2 border-b border-white/[0.08] px-4 py-3 sm:px-5">
             <div>

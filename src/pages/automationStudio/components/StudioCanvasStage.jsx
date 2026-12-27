@@ -76,6 +76,9 @@ const StudioCanvasStage = ({
   currentStepIndex,
   topOverlay,
   isResizingPanels = false,
+  showQuickHint = false,
+  showSafetyPill = true,
+  highlightTarget = null,
 }) => {
   const containerRef = useRef(null);
   const [viewport, setViewport] = useState({ x: 36, y: 84, zoom: 0.92 });
@@ -124,18 +127,18 @@ const StudioCanvasStage = ({
     const rect = el.getBoundingClientRect();
     if (rect.width < 80 || rect.height < 80) return;
 
-    // Leave comfortable padding for the top integrated prompt bar + quick scenarios and bottom controls.
-    const padLeft = rect.width < 640 ? 22 : 34;
-    const padRight = rect.width < 640 ? 22 : 34;
-    const padTop = rect.width < 640 ? 84 : 122;
-    const padBottom = 68;
+    // Full breathing canvas — all controls live neatly in the left control panel!
+    const padLeft = rect.width < 640 ? 18 : 28;
+    const padRight = rect.width < 640 ? 18 : 28;
+    const padTop = topOverlay ? 62 : 24;
+    const padBottom = 54;
 
     const availW = Math.max(220, rect.width - padLeft - padRight);
     const availH = Math.max(180, rect.height - padTop - padBottom);
 
-    const scaleX = availW / (bounds.width + 32);
-    const scaleY = availH / (bounds.height + 28);
-    const nextZoom = clampZoom(Math.min(1.04, scaleX, scaleY));
+    const scaleX = availW / (bounds.width + 18);
+    const scaleY = availH / (bounds.height + 16);
+    const nextZoom = clampZoom(Math.min(1.16, scaleX, scaleY));
 
     const contentCenterX = bounds.minX + bounds.width / 2;
     const contentCenterY = bounds.minY + bounds.height / 2;
@@ -147,7 +150,7 @@ const StudioCanvasStage = ({
       x: Math.round(viewCenterX - contentCenterX * nextZoom),
       y: Math.round(viewCenterY - contentCenterY * nextZoom),
     });
-  }, [bounds, nodes.length]);
+  }, [bounds, nodes.length, topOverlay]);
 
   const zoomBy = useCallback((delta) => {
     const el = containerRef.current;
@@ -208,15 +211,25 @@ const StudioCanvasStage = ({
     return () => window.cancelAnimationFrame(raf);
   }, [blueprint?.id, fitToScreen]);
 
+  // Auto-refit cleanly when sidebars toggle or canvas container resizes (calm during manual splitter drag).
   useEffect(() => {
     if (isResizingPanels) return undefined;
-    const handleWindowResize = () => {
-      window.requestAnimationFrame(() => {
+    const el = containerRef.current;
+    if (!el || typeof ResizeObserver === "undefined") return undefined;
+
+    let raf = null;
+    const observer = new ResizeObserver(() => {
+      if (raf !== null) window.cancelAnimationFrame(raf);
+      raf = window.requestAnimationFrame(() => {
+        raf = null;
         fitToScreen();
       });
+    });
+    observer.observe(el);
+    return () => {
+      observer.disconnect();
+      if (raf !== null) window.cancelAnimationFrame(raf);
     };
-    window.addEventListener("resize", handleWindowResize);
-    return () => window.removeEventListener("resize", handleWindowResize);
   }, [fitToScreen, isResizingPanels]);
 
   // Smooth cursor-anchored wheel zoom inside canvas only (never hijacks outside page scroll on mobile).
@@ -311,9 +324,9 @@ const StudioCanvasStage = ({
       onPointerMove={handlePointerMove}
       onPointerUp={handlePointerUp}
       onPointerCancel={handlePointerUp}
-      className={`relative h-full min-h-[420px] w-full flex-1 select-none overflow-hidden bg-[#030E22] touch-none lg:min-h-0 ${
+      className={`relative h-full min-h-[calc(100dvh-96px)] w-full flex-1 select-none overflow-hidden bg-[#030E22] touch-none lg:min-h-0 ${
         isPanning ? "cursor-grabbing" : "cursor-grab"
-      }`}
+      } ${highlightTarget === "canvas" ? "ring-2 ring-inset ring-cyan-300/80" : ""}`}
       style={{
         backgroundImage:
           "radial-gradient(circle, rgba(125, 211, 252, 0.17) 1px, transparent 1px)",
@@ -331,13 +344,13 @@ const StudioCanvasStage = ({
         className="pointer-events-none absolute -right-20 bottom-10 h-[280px] w-[280px] rounded-full bg-violet-500/[0.05] blur-[110px]"
       />
 
-      {/* Top Integrated Prompt Command Bar Overlay (strictly bounded inside canvas height) */}
+      {/* Top-Left Minimal Floating Header Pill (Workflow Title + Controls toggle when collapsed) */}
       {topOverlay && (
         <div
           data-canvas-overlay="true"
-          className="pointer-events-none absolute inset-x-3 bottom-3 top-3 z-30 flex flex-col items-center sm:inset-x-5 sm:bottom-3.5 sm:top-3.5"
+          className="pointer-events-none absolute inset-x-3 top-3 z-30 flex items-center justify-between gap-2 sm:inset-x-4 sm:top-3.5"
         >
-          <div className="pointer-events-auto flex max-h-full w-full max-w-[760px] flex-col">
+          <div className="pointer-events-auto flex max-w-full items-center gap-2">
             {topOverlay}
           </div>
         </div>
@@ -718,22 +731,27 @@ const StudioCanvasStage = ({
         </button>
       </div>
 
-      {/* Bottom-Right Mandatory Simulation Mode Safety Indicator */}
-      <div
-        data-canvas-overlay="true"
-        title="Simulation Mode — Synthetic Data Only. No live integrations or external actions."
-        className="pointer-events-none absolute bottom-3 right-3 z-20 hidden max-w-[calc(100%-220px)] items-center gap-2 rounded-xl border border-cyan-300/20 bg-[#04142E]/90 px-3 py-1.5 text-[11px] text-cyan-100/85 shadow-[0_10px_28px_rgba(0,0,0,0.4)] backdrop-blur-xl md:flex sm:bottom-4 sm:right-4"
-      >
-        <ShieldCheck size={13} className="shrink-0 text-cyan-300" />
-        <span className="truncate">
-          <span className="hidden 2xl:inline">
-            Simulation Mode — Synthetic Data Only. No live integrations or external actions.
-          </span>
-          <span className="2xl:hidden">
-            Simulation Mode — Synthetic Data Only
-          </span>
-        </span>
-      </div>
+      {/* Gentle Human-Friendly Bottom-Center Tip (disappears once user starts exploring) */}
+      {showQuickHint && (
+        <div
+          data-canvas-overlay="true"
+          className="pointer-events-none absolute bottom-3.5 left-1/2 z-20 hidden -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full border border-cyan-300/22 bg-[#04142E]/92 px-3.5 py-1.5 text-[11.5px] text-cyan-100/88 shadow-[0_10px_28px_rgba(0,0,0,0.45)] backdrop-blur-xl xl:flex"
+        >
+          <span>Click any step card to see its plain-English details on the left</span>
+        </div>
+      )}
+
+      {/* Bottom-Right Safety Indicator (shown when Left Panel is collapsed so there's zero duplicate text) */}
+      {showSafetyPill && (
+        <div
+          data-canvas-overlay="true"
+          title="Safe Demo — Sample Data Only. No live integrations or external actions."
+          className="pointer-events-none absolute bottom-3 right-3 z-20 hidden max-w-[calc(100%-220px)] items-center gap-1.5 rounded-xl border border-cyan-300/20 bg-[#04142E]/90 px-3 py-1.5 text-[11px] text-cyan-100/85 shadow-[0_10px_28px_rgba(0,0,0,0.4)] backdrop-blur-xl md:flex sm:bottom-4 sm:right-4"
+        >
+          <ShieldCheck size={13} className="shrink-0 text-cyan-300" />
+          <span className="truncate">Safe Demo · Sample Data Only</span>
+        </div>
+      )}
     </div>
   );
 };

@@ -543,15 +543,9 @@ const Testimonials = () => {
 
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-[720px]">
-            <div className="inline-flex items-center gap-2 rounded-full border border-cyan-300/15 bg-cyan-300/[0.035] px-3 py-1.5">
-              <span className="relative flex h-[5px] w-[5px]">
-                <span className="absolute inset-0 animate-ping rounded-full bg-cyan-300 opacity-25" />
-
-                <span className="relative h-[5px] w-[5px] rounded-full bg-cyan-300 shadow-[0_0_8px_rgba(25,211,255,0.7)]" />
-              </span>
-
-              <span className="text-[9px] font-semibold uppercase tracking-[0.18em] text-cyan-100/65">Clients Love Us</span>
-            </div>
+            <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-cyan-100/70">
+              Clients Love Us
+            </p>
 
             <h2 className="mt-4 text-[clamp(29px,2.5vw,38px)] font-semibold leading-[1.02] tracking-[-0.045em] text-white">What Our Clients Say</h2>
 

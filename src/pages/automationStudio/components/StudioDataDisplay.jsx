@@ -63,7 +63,7 @@ function renderFormattedValue(value) {
   return <span className="break-words text-[12px] leading-5 text-blue-50/92">{String(value)}</span>;
 }
 
-const StudioDataDisplay = ({ title, data, maxHeightClass = "max-h-[210px]" }) => {
+const StudioDataDisplay = ({ title, data, maxHeightClass = "max-h-none" }) => {
   const [viewMode, setViewMode] = useState("visual"); // visual | json
 
   if (!data || typeof data !== "object") {
@@ -76,7 +76,7 @@ const StudioDataDisplay = ({ title, data, maxHeightClass = "max-h-[210px]" }) =>
     <div>
       <div className="mb-1.5 flex items-center justify-between gap-2">
         {title ? (
-          <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.15em] text-blue-200/65">
+          <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-blue-200/65">
             {title}
           </span>
         ) : (
@@ -85,12 +85,12 @@ const StudioDataDisplay = ({ title, data, maxHeightClass = "max-h-[210px]" }) =>
           </span>
         )}
 
-        <div className="inline-flex items-center rounded-lg border border-white/[0.09] bg-[#030D20] p-0.5">
+        <div className="inline-flex items-center rounded-md border border-white/[0.09] bg-[#030D20] p-0.5">
           <button
             type="button"
             onClick={() => setViewMode("visual")}
             aria-pressed={viewMode === "visual"}
-            className={`inline-flex cursor-pointer items-center gap-1 rounded-md px-2 py-0.5 text-[10px] font-medium transition-colors ${
+            className={`inline-flex cursor-pointer items-center gap-1 rounded px-1.5 py-0.5 text-[10px] font-medium transition-colors ${
               viewMode === "visual"
                 ? "bg-cyan-400/18 text-white"
                 : "text-blue-100/55 hover:text-white"
@@ -103,7 +103,7 @@ const StudioDataDisplay = ({ title, data, maxHeightClass = "max-h-[210px]" }) =>
             type="button"
             onClick={() => setViewMode("json")}
             aria-pressed={viewMode === "json"}
-            className={`inline-flex cursor-pointer items-center gap-1 rounded-md px-2 py-0.5 text-[10px] font-medium transition-colors ${
+            className={`inline-flex cursor-pointer items-center gap-1 rounded px-1.5 py-0.5 text-[10px] font-medium transition-colors ${
               viewMode === "json"
                 ? "bg-cyan-400/18 text-white"
                 : "text-blue-100/55 hover:text-white"
@@ -117,14 +117,14 @@ const StudioDataDisplay = ({ title, data, maxHeightClass = "max-h-[210px]" }) =>
 
       {viewMode === "visual" ? (
         <div
-          className={`studio-scroll ${maxHeightClass} space-y-1.5 overflow-y-auto rounded-xl border border-white/[0.08] bg-[#030E22]/90 p-2.5`}
+          className={`studio-scroll ${maxHeightClass} space-y-1 overflow-y-auto rounded-xl border border-white/[0.08] bg-[#030E22]/90 p-2`}
         >
           {entries.map(([key, val]) => (
             <div
               key={key}
-              className="rounded-lg border border-white/[0.05] bg-white/[0.025] px-2.5 py-2"
+              className="rounded-lg border border-white/[0.05] bg-white/[0.025] px-2.5 py-1.5"
             >
-              <div className="font-mono text-[9.5px] uppercase tracking-[0.12em] text-cyan-200/70">
+              <div className="font-mono text-[9.5px] uppercase tracking-[0.11em] text-cyan-200/70">
                 {formatFieldLabel(key)}
               </div>
               <div className="mt-0.5">{renderFormattedValue(val)}</div>
@@ -133,7 +133,7 @@ const StudioDataDisplay = ({ title, data, maxHeightClass = "max-h-[210px]" }) =>
         </div>
       ) : (
         <pre
-          className={`studio-scroll ${maxHeightClass} overflow-auto rounded-xl border border-white/[0.07] bg-[#030D20] p-3 font-mono text-[10.5px] leading-5 text-cyan-100/85`}
+          className={`studio-scroll ${maxHeightClass} overflow-auto rounded-xl border border-white/[0.07] bg-[#030D20] p-2.5 font-mono text-[10.5px] leading-5 text-cyan-100/85`}
         >
           {JSON.stringify(data, null, 2)}
         </pre>

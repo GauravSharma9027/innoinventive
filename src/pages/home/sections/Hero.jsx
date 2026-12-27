@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { ArrowRight, Play, Sparkles, X } from "lucide-react";
+import { ArrowRight, Play, X } from "lucide-react";
 
 import Logo from "../../../assets/Logo.png";
 import HeroActionButton from "../../../components/UI/HeroActionButton";
@@ -523,10 +523,9 @@ const Hero = () => {
                     <div className="relative z-20 min-w-0 w-full">
 
                         {/* Eyebrow */}
-                        <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-cyan-300/20 bg-[#0A1F4A]/60 px-4 py-2 text-[10px] font-medium text-cyan-300 backdrop-blur-md">
-                            <Sparkles size={14} />
+                        <p className="mb-4 text-[10px] font-semibold uppercase tracking-[0.2em] text-cyan-300">
                             AI-Powered Automation Solutions
-                        </div>
+                        </p>
 
                         {/* Heading */}
                         <h1 className="max-w-[600px] text-[clamp(42px,3.8vw,50px)] font-bold leading-[1.02] tracking-[-0.04em]">

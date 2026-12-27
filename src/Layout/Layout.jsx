@@ -1,5 +1,7 @@
 import { Outlet, useLocation } from 'react-router-dom'
-import Header from '../components/header/Header'
+// Original Header kept safe at ../components/header/Header
+import Header2 from '../components/header/Header2'
+// Alternate modern Footer2 kept safe at ../components/footer/Footer2
 import Footer from '../components/footer/Footer'
 import AutomationStudioPopup from '../components/automation/AutomationStudioPopup'
 
@@ -9,7 +11,7 @@ const Layout = () => {
 
     return (
         <>
-            <Header />
+            <Header2 />
             <main
                 className={
                     isAutomationStudio

@@ -57,13 +57,13 @@ const StudioRightInspector = ({
         <div className="min-w-0">
           <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-cyan-300/85">
             {selectedNode
-              ? `Step ${selectedIndex + 1} of ${nodes.length} · Inspector`
+              ? `Step ${selectedIndex + 1} of ${nodes.length} · Details`
               : "Workflow Overview"}
           </span>
-          <p className="mt-0.5 truncate text-[11px] text-blue-100/55">
+          <p className="mt-0.5 truncate text-[11px] text-blue-100/60">
             {selectedNode
-              ? "Plain-English inputs, rules & result"
-              : "Click any node on the canvas to inspect it"}
+              ? "What goes in, what runs & what comes out"
+              : "Click any step card on the canvas"}
           </p>
         </div>
 
@@ -80,8 +80,9 @@ const StudioRightInspector = ({
           <button
             type="button"
             onClick={onCloseMobile}
-            aria-label="Close node inspector"
-            className="flex h-7 w-7 cursor-pointer items-center justify-center rounded-lg border border-white/[0.08] bg-white/[0.03] text-blue-100/70 hover:text-white lg:hidden"
+            aria-label="Close step details"
+            title="Close Step Details (maximize canvas)"
+            className="flex h-7 w-7 cursor-pointer items-center justify-center rounded-lg border border-white/[0.10] bg-white/[0.04] text-blue-100/75 transition-colors hover:border-cyan-300/40 hover:text-white"
           >
             <X size={14} />
           </button>

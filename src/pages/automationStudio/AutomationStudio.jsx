@@ -1,13 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { HelpCircle, PanelLeftOpen, Play, Pause, Sparkles } from "lucide-react";
 
-import StudioBottomConsole from "./components/StudioBottomConsole";
 import StudioCanvasStage from "./components/StudioCanvasStage";
-import StudioEditorToolbar from "./components/StudioEditorToolbar";
-import StudioLeftSidebar from "./components/StudioLeftSidebar";
-import StudioPromptBar from "./components/StudioPromptBar";
-import StudioRightInspector from "./components/StudioRightInspector";
+import StudioControlPanel from "./components/StudioControlPanel";
+import StudioQuickTutorial from "./components/StudioQuickTutorial";
 import { getNodeVisual } from "./config/nodeVisuals";
+import { requestAiAutomationBlueprint } from "./engine/aiWorkflowClient";
 import {
   GENERATION_STAGES,
   STUDIO_EXAMPLE_PROMPTS,
@@ -17,21 +16,14 @@ import {
 
 const STEP_DURATION_MS = 740;
 
-const DEFAULT_LEFT_WIDTH = 268;
-const MIN_LEFT_WIDTH = 216;
-const MAX_LEFT_WIDTH = 440;
-
-const DEFAULT_RIGHT_WIDTH = 344;
-const MIN_RIGHT_WIDTH = 264;
-const MAX_RIGHT_WIDTH = 540;
-
-const DEFAULT_CONSOLE_HEIGHT = 210;
-const MIN_CONSOLE_HEIGHT = 136;
-const MAX_CONSOLE_HEIGHT = 380;
-
-const MIN_CANVAS_WIDTH = 360;
+const DEFAULT_PANEL_WIDTH = 344;
+const MIN_PANEL_WIDTH = 304;
+const MAX_PANEL_WIDTH = 480;
+const MIN_CANVAS_WIDTH = 400;
 
 const DEFAULT_PRESET = STUDIO_EXAMPLE_PROMPTS[0];
+const TUTORIAL_SEEN_KEY = "innoinventive_studio_tutorial_v1";
+const TUTORIAL_HIGHLIGHTS = ["prompt", "run", "canvas", "cta"];
 
 function buildInitialFormState() {
   return {
@@ -44,15 +36,26 @@ function buildInitialFormState() {
   };
 }
 
-function getDefaultDesktopSidebars() {
-  if (typeof window === "undefined") {
-    return { left: true, right: true };
+function shouldAutoShowTutorial() {
+  if (typeof window === "undefined") return false;
+  try {
+    return window.localStorage.getItem(TUTORIAL_SEEN_KEY) !== "seen";
+  } catch {
+    return false;
   }
-  const w = window.innerWidth;
-  return {
-    left: w >= 1200,
-    right: w >= 1024,
-  };
+}
+
+function markTutorialSeen() {
+  try {
+    window.localStorage.setItem(TUTORIAL_SEEN_KEY, "seen");
+  } catch {
+    // Ignore storage restrictions in private browsing modes.
+  }
+}
+
+function isDesktopDefaultOpen() {
+  if (typeof window === "undefined") return true;
+  return window.innerWidth >= 1024;
 }
 
 const AutomationStudio = () => {
@@ -70,22 +73,20 @@ const AutomationStudio = () => {
     () => history[0]?.nodes?.[0]?.id || null,
   );
 
-  // Panel open + adjustable dimensions
-  const [leftOpen, setLeftOpen] = useState(() => getDefaultDesktopSidebars().left);
-  const [rightOpen, setRightOpen] = useState(() => getDefaultDesktopSidebars().right);
-  const [leftWidth, setLeftWidth] = useState(DEFAULT_LEFT_WIDTH);
-  const [rightWidth, setRightWidth] = useState(DEFAULT_RIGHT_WIDTH);
-  const [consoleHeight, setConsoleHeight] = useState(DEFAULT_CONSOLE_HEIGHT);
-  const [activeResize, setActiveResize] = useState(null); // null | "left" | "right" | "bottom"
-  const [isPromptOptionsOpen, setIsPromptOptionsOpen] = useState(false);
+  // Unified Left Control Panel state (open on desktop, slide-over on mobile, drag-resizable)
+  const [panelOpen, setPanelOpen] = useState(() => isDesktopDefaultOpen());
+  const [panelWidth, setPanelWidth] = useState(DEFAULT_PANEL_WIDTH);
+  const [activeTab, setActiveTab] = useState("build"); // build | steps | details | output
+  const [isResizingPanel, setIsResizingPanel] = useState(false);
 
-  // Generation transition state (inline over the fixed editor — never leaves the workspace)
+  // Quick Tutorial state
+  const [tutorialOpen, setTutorialOpen] = useState(() => shouldAutoShowTutorial());
+  const [tutorialStep, setTutorialStep] = useState(0);
+
+  // Generation transition state (Gemini AI with automatic safe fallback)
   const [isGenerating, setIsGenerating] = useState(false);
   const [activeStageIndex, setActiveStageIndex] = useState(0);
-
-  // Bottom execution console state
-  const [consoleExpanded, setConsoleExpanded] = useState(false);
-  const [consoleTab, setConsoleTab] = useState("logs");
+  const [aiNotice, setAiNotice] = useState("");
 
   // Simulation engine state
   const [simStatus, setSimStatus] = useState("idle"); // idle | running | paused | completed
@@ -95,7 +96,8 @@ const AutomationStudio = () => {
   const workspaceRowRef = useRef(null);
   const canvasApiRef = useRef(null);
   const simTimerRef = useRef(null);
-  const genTimersRef = useRef([]);
+  const genIntervalRef = useRef(null);
+  const aiAbortRef = useRef(null);
   const dragCleanupRef = useRef(null);
 
   const clearSimTimer = useCallback(() => {
@@ -105,9 +107,18 @@ const AutomationStudio = () => {
     }
   }, []);
 
-  const clearGenTimers = useCallback(() => {
-    genTimersRef.current.forEach((id) => window.clearTimeout(id));
-    genTimersRef.current = [];
+  const clearGenProgress = useCallback(() => {
+    if (genIntervalRef.current) {
+      window.clearInterval(genIntervalRef.current);
+      genIntervalRef.current = null;
+    }
+  }, []);
+
+  const abortPendingAi = useCallback(() => {
+    if (aiAbortRef.current) {
+      aiAbortRef.current.abort();
+      aiAbortRef.current = null;
+    }
   }, []);
 
   const stopActiveResize = useCallback(() => {
@@ -115,47 +126,34 @@ const AutomationStudio = () => {
       dragCleanupRef.current();
       dragCleanupRef.current = null;
     }
-    setActiveResize(null);
+    setIsResizingPanel(false);
   }, []);
 
-  // Auto-collapse overlay sidebars when viewport narrows below desktop breakpoints.
   useEffect(() => {
     if (typeof window === "undefined" || typeof window.matchMedia !== "function") {
       return undefined;
     }
     const mqDesktop = window.matchMedia("(min-width: 1024px)");
-    const mqWide = window.matchMedia("(min-width: 1200px)");
-
     const handleBreakpoint = () => {
-      if (!mqDesktop.matches) {
-        setLeftOpen(false);
-        setRightOpen(false);
-      } else {
-        setRightOpen(true);
-        setLeftOpen(mqWide.matches);
-      }
+      setPanelOpen(mqDesktop.matches);
     };
-
     mqDesktop.addEventListener("change", handleBreakpoint);
-    mqWide.addEventListener("change", handleBreakpoint);
-    return () => {
-      mqDesktop.removeEventListener("change", handleBreakpoint);
-      mqWide.removeEventListener("change", handleBreakpoint);
-    };
+    return () => mqDesktop.removeEventListener("change", handleBreakpoint);
   }, []);
 
   useEffect(() => {
     return () => {
       clearSimTimer();
-      clearGenTimers();
+      clearGenProgress();
+      abortPendingAi();
       if (dragCleanupRef.current) {
         dragCleanupRef.current();
         dragCleanupRef.current = null;
       }
     };
-  }, [clearGenTimers, clearSimTimer]);
+  }, [abortPendingAi, clearGenProgress, clearSimTimer]);
 
-  const startPanelResize = (side) => (event) => {
+  const startPanelResize = (event) => {
     if (event.button !== 0 && event.pointerType === "mouse") return;
     event.preventDefault();
 
@@ -165,63 +163,21 @@ const AutomationStudio = () => {
     }
 
     const startX = event.clientX;
-    const startY = event.clientY;
-    const startSize =
-      side === "left"
-        ? leftWidth
-        : side === "right"
-          ? rightWidth
-          : consoleHeight;
-    const siblingWidth =
-      side === "left"
-        ? rightOpen
-          ? rightWidth
-          : 0
-        : side === "right"
-          ? leftOpen
-            ? leftWidth
-            : 0
-          : 0;
-
-    setActiveResize(side);
+    const startSize = panelWidth;
+    setIsResizingPanel(true);
 
     const handlePointerMove = (moveEvent) => {
       const totalRowWidth =
         workspaceRowRef.current?.getBoundingClientRect().width || window.innerWidth;
-
-      if (side === "left") {
-        const dx = moveEvent.clientX - startX;
-        const maxAllowed = Math.min(
-          MAX_LEFT_WIDTH,
-          Math.max(MIN_LEFT_WIDTH, totalRowWidth - siblingWidth - MIN_CANVAS_WIDTH),
-        );
-        setLeftWidth(
-          Math.round(Math.min(maxAllowed, Math.max(MIN_LEFT_WIDTH, startSize + dx))),
-        );
-      } else if (side === "right") {
-        const dx = startX - moveEvent.clientX;
-        const maxAllowed = Math.min(
-          MAX_RIGHT_WIDTH,
-          Math.max(MIN_RIGHT_WIDTH, totalRowWidth - siblingWidth - MIN_CANVAS_WIDTH),
-        );
-        setRightWidth(
-          Math.round(Math.min(maxAllowed, Math.max(MIN_RIGHT_WIDTH, startSize + dx))),
-        );
-      } else if (side === "bottom") {
-        const dy = startY - moveEvent.clientY;
-        const maxAllowed = Math.min(
-          MAX_CONSOLE_HEIGHT,
-          Math.max(MIN_CONSOLE_HEIGHT, Math.round(window.innerHeight * 0.5)),
-        );
-        setConsoleHeight(
-          Math.round(Math.min(maxAllowed, Math.max(MIN_CONSOLE_HEIGHT, startSize + dy))),
-        );
-      }
+      const dx = moveEvent.clientX - startX;
+      const maxAllowed = Math.min(
+        MAX_PANEL_WIDTH,
+        Math.max(MIN_PANEL_WIDTH, totalRowWidth - MIN_CANVAS_WIDTH),
+      );
+      setPanelWidth(Math.round(Math.min(maxAllowed, Math.max(MIN_PANEL_WIDTH, startSize + dx))));
     };
 
-    const handlePointerUp = () => {
-      stopActiveResize();
-    };
+    const handlePointerUp = () => stopActiveResize();
 
     window.addEventListener("pointermove", handlePointerMove);
     window.addEventListener("pointerup", handlePointerUp);
@@ -234,30 +190,17 @@ const AutomationStudio = () => {
     };
   };
 
-  const handleSplitterKeyDown = (side) => (event) => {
+  const handleSplitterKeyDown = (event) => {
     const step = 20;
-    if (side === "left") {
-      if (event.key === "ArrowRight") {
-        event.preventDefault();
-        setLeftWidth((w) => Math.min(MAX_LEFT_WIDTH, w + step));
-      } else if (event.key === "ArrowLeft") {
-        event.preventDefault();
-        setLeftWidth((w) => Math.max(MIN_LEFT_WIDTH, w - step));
-      } else if (event.key === "Home") {
-        event.preventDefault();
-        setLeftWidth(DEFAULT_LEFT_WIDTH);
-      }
-    } else if (side === "right") {
-      if (event.key === "ArrowLeft") {
-        event.preventDefault();
-        setRightWidth((w) => Math.min(MAX_RIGHT_WIDTH, w + step));
-      } else if (event.key === "ArrowRight") {
-        event.preventDefault();
-        setRightWidth((w) => Math.max(MIN_RIGHT_WIDTH, w - step));
-      } else if (event.key === "Home") {
-        event.preventDefault();
-        setRightWidth(DEFAULT_RIGHT_WIDTH);
-      }
+    if (event.key === "ArrowRight") {
+      event.preventDefault();
+      setPanelWidth((w) => Math.min(MAX_PANEL_WIDTH, w + step));
+    } else if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      setPanelWidth((w) => Math.max(MIN_PANEL_WIDTH, w - step));
+    } else if (event.key === "Home") {
+      event.preventDefault();
+      setPanelWidth(DEFAULT_PANEL_WIDTH);
     }
   };
 
@@ -310,7 +253,6 @@ const AutomationStudio = () => {
 
       if (nextIndex === nodes.length - 1) {
         setSimStatus("completed");
-        setConsoleTab("output");
       }
     }, delay);
 
@@ -318,16 +260,33 @@ const AutomationStudio = () => {
   }, [blueprint?.nodes, clearSimTimer, currentStepIndex, simStatus]);
 
   const handleGenerateWorkflow = useCallback(
-    (inputState) => {
-      clearGenTimers();
+    async (inputState) => {
+      abortPendingAi();
+      clearGenProgress();
       clearSimTimer();
 
-      const nextBlueprint = generateAutomationBlueprint(inputState);
-      const reduced =
-        typeof window !== "undefined" &&
-        window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+      const controller = new AbortController();
+      aiAbortRef.current = controller;
 
-      const commitBlueprint = () => {
+      setIsGenerating(true);
+      setActiveStageIndex(0);
+      setAiNotice("");
+
+      // Smoothly progress status labels while Gemini builds the custom multi-step workflow
+      let stage = 0;
+      genIntervalRef.current = window.setInterval(() => {
+        stage = Math.min(GENERATION_STAGES.length - 1, stage + 1);
+        setActiveStageIndex(stage);
+      }, 680);
+
+      try {
+        const result = await requestAiAutomationBlueprint(inputState, {
+          signal: controller.signal,
+        });
+
+        if (controller.signal.aborted) return;
+
+        const nextBlueprint = result.blueprint;
         setHistory((prev) => {
           const sliced = prev.slice(0, historyIndex + 1);
           return [...sliced, nextBlueprint];
@@ -337,32 +296,33 @@ const AutomationStudio = () => {
         setCurrentStepIndex(-1);
         setExecutionLogs([]);
         setSelectedNodeId(nextBlueprint.nodes?.[0]?.id || null);
-        setIsGenerating(false);
-        setActiveStageIndex(0);
-      };
-
-      if (reduced) {
-        commitBlueprint();
-        return;
+        setAiNotice(result.notice || "");
+      } catch (err) {
+        if (err?.name === "AbortError") {
+          return;
+        }
+        const fallbackBlueprint = generateAutomationBlueprint(inputState);
+        fallbackBlueprint.generationSource = "local-fallback";
+        setHistory((prev) => {
+          const sliced = prev.slice(0, historyIndex + 1);
+          return [...sliced, fallbackBlueprint];
+        });
+        setHistoryIndex((idx) => idx + 1);
+        setSimStatus("idle");
+        setCurrentStepIndex(-1);
+        setExecutionLogs([]);
+        setSelectedNodeId(fallbackBlueprint.nodes?.[0]?.id || null);
+        setAiNotice("Live AI was unavailable — showing smart local simulation.");
+      } finally {
+        if (aiAbortRef.current === controller) {
+          aiAbortRef.current = null;
+          clearGenProgress();
+          setIsGenerating(false);
+          setActiveStageIndex(0);
+        }
       }
-
-      setIsGenerating(true);
-      setActiveStageIndex(0);
-
-      const stepMs = 150;
-      GENERATION_STAGES.forEach((_, idx) => {
-        const id = window.setTimeout(() => {
-          setActiveStageIndex(idx);
-        }, idx * stepMs);
-        genTimersRef.current.push(id);
-      });
-
-      const finishId = window.setTimeout(() => {
-        commitBlueprint();
-      }, GENERATION_STAGES.length * stepMs + 100);
-      genTimersRef.current.push(finishId);
     },
-    [clearGenTimers, clearSimTimer, historyIndex],
+    [abortPendingAi, clearGenProgress, clearSimTimer, historyIndex],
   );
 
   const handleUndo = () => {
@@ -380,18 +340,14 @@ const AutomationStudio = () => {
   };
 
   const handleRunOrResume = () => {
-    setIsPromptOptionsOpen(false);
-    setConsoleExpanded(true);
     if (simStatus === "completed") {
       setCurrentStepIndex(-1);
       setExecutionLogs([]);
-      setConsoleTab("logs");
       setSimStatus("running");
       return;
     }
     if (simStatus === "idle") {
       setExecutionLogs([]);
-      setConsoleTab("logs");
     }
     setSimStatus("running");
   };
@@ -401,35 +357,42 @@ const AutomationStudio = () => {
     setSimStatus("paused");
   };
 
-  const handleReplay = () => {
-    clearSimTimer();
-    setIsPromptOptionsOpen(false);
-    setConsoleExpanded(true);
-    setCurrentStepIndex(-1);
-    setExecutionLogs([]);
-    setConsoleTab("logs");
-    setSimStatus("running");
-  };
-
   const handleReset = () => {
     resetSimulationState(blueprint);
-    setConsoleTab("input");
   };
 
-  const handleSelectNode = (nodeId) => {
+  const handleCloseTutorial = useCallback(() => {
+    markTutorialSeen();
+    setTutorialOpen(false);
+  }, []);
+
+  const handleOpenTutorial = () => {
+    setTutorialStep(0);
+    setTutorialOpen(true);
+  };
+
+  const handleStartDemoFromTutorial = () => {
+    markTutorialSeen();
+    setTutorialOpen(false);
+    handleRunOrResume();
+  };
+
+  // Clicking any node on the canvas opens its Details right inside the unified Left Control Panel!
+  const handleSelectNodeFromCanvas = (nodeId) => {
     setSelectedNodeId(nodeId);
-    if (nodeId && typeof window !== "undefined" && window.innerWidth < 1024) {
-      setRightOpen(true);
-      setLeftOpen(false);
+    if (nodeId) {
+      setActiveTab("details");
+      setPanelOpen(true);
     }
   };
 
-  const handleSelectStepFromSidebar = (nodeId) => {
+  const handleSelectNodeFromPanel = (nodeId, switchToDetails = false) => {
     setSelectedNodeId(nodeId);
-    canvasApiRef.current?.focusNode(nodeId);
-    if (typeof window !== "undefined" && window.innerWidth < 1024) {
-      setLeftOpen(false);
-      setRightOpen(true);
+    if (nodeId) {
+      canvasApiRef.current?.focusNode(nodeId);
+      if (switchToDetails) {
+        setActiveTab("details");
+      }
     }
   };
 
@@ -444,179 +407,101 @@ const AutomationStudio = () => {
     });
   };
 
+  const activeHighlight = tutorialOpen
+    ? TUTORIAL_HIGHLIGHTS[tutorialStep] || null
+    : null;
+
+  const totalSteps = blueprint?.nodes?.length || 0;
+  const statusDotClass =
+    simStatus === "running"
+      ? "animate-pulse bg-cyan-300 shadow-[0_0_8px_rgba(56,189,248,0.9)]"
+      : simStatus === "completed"
+        ? "bg-emerald-400"
+        : simStatus === "paused"
+          ? "bg-amber-300"
+          : "bg-cyan-300/70";
+
   return (
     <div
       data-simulator-shell="fixed"
-      data-workflow-editor="n8n-inspired"
+      data-workflow-editor="unified-left-panel"
       data-domain={blueprint?.domain || ""}
       className={`relative flex min-h-[calc(100dvh-96px)] w-full flex-1 flex-col overflow-x-clip bg-[#030E22] text-white lg:h-full lg:min-h-0 lg:overflow-hidden ${
-        activeResize === "left" || activeResize === "right"
-          ? "select-none cursor-col-resize"
-          : activeResize === "bottom"
-            ? "select-none cursor-row-resize"
-            : ""
+        isResizingPanel ? "select-none cursor-col-resize" : ""
       }`}
     >
-      {/* A. Top Editor Toolbar */}
-      <StudioEditorToolbar
-        blueprint={blueprint}
-        simStatus={simStatus}
-        currentStepIndex={currentStepIndex}
-        leftOpen={leftOpen}
-        rightOpen={rightOpen}
-        onToggleLeft={() => {
-          setLeftOpen((prev) => {
-            const next = !prev;
-            if (next && typeof window !== "undefined" && window.innerWidth < 1024) {
-              setRightOpen(false);
-            }
-            return next;
-          });
-        }}
-        onToggleRight={() => {
-          setRightOpen((prev) => {
-            const next = !prev;
-            if (next && typeof window !== "undefined" && window.innerWidth < 1024) {
-              setLeftOpen(false);
-            }
-            return next;
-          });
-        }}
-        onRunOrResume={handleRunOrResume}
-        onPause={handlePause}
-        onReplay={handleReplay}
-        onReset={handleReset}
-        onZoomIn={() => canvasApiRef.current?.zoomIn()}
-        onZoomOut={() => canvasApiRef.current?.zoomOut()}
-        onFitView={() => canvasApiRef.current?.fitToScreen()}
-        canUndo={historyIndex > 0}
-        canRedo={historyIndex < history.length - 1}
-        onUndo={handleUndo}
-        onRedo={handleRedo}
-        onOpenPromptDrawer={() => setIsPromptOptionsOpen((prev) => !prev)}
-      />
-
-      {/* Middle 3-Column Resizable Editor Workspace */}
+      <h1 className="sr-only">InnoInventive Interactive Automation Studio</h1>
+      {/* Clean 2-Column Workspace: Unified Left Control Panel + Full-Height Visual Node Canvas */}
       <div
         ref={workspaceRowRef}
-        className="relative flex min-h-[420px] flex-1 overflow-hidden lg:min-h-0"
+        className="relative flex min-h-[calc(100dvh-96px)] flex-1 overflow-hidden lg:min-h-0"
       >
-        {/* Mobile/Tablet Backdrop when a slide-over sidebar is open */}
-        {(leftOpen || rightOpen) && (
+        {/* Mobile/Tablet Backdrop when Left Control Panel slides over */}
+        {panelOpen && (
           <button
             type="button"
-            aria-label="Close open sidebar panel"
-            onClick={() => {
-              setLeftOpen(false);
-              setRightOpen(false);
-            }}
-            className="absolute inset-0 z-30 cursor-default border-0 bg-[#020817]/65 backdrop-blur-[2px] lg:hidden"
+            aria-label="Close control panel"
+            onClick={() => setPanelOpen(false)}
+            className="absolute inset-0 z-30 cursor-default border-0 bg-[#020817]/70 backdrop-blur-[2px] lg:hidden"
           />
         )}
 
-        {/* B. Resizable Left Sidebar */}
-        {leftOpen && (
+        {/* LEFT SIDE: Unified All-in-One Control Panel (Resizable on Desktop) */}
+        {panelOpen && (
           <>
             <div
               data-left-sidebar-frame="true"
-              style={{ "--panel-w": `${leftWidth}px` }}
-              className="absolute inset-y-0 left-0 z-40 w-[min(86vw,300px)] shrink-0 shadow-2xl lg:static lg:z-auto lg:w-[var(--panel-w)] lg:shadow-none"
+              style={{ "--panel-w": `${panelWidth}px` }}
+              className="absolute inset-y-0 left-0 z-40 w-[min(90vw,350px)] shrink-0 shadow-2xl lg:static lg:z-auto lg:w-[var(--panel-w)] lg:shadow-none"
             >
-              <StudioLeftSidebar
+              <StudioControlPanel
                 blueprint={blueprint}
-                selectedNodeId={selectedNodeId}
+                formState={formState}
+                onChangeForm={setFormState}
+                onGenerate={handleGenerateWorkflow}
+                isGenerating={isGenerating}
+                activeStageIndex={activeStageIndex}
+                aiNotice={aiNotice}
                 simStatus={simStatus}
                 currentStepIndex={currentStepIndex}
-                onSelectStep={handleSelectStepFromSidebar}
+                executionLogs={executionLogs}
+                selectedNodeId={selectedNodeId}
+                onSelectNode={handleSelectNodeFromPanel}
+                activeTab={activeTab}
+                onChangeTab={setActiveTab}
+                onRunOrResume={handleRunOrResume}
+                onPause={handlePause}
+                onReset={handleReset}
+                canUndo={historyIndex > 0}
+                canRedo={historyIndex < history.length - 1}
+                onUndo={handleUndo}
+                onRedo={handleRedo}
+                onOpenTutorial={handleOpenTutorial}
                 onDiscussAutomation={handleDiscussAutomation}
-                onCloseMobile={() => setLeftOpen(false)}
+                onClosePanel={() => setPanelOpen(false)}
+                highlightTarget={activeHighlight}
               />
             </div>
 
-            {/* Drag Handle: Left Sidebar Width */}
+            {/* Drag Handle: Adjust Left Control Panel Width */}
             <div
               role="separator"
               data-resize-handle="left"
               aria-orientation="vertical"
-              aria-label="Resize left workflow info sidebar"
-              aria-valuemin={MIN_LEFT_WIDTH}
-              aria-valuemax={MAX_LEFT_WIDTH}
-              aria-valuenow={leftWidth}
+              aria-label="Resize left control panel"
+              aria-valuemin={MIN_PANEL_WIDTH}
+              aria-valuemax={MAX_PANEL_WIDTH}
+              aria-valuenow={panelWidth}
               tabIndex={0}
-              onPointerDown={startPanelResize("left")}
-              onDoubleClick={() => setLeftWidth(DEFAULT_LEFT_WIDTH)}
-              onKeyDown={handleSplitterKeyDown("left")}
-              title="Drag to adjust left sidebar width (double-click to reset)"
-              className={`group relative z-20 hidden w-[7px] -mx-[3px] shrink-0 cursor-col-resize items-center justify-center focus:outline-none lg:flex`}
-            >
-              <span
-                className={`h-full w-[2px] transition-colors ${
-                  activeResize === "left"
-                    ? "bg-cyan-300 shadow-[0_0_10px_rgba(56,189,248,0.85)]"
-                    : "bg-transparent group-hover:bg-cyan-400/60 group-focus-visible:bg-cyan-300"
-                }`}
-              />
-              <span
-                aria-hidden="true"
-                className={`pointer-events-none absolute flex flex-col gap-1 rounded-full border px-[2px] py-2 transition-opacity ${
-                  activeResize === "left"
-                    ? "border-cyan-300/60 bg-[#08224A] opacity-100"
-                    : "border-white/15 bg-[#061838]/90 opacity-45 group-hover:border-cyan-300/50 group-hover:opacity-100"
-                }`}
-              >
-                <span className="h-1 w-1 rounded-full bg-cyan-300/80" />
-                <span className="h-1 w-1 rounded-full bg-cyan-300/80" />
-                <span className="h-1 w-1 rounded-full bg-cyan-300/80" />
-              </span>
-            </div>
-          </>
-        )}
-
-        {/* C. Central Interactive Node-Based Workflow Canvas */}
-        <StudioCanvasStage
-          canvasApiRef={canvasApiRef}
-          blueprint={blueprint}
-          selectedNodeId={selectedNodeId}
-          onSelectNode={handleSelectNode}
-          simStatus={simStatus}
-          currentStepIndex={currentStepIndex}
-          isResizingPanels={Boolean(activeResize)}
-          topOverlay={
-            <StudioPromptBar
-              formState={formState}
-              onChange={setFormState}
-              onGenerate={handleGenerateWorkflow}
-              isOptionsOpen={isPromptOptionsOpen}
-              onToggleOptions={() => setIsPromptOptionsOpen((prev) => !prev)}
-              onCloseOptions={() => setIsPromptOptionsOpen(false)}
-              isGenerating={isGenerating}
-              activeStageIndex={activeStageIndex}
-            />
-          }
-        />
-
-        {/* D. Resizable Right Sidebar — Node Inspector */}
-        {rightOpen && (
-          <>
-            {/* Drag Handle: Right Inspector Width */}
-            <div
-              role="separator"
-              data-resize-handle="right"
-              aria-orientation="vertical"
-              aria-label="Resize right node inspector sidebar"
-              aria-valuemin={MIN_RIGHT_WIDTH}
-              aria-valuemax={MAX_RIGHT_WIDTH}
-              aria-valuenow={rightWidth}
-              tabIndex={0}
-              onPointerDown={startPanelResize("right")}
-              onDoubleClick={() => setRightWidth(DEFAULT_RIGHT_WIDTH)}
-              onKeyDown={handleSplitterKeyDown("right")}
-              title="Drag to adjust node inspector width (double-click to reset)"
+              onPointerDown={startPanelResize}
+              onDoubleClick={() => setPanelWidth(DEFAULT_PANEL_WIDTH)}
+              onKeyDown={handleSplitterKeyDown}
+              title="Drag to adjust control panel width (double-click to reset)"
               className="group relative z-20 hidden w-[7px] -mx-[3px] shrink-0 cursor-col-resize items-center justify-center focus:outline-none lg:flex"
             >
               <span
                 className={`h-full w-[2px] transition-colors ${
-                  activeResize === "right"
+                  isResizingPanel
                     ? "bg-cyan-300 shadow-[0_0_10px_rgba(56,189,248,0.85)]"
                     : "bg-transparent group-hover:bg-cyan-400/60 group-focus-visible:bg-cyan-300"
                 }`}
@@ -624,9 +509,9 @@ const AutomationStudio = () => {
               <span
                 aria-hidden="true"
                 className={`pointer-events-none absolute flex flex-col gap-1 rounded-full border px-[2px] py-2 transition-opacity ${
-                  activeResize === "right"
+                  isResizingPanel
                     ? "border-cyan-300/60 bg-[#08224A] opacity-100"
-                    : "border-white/15 bg-[#061838]/90 opacity-45 group-hover:border-cyan-300/50 group-hover:opacity-100"
+                    : "border-white/15 bg-[#061838]/90 opacity-50 group-hover:border-cyan-300/50 group-hover:opacity-100"
                 }`}
               >
                 <span className="h-1 w-1 rounded-full bg-cyan-300/80" />
@@ -634,44 +519,97 @@ const AutomationStudio = () => {
                 <span className="h-1 w-1 rounded-full bg-cyan-300/80" />
               </span>
             </div>
-
-            <div
-              data-right-sidebar-frame="true"
-              style={{ "--panel-w": `${rightWidth}px` }}
-              className="absolute inset-y-0 right-0 z-40 w-[min(90vw,350px)] shrink-0 shadow-2xl lg:static lg:z-auto lg:w-[var(--panel-w)] lg:shadow-none"
-            >
-              <StudioRightInspector
-                blueprint={blueprint}
-                selectedNodeId={selectedNodeId}
-                simStatus={simStatus}
-                currentStepIndex={currentStepIndex}
-                onSelectNode={(nodeId) => {
-                  setSelectedNodeId(nodeId);
-                  if (nodeId) {
-                    canvasApiRef.current?.focusNode(nodeId);
-                  }
-                }}
-                onCloseMobile={() => setRightOpen(false)}
-              />
-            </div>
           </>
         )}
+
+        {/* RIGHT SIDE: Full-Height Breathing Interactive Visual Node Canvas */}
+        <StudioCanvasStage
+          canvasApiRef={canvasApiRef}
+          blueprint={blueprint}
+          selectedNodeId={selectedNodeId}
+          onSelectNode={handleSelectNodeFromCanvas}
+          simStatus={simStatus}
+          currentStepIndex={currentStepIndex}
+          isResizingPanels={isResizingPanel}
+          showQuickHint={simStatus === "idle" && !tutorialOpen}
+          showSafetyPill={!panelOpen}
+          highlightTarget={activeHighlight}
+          topOverlay={
+            <>
+              {/* Show Controls trigger whenever panel is collapsed (or always on mobile) */}
+              {!panelOpen && (
+                <button
+                  type="button"
+                  onClick={() => setPanelOpen(true)}
+                  aria-label="Open control panel"
+                  className="inline-flex h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-xl border border-cyan-300/32 bg-[#04142E]/94 px-3 text-[12px] font-semibold text-cyan-100 shadow-[0_10px_28px_rgba(0,0,0,0.45)] backdrop-blur-xl transition-colors hover:border-cyan-300/60 hover:text-white"
+                >
+                  <PanelLeftOpen size={14} className="text-cyan-300" />
+                  <span>Controls</span>
+                </button>
+              )}
+
+              {/* Clean Floating Workflow Title & Live Status Pill */}
+              <div
+                data-workflow-source={blueprint?.generationSource || "local-template"}
+                className="flex min-w-0 items-center gap-2 rounded-xl border border-white/[0.10] bg-[#04142E]/90 px-3 py-2 shadow-[0_10px_28px_rgba(0,0,0,0.42)] backdrop-blur-xl"
+              >
+                <span className={`h-2 w-2 shrink-0 rounded-full ${statusDotClass}`} />
+                <span className="truncate text-[12.5px] font-semibold text-white">
+                  {blueprint?.title || "Workflow Preview"}
+                </span>
+                {blueprint?.generationSource === "gemini-ai" && (
+                  <span className="hidden shrink-0 items-center gap-1 rounded-md border border-violet-300/35 bg-violet-500/18 px-1.5 py-0.5 font-mono text-[9.5px] font-semibold text-violet-200 sm:inline-flex">
+                    <Sparkles size={10} className="text-cyan-300" />
+                    <span>Gemini AI</span>
+                  </span>
+                )}
+                <span className="hidden shrink-0 font-mono text-[10px] text-cyan-200/75 sm:inline">
+                  · {simStatus === "running"
+                    ? `Step ${Math.max(1, currentStepIndex + 1)}/${totalSteps}`
+                    : simStatus === "completed"
+                      ? "Done"
+                      : `${totalSteps} steps`}
+                </span>
+              </div>
+
+              {/* Quick Run/Pause & Guide shortcuts when Left Panel is collapsed */}
+              {!panelOpen && (
+                <div className="flex shrink-0 items-center gap-1.5">
+                  <button
+                    type="button"
+                    onClick={simStatus === "running" ? handlePause : handleRunOrResume}
+                    className="inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-xl border border-cyan-200/35 bg-gradient-to-r from-[#19D3FF] via-[#1677FF] to-[#7C3CFF] px-3 text-[12px] font-semibold text-white shadow-[0_8px_20px_rgba(22,119,255,0.32)]"
+                  >
+                    {simStatus === "running" ? <Pause size={13} /> : <Play size={13} />}
+                    <span className="hidden sm:inline">
+                      {simStatus === "running" ? "Pause" : "Run Demo"}
+                    </span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={handleOpenTutorial}
+                    aria-label="Open Quick Tutorial"
+                    className="hidden h-9 cursor-pointer items-center gap-1 rounded-xl border border-cyan-300/25 bg-[#04142E]/92 px-2.5 text-[11.5px] font-medium text-cyan-100 backdrop-blur-xl hover:border-cyan-300/50 sm:inline-flex"
+                  >
+                    <HelpCircle size={13} className="text-cyan-300" />
+                    <span>Guide</span>
+                  </button>
+                </div>
+              )}
+            </>
+          }
+        />
       </div>
 
-      {/* E. Collapsible & Vertically Resizable Bottom Execution Console */}
-      <StudioBottomConsole
-        blueprint={blueprint}
-        simStatus={simStatus}
-        currentStepIndex={currentStepIndex}
-        executionLogs={executionLogs}
-        isExpanded={consoleExpanded}
-        activeTab={consoleTab}
-        panelHeight={consoleHeight}
-        onStartResize={startPanelResize("bottom")}
-        onResetHeight={() => setConsoleHeight(DEFAULT_CONSOLE_HEIGHT)}
-        onToggleExpand={() => setConsoleExpanded((prev) => !prev)}
-        onSelectTab={setConsoleTab}
-        onSelectNode={handleSelectStepFromSidebar}
+      {/* Interactive 4-Step Quick Tutorial ("How to Use This Demo") */}
+      <StudioQuickTutorial
+        isOpen={tutorialOpen}
+        stepIndex={tutorialStep}
+        onStepChange={setTutorialStep}
+        onClose={handleCloseTutorial}
+        onStartDemo={handleStartDemoFromTutorial}
       />
     </div>
   );
